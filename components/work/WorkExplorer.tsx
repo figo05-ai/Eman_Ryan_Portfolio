@@ -2,7 +2,8 @@
 
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
+import { Combobox } from "@/components/ui/Combobox";
 import { ProjectCard } from "@/components/work/ProjectCard";
 import {
   countProjectsByCategory,
@@ -178,22 +179,17 @@ export function WorkExplorer({
             <label htmlFor="project-tag" className="sr-only">
               Filter by technology
             </label>
-            <select
+            <Combobox
               id="project-tag"
+              label="Filter by technology"
               value={tag ?? ""}
-              onChange={(event) => setTag(event.target.value || null)}
-              className="min-h-11 w-full appearance-none rounded-full border border-mist bg-white/80 py-2.5 pl-4 pr-10 text-sm text-ink focus:border-brand/40 focus:outline-none focus:ring-2 focus:ring-brand/20"
-            >
-              <option value="">All technologies</option>
-              {tags.map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-slate"
-              aria-hidden="true"
+              onChange={(next) => setTag(next || null)}
+              options={[
+                { value: "", label: "All technologies" },
+                ...tags.map((item) => ({ value: item, label: item })),
+              ]}
+              buttonClassName="flex min-h-11 w-full items-center justify-between gap-3 rounded-full border border-mist bg-white/80 py-2.5 pl-4 pr-3.5 text-sm text-ink transition-colors hover:border-brand/30 focus:border-brand/40 focus:outline-none focus:ring-2 focus:ring-brand/20"
+              menuClassName="md:w-64"
             />
           </div>
         </div>
@@ -202,7 +198,11 @@ export function WorkExplorer({
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-slate" aria-live="polite">
           {filtered.length} {filtered.length === 1 ? "project" : "projects"}
-          {hasActiveFilters ? " match the current filters." : " in the archive."}
+          {hasActiveFilters
+            ? filtered.length === 1
+              ? " matches the current filters."
+              : " match the current filters."
+            : " in the archive."}
         </p>
         {hasActiveFilters ? (
           <button

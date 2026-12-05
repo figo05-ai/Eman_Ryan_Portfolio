@@ -153,6 +153,27 @@ export function ContentEditor({
     setData((current) => ({ ...current, [key]: value }));
   };
 
+  const sectionNav: { id: string; label: string }[] =
+    collection === "projects"
+      ? [
+          { id: "basics", label: "Basics" },
+          { id: "media", label: "Cover & gallery" },
+          { id: "story", label: "Story & delivery" },
+          { id: "outcomes", label: "Outcomes" },
+          { id: "architecture", label: "Architecture" },
+          { id: "template", label: "Section template" },
+          { id: "code", label: "Code samples" },
+          { id: "ops", label: "Operations" },
+        ]
+      : collection === "site"
+        ? [
+            { id: "identity", label: "Identity" },
+            { id: "about", label: "About & journey" },
+            { id: "contact", label: "Contact channels" },
+            { id: "downloads", label: "Downloads & portrait" },
+          ]
+        : [];
+
   function save() {
     setError("");
     setMessage("");
@@ -225,6 +246,23 @@ export function ContentEditor({
           </SectionCard>
         ) : null}
 
+        {sectionNav.length ? (
+          <nav
+            aria-label="Form sections"
+            className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 lg:hidden"
+          >
+            {sectionNav.map((section) => (
+              <a
+                key={section.id}
+                href={`#${section.id}`}
+                className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-mist bg-white/70 px-3.5 text-xs font-medium text-slate transition-colors hover:border-brand/30 hover:text-ink"
+              >
+                {section.label}
+              </a>
+            ))}
+          </nav>
+        ) : null}
+
         {collection === "projects" ? (
           <ProjectForm data={data} update={update} />
         ) : null}
@@ -253,6 +291,29 @@ export function ContentEditor({
 
       <aside className="space-y-4 lg:col-span-4">
         <div className="sticky top-4 space-y-4">
+          {sectionNav.length ? (
+            <nav
+              aria-label="Form sections"
+              className="hidden rounded-[24px] border border-mist bg-white/60 p-2 lg:block"
+            >
+              <p className="px-2.5 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-slate">
+                Sections
+              </p>
+              <ul className="space-y-0.5">
+                {sectionNav.map((section) => (
+                  <li key={section.id}>
+                    <a
+                      href={`#${section.id}`}
+                      className="flex min-h-9 items-center rounded-xl px-2.5 text-sm text-slate transition-colors hover:bg-ivory hover:text-ink"
+                    >
+                      {section.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
+
           <div className="rounded-[24px] border border-mist bg-ivory/70 p-5">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate">
               Publishing
@@ -330,7 +391,7 @@ function ProjectForm({
 
   return (
     <div className="space-y-4">
-      <SectionCard title="Basics" description="How the project appears in listings and cards.">
+      <SectionCard id="basics" title="Basics" description="How the project appears in listings and cards.">
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField
             label="Title"
@@ -463,6 +524,7 @@ function ProjectForm({
       </SectionCard>
 
       <SectionCard
+        id="media"
         title="Cover image & gallery"
         description="Upload a real screenshot of the site or product. The image is delivered from Cloudinary."
       >
@@ -527,6 +589,7 @@ function ProjectForm({
       </SectionCard>
 
       <SectionCard
+        id="story"
         title="Story & delivery"
         description="The written case-study body. These fields feed the main narrative."
       >
@@ -575,6 +638,7 @@ function ProjectForm({
       </SectionCard>
 
       <SectionCard
+        id="outcomes"
         title="Outcomes"
         description="Qualitative outcomes are fine. Do not invent metrics."
       >
@@ -624,6 +688,7 @@ function ProjectForm({
       </SectionCard>
 
       <SectionCard
+        id="architecture"
         title="Architecture diagram"
         description="Paste Mermaid source. It is rendered as a real diagram on the public case study."
       >
@@ -648,16 +713,18 @@ function ProjectForm({
         )}
         <TextAreaField
           label="Architecture caption"
-          value={asString(data.architectureCaption)}
-          onChange={(value) =>
-            update("architectureCaption", value.trim() ? value : undefined)
+          value={
+            asString(data.architectureCaption) ||
+            asString(asRecord(data.architecture).caption)
           }
+          onChange={(value) => update("architectureCaption", value)}
           rows={2}
           hint="Optional. Shown under the diagram."
         />
       </SectionCard>
 
       <SectionCard
+        id="template"
         title="Section template"
         description="Show or hide the standard sections. Custom sections are appended after them."
       >
@@ -720,6 +787,7 @@ function ProjectForm({
       </SectionCard>
 
       <SectionCard
+        id="code"
         title="Code samples"
         description="Sanitized snippets only. Never paste secrets, keys, or client data."
       >
@@ -800,6 +868,7 @@ function ProjectForm({
       </SectionCard>
 
       <SectionCard
+        id="ops"
         title="Operations notes"
         description="Security, backups, releases, monitoring, and limitations."
       >
@@ -850,6 +919,7 @@ function CertificationForm({
   return (
     <div className="space-y-4">
       <SectionCard
+        id="credential"
         title="Credential"
         description="The issuer, type, and proof are what make this record honest."
       >
@@ -904,6 +974,7 @@ function CertificationForm({
       </SectionCard>
 
       <SectionCard
+        id="image"
         title="Certificate image"
         description="Upload the actual certificate image. It is shown on the certifications page and the detail page."
       >
@@ -922,6 +993,7 @@ function CertificationForm({
       </SectionCard>
 
       <SectionCard
+        id="proof"
         title="Proof & publishing"
         description="A pending credential cannot be published."
       >
@@ -975,7 +1047,7 @@ function StoryForm({
 }) {
   return (
     <div className="space-y-4">
-      <SectionCard title="Story basics">
+      <SectionCard id="basics" title="Story basics">
         <TextField
           label="Title"
           value={asString(data.title)}
@@ -1015,7 +1087,7 @@ function StoryForm({
         </div>
       </SectionCard>
 
-      <SectionCard title="Narrative">
+      <SectionCard id="narrative" title="Narrative">
         <TextAreaField
           label="Problem"
           value={asString(data.problem)}
@@ -1067,7 +1139,7 @@ function SkillGroupForm({
 
   return (
     <div className="space-y-4">
-      <SectionCard title="Group">
+      <SectionCard id="group" title="Group">
         <TextField
           label="Title"
           value={asString(data.title)}
@@ -1088,6 +1160,7 @@ function SkillGroupForm({
       </SectionCard>
 
       <SectionCard
+        id="tools"
         title="Tools in this group"
         description="Each item can name the projects where the tool was applied."
       >
@@ -1163,7 +1236,7 @@ function SiteForm({
 
   return (
     <div className="space-y-4">
-      <SectionCard title="Identity">
+      <SectionCard id="identity" title="Identity">
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField
             label="Name"
@@ -1207,6 +1280,7 @@ function SiteForm({
       </SectionCard>
 
       <SectionCard
+        id="about"
         title="About page"
         description="Paragraphs and the journey timeline shown on the About page."
       >
@@ -1294,6 +1368,7 @@ function SiteForm({
       </SectionCard>
 
       <SectionCard
+        id="contact"
         title="Contact channels"
         description="Only fill in channels you want shown publicly. Empty channels are hidden."
       >
@@ -1351,6 +1426,7 @@ function SiteForm({
       </SectionCard>
 
       <SectionCard
+        id="downloads"
         title="Downloads & portrait"
         description="Upload the CV, cover letter, or a portrait. Media is stored on Cloudinary."
       >

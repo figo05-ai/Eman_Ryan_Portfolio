@@ -30,9 +30,10 @@ export function AdminShell({
             ) : null}
             <Link
               href="/"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-mist bg-white/70 px-3.5 text-xs font-semibold text-slate transition-colors hover:border-brand/30 hover:text-ink"
+              aria-label="View public site"
+              className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full border border-mist bg-white/70 px-3 text-xs font-semibold text-slate transition-colors hover:border-brand/30 hover:text-ink sm:min-h-10 sm:px-3.5"
             >
-              View site
+              <span className="hidden sm:inline">View site</span>
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </Link>
             <LogoutButton />

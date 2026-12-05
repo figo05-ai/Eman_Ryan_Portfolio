@@ -40,7 +40,7 @@ export function PublishToggle({
       type="button"
       onClick={toggle}
       disabled={pending}
-      className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-2.5 text-[0.7rem] font-medium transition-colors disabled:opacity-50 ${
+      className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 text-[0.7rem] font-medium transition-colors disabled:opacity-50 sm:min-h-9 sm:px-2.5 ${
         current
           ? "border-brand/20 bg-iris-soft text-brand"
           : "border-mist bg-white/60 text-slate hover:text-ink"

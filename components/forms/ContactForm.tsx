@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { Combobox } from "@/components/ui/Combobox";
 
 type FormValues = {
   name: string;
@@ -250,23 +251,21 @@ export function ContactForm({
         >
           What is this about?
         </label>
-        <select
+        <Combobox
           id="contact-type"
-          name="inquiryType"
+          label="What is this about?"
           value={values.inquiryType}
-          onChange={(event) =>
-            update(
-              "inquiryType",
-              event.target.value as FormValues["inquiryType"],
-            )
+          onChange={(next) =>
+            update("inquiryType", next as FormValues["inquiryType"])
           }
-          className={inputClasses}
-        >
-          <option value="client">A client project</option>
-          <option value="job">A role or hiring conversation</option>
-          <option value="collaboration">A collaboration</option>
-          <option value="other">Something else</option>
-        </select>
+          options={[
+            { value: "client", label: "A client project" },
+            { value: "job", label: "A role or hiring conversation" },
+            { value: "collaboration", label: "A collaboration" },
+            { value: "other", label: "Something else" },
+          ]}
+          buttonClassName={`${inputClasses} flex items-center justify-between gap-3 text-left`}
+        />
       </div>
 
       <div className="mt-4">

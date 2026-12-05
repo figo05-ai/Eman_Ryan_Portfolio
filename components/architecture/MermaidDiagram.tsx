@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { AlertTriangle } from "lucide-react";
+import { CopyButton } from "@/components/content/CopyButton";
 import { cn } from "@/lib/utils";
 
 export function MermaidDiagram({
@@ -124,7 +125,10 @@ export function MermaidDiagram({
         <summary className="cursor-pointer text-xs font-semibold text-ink">
           Diagram source
         </summary>
-        <pre className="mt-3 max-h-72 overflow-auto whitespace-pre-wrap font-mono text-[0.7rem] leading-5 text-slate">
+        <div className="mt-2 flex justify-end">
+          <CopyButton code={code} />
+        </div>
+        <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap font-mono text-[0.7rem] leading-5 text-slate">
           {code}
         </pre>
       </details>

@@ -82,8 +82,8 @@ export default async function AdminMessagesPage() {
             No messages yet.
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate">
-            Once the contact form is connected to Firebase or a webhook,
-            submissions will appear here.
+            Messages from the contact form will appear here as soon as someone
+            sends one.
           </p>
         </div>
       )}

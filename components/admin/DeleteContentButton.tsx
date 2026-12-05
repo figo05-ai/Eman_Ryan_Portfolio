@@ -44,7 +44,7 @@ export function DeleteContentButton({
         type="button"
         onClick={remove}
         disabled={pending}
-        className="inline-flex min-h-9 items-center gap-1 rounded-full border border-mist bg-white/60 px-2.5 text-[0.7rem] font-medium text-slate transition-colors hover:border-coral/40 hover:text-ink disabled:opacity-50"
+        className="inline-flex min-h-11 items-center gap-1 rounded-full border border-mist bg-white/60 px-3 text-[0.7rem] font-medium text-slate transition-colors hover:border-coral/40 hover:text-ink disabled:opacity-50 sm:min-h-9 sm:px-2.5"
       >
         {pending ? (
           <Loader2 className="size-3 animate-spin" aria-hidden="true" />

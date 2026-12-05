@@ -90,7 +90,7 @@ export default async function ContactPage() {
                           {channel.label}
                         </span>
                         {channel.display ? (
-                          <span className="block truncate text-xs text-slate">
+                          <span className="block break-all text-xs text-slate">
                             {channel.display}
                           </span>
                         ) : null}

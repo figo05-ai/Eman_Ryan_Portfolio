@@ -66,7 +66,9 @@ export default async function AdminContentPage() {
               <p className="mt-1.5 text-sm leading-6 text-slate">
                 {key === "site"
                   ? "Singleton profile, contact channels, CV, and about copy."
-                  : `Add, edit, publish, or delete ${config.label.toLowerCase()}.`}
+                  : config.supportsPublish
+                    ? `Add, edit, publish, or delete ${config.label.toLowerCase()}.`
+                    : `Add, edit, or delete ${config.label.toLowerCase()}.`}
               </p>
               <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand">
                 Open

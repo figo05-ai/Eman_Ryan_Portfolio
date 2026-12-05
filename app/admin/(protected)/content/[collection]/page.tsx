@@ -46,13 +46,15 @@ export default async function AdminCollectionPage({
         intro={
           isSite
             ? "Edit the single site profile that powers the header, footer, contact page, and about section."
-            : `Add, edit, publish, or delete ${config.label.toLowerCase()}. The JSON editor exposes every field in the schema.`
+            : config.supportsPublish
+              ? `Add, edit, publish, or delete ${config.label.toLowerCase()} using the form editor.`
+              : `Add, edit, or delete ${config.label.toLowerCase()} using the form editor.`
         }
         action={
           <div className="flex flex-wrap gap-2">
             <Link
               href="/admin/content"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-mist bg-white/70 px-3.5 text-xs font-semibold text-slate transition-colors hover:border-brand/30 hover:text-ink"
+              className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full border border-mist bg-white/70 px-3.5 text-xs font-semibold text-slate transition-colors hover:border-brand/30 hover:text-ink sm:min-h-10"
             >
               <ArrowLeft className="size-3.5" aria-hidden="true" />
               Content
@@ -60,7 +62,7 @@ export default async function AdminCollectionPage({
             {!isSite ? (
               <Link
                 href={`/admin/content/${collection}/new`}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-brand px-4 text-xs font-semibold text-white transition-colors hover:bg-brand-hover"
+                className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-4 text-xs font-semibold text-white transition-colors hover:bg-brand-hover sm:min-h-10"
               >
                 <Plus className="size-3.5" aria-hidden="true" />
                 New {config.singular}
@@ -114,7 +116,7 @@ export default async function AdminCollectionPage({
                 ) : null}
                 <Link
                   href={`/admin/content/${collection}/${document.id}`}
-                  className="inline-flex min-h-9 items-center gap-1 rounded-full border border-mist bg-white/70 px-2.5 text-[0.7rem] font-medium text-slate transition-colors hover:border-brand/30 hover:text-ink"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-full border border-mist bg-white/70 px-3 text-[0.7rem] font-medium text-slate transition-colors hover:border-brand/30 hover:text-ink sm:min-h-9 sm:px-2.5"
                 >
                   Edit
                 </Link>
@@ -123,7 +125,7 @@ export default async function AdminCollectionPage({
                     href={config.publicPath(document.id)}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex min-h-9 items-center gap-1 rounded-full border border-mist bg-white/70 px-2.5 text-[0.7rem] font-medium text-slate transition-colors hover:border-brand/30 hover:text-ink"
+                    className="inline-flex min-h-11 items-center gap-1 rounded-full border border-mist bg-white/70 px-3 text-[0.7rem] font-medium text-slate transition-colors hover:border-brand/30 hover:text-ink sm:min-h-9 sm:px-2.5"
                   >
                     View
                     <ArrowUpRight className="size-3" aria-hidden="true" />

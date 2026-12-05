@@ -179,8 +179,8 @@ export default async function AdminOverviewPage() {
             </ul>
           ) : (
             <p className="mt-4 text-sm leading-6 text-slate">
-              No messages yet. The contact form writes here once delivery is
-              configured.
+              No messages yet. Messages sent through the contact form appear
+              here.
             </p>
           )}
         </div>

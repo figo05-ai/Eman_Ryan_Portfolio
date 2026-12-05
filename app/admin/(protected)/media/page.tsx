@@ -28,7 +28,7 @@ export default async function AdminMediaPage() {
       <AdminPageHeader
         eyebrow="Media"
         title="Files and screenshots."
-        intro="Upload a CV, certificate PDF, or project image, then copy its URL into the relevant JSON document. Files live in Cloudinary under eman-ryan-portfolio/uploads/."
+        intro="Upload a CV, certificate PDF, or project screenshot, then use the URL in the matching form editor. Files live in Cloudinary under eman-ryan-portfolio/uploads/."
         action={
           <Link
             href="/"
@@ -93,7 +93,7 @@ export default async function AdminMediaPage() {
                       href={item.url}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="inline-flex min-h-9 items-center gap-1 rounded-full border border-mist bg-white/60 px-2.5 text-[0.7rem] font-medium text-slate transition-colors hover:border-brand/30 hover:text-ink"
+                      className="inline-flex min-h-11 items-center gap-1 rounded-full border border-mist bg-white/60 px-3 text-[0.7rem] font-medium text-slate transition-colors hover:border-brand/30 hover:text-ink sm:min-h-9 sm:px-2.5"
                     >
                       <ImageIcon className="size-3" aria-hidden="true" />
                       Open

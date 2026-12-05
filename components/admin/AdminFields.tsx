@@ -2,8 +2,9 @@
 
 import { useId, useState } from "react";
 import Image from "next/image";
-import { Loader2, Plus, Trash2, Upload } from "lucide-react";
+import { Check, Loader2, Plus, Trash2, Upload } from "lucide-react";
 import { buttonClasses, Button } from "@/components/ui/Button";
+import { Combobox } from "@/components/ui/Combobox";
 import { cn } from "@/lib/utils";
 
 const inputClasses =
@@ -37,7 +38,9 @@ export function AdminField({
         <p className="mt-1.5 text-[0.7rem] leading-5 text-slate">{hint}</p>
       ) : null}
       {error ? (
-        <p className="mt-1.5 text-xs text-danger">{error}</p>
+        <p className="mt-1.5 text-xs text-danger" role="alert">
+          {error}
+        </p>
       ) : null}
     </div>
   );
@@ -119,21 +122,19 @@ export function SelectField({
   options: { value: string; label: string }[];
   hint?: string;
 }) {
-  const id = useId();
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   return (
     <AdminField label={label} hint={hint} htmlFor={id}>
-      <select
+      <Combobox
         id={id}
+        label={label}
         value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className={inputClasses}
-      >
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
+        onChange={onChange}
+        options={options}
+        buttonClassName={cn(
+          "flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border border-mist bg-white/80 px-3.5 py-2.5 text-sm text-ink transition-colors hover:border-brand/30 focus:border-brand/40 focus:outline-none focus:ring-2 focus:ring-brand/20",
+        )}
+      />
     </AdminField>
   );
 }
@@ -150,13 +151,24 @@ export function CheckboxField({
   hint?: string;
 }) {
   return (
-    <label className="flex items-start gap-2.5 rounded-xl border border-mist bg-white/60 px-3.5 py-3 text-sm leading-6 text-slate">
+    <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-mist bg-white/60 px-3.5 py-3 text-sm leading-6 text-slate transition-colors hover:border-brand/25 hover:bg-white/80">
       <input
         type="checkbox"
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
-        className="mt-1 size-4 shrink-0 rounded border-mist text-brand focus:ring-brand"
+        className="peer sr-only"
       />
+      <span
+        aria-hidden="true"
+        className={cn(
+          "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-[5px] border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ivory",
+          checked
+            ? "border-brand bg-brand text-white"
+            : "border-slate/35 bg-white text-transparent",
+        )}
+      >
+        <Check className="size-3" strokeWidth={3} />
+      </span>
       <span>
         <span className="block font-medium text-ink">{label}</span>
         {hint ? <span className="mt-0.5 block text-[0.7rem]">{hint}</span> : null}
@@ -306,7 +318,7 @@ export function UploadField({
             <button
               type="button"
               onClick={() => onChange("")}
-              className="inline-flex min-h-9 items-center gap-1 rounded-full px-2.5 text-xs font-medium text-slate transition-colors hover:text-danger"
+              className="inline-flex min-h-11 items-center gap-1 rounded-full px-2.5 text-xs font-medium text-slate transition-colors hover:text-danger sm:min-h-9"
             >
               <Trash2 className="size-3" aria-hidden="true" />
               Remove
@@ -327,16 +339,21 @@ export function UploadField({
 }
 
 export function SectionCard({
+  id,
   title,
   description,
   children,
 }: {
+  id?: string;
   title: string;
   description?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-[24px] border border-mist bg-white/65 p-5 md:p-6">
+    <section
+      id={id}
+      className="scroll-mt-28 rounded-[24px] border border-mist bg-white/65 p-5 md:p-6"
+    >
       <h2 className="text-lg font-semibold tracking-[-0.02em] text-ink">
         {title}
       </h2>
@@ -388,7 +405,11 @@ export function AddButton({
     <button
       type="button"
       onClick={onClick}
-      className={buttonClasses({ variant: "secondary", size: "sm" })}
+      className={buttonClasses({
+        variant: "secondary",
+        size: "sm",
+        className: "min-h-11 sm:min-h-10",
+      })}
     >
       <Plus className="size-3.5" aria-hidden="true" />
       {label}
@@ -414,9 +435,12 @@ export function EditorActions({
   return (
     <div className="sticky bottom-4 z-20 rounded-2xl border border-mist bg-white/90 p-3 shadow-soft backdrop-blur">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0 text-xs leading-5">
+        <div className="min-w-0 text-xs leading-5" aria-live="polite">
           {error ? (
-            <p className="max-h-24 overflow-auto whitespace-pre-wrap text-danger">
+            <p
+              className="max-h-24 overflow-auto whitespace-pre-wrap text-danger"
+              role="alert"
+            >
               {error}
             </p>
           ) : message ? (
@@ -435,12 +459,19 @@ export function EditorActions({
               size="sm"
               onClick={onDelete}
               disabled={pending}
+              className="min-h-11 sm:min-h-10"
             >
               <Trash2 className="size-3.5" aria-hidden="true" />
               Delete
             </Button>
           ) : null}
-          <Button type="button" size="sm" onClick={onSave} disabled={pending}>
+          <Button
+            type="button"
+            size="sm"
+            onClick={onSave}
+            disabled={pending}
+            className="min-h-11 sm:min-h-10"
+          >
             {pending ? (
               <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
             ) : null}
