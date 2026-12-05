@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { AdminJsonEditor } from "@/components/admin/AdminJsonEditor";
+import { ContentEditor } from "@/components/admin/ContentEditor";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import {
   adminCollections,
@@ -45,7 +45,7 @@ export default async function AdminEditDocumentPage({
       <AdminPageHeader
         eyebrow="Content"
         title={`Edit ${config.singular}`}
-        intro={`Document ID: ${id}. Edit the JSON, save, and the public routes are revalidated immediately.`}
+        intro={`Document ID: ${id}. Edit the fields below, save, and the public routes are revalidated immediately.`}
         action={
           <Link
             href={`/admin/content/${collection}`}
@@ -58,10 +58,10 @@ export default async function AdminEditDocumentPage({
       />
 
       <div className="mt-6">
-        <AdminJsonEditor
+        <ContentEditor
           collection={collection}
           id={id}
-          initialJson={JSON.stringify(document, null, 2)}
+          initialData={document}
           isNew={false}
           canDelete={config.idMode !== "fixed"}
           publicPath={publicPath}

@@ -10,7 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { GithubIcon } from "@/components/ui/BrandIcons";
-import { ArchitectureDiagram } from "@/components/architecture/ArchitectureDiagram";
+import { MermaidDiagram } from "@/components/architecture/MermaidDiagram";
 import { ProjectVisual } from "@/components/brand/ProjectVisual";
 import { CaseSection } from "@/components/content/CaseSection";
 import { CodeBlock } from "@/components/content/CodeBlock";
@@ -29,6 +29,7 @@ import {
   getSiteProfile,
   getStories,
 } from "@/lib/content/repository";
+import { architectureNotes, architectureToMermaid } from "@/lib/mermaid";
 import { projectJsonLd } from "@/lib/seo";
 
 export const revalidate = 300;
@@ -118,24 +119,41 @@ export default async function ProjectPage({
       )
     : [];
 
+  const showSection = (key: keyof NonNullable<typeof project.sections>) =>
+    project.sections?.[key] !== false;
+  const mermaidCode =
+    project.architectureMermaid ??
+    (project.architecture ? architectureToMermaid(project.architecture) : null);
+  const architectureVisible = Boolean(mermaidCode) && showSection("architecture");
+  const customSections = project.customSections ?? [];
+
   const sections = [
-    { id: "context", label: "Context" },
-    ...(project.architecture
+    ...(showSection("context")
+      ? [{ id: "context", label: "Context" }]
+      : []),
+    ...(architectureVisible
       ? [{ id: "architecture", label: "Architecture" }]
       : []),
-    { id: "challenge", label: "Challenge" },
-    ...(project.outcomes.length || opsEntries.length
+    ...(showSection("challenge")
+      ? [{ id: "challenge", label: "Challenge" }]
+      : []),
+    ...(showSection("outcomes") &&
+    (project.outcomes.length || opsEntries.length)
       ? [{ id: "outcomes", label: "Outcomes" }]
       : []),
-    ...(project.codeSamples.length
+    ...(showSection("proof") && project.codeSamples.length
       ? [{ id: "proof", label: "Proof" }]
       : []),
-    ...(project.gallery?.length
+    ...(showSection("gallery") && project.gallery?.length
       ? [{ id: "gallery", label: "Gallery" }]
       : []),
-    ...(project.takeaways.length
+    ...(showSection("takeaways") && project.takeaways.length
       ? [{ id: "takeaways", label: "Takeaways" }]
       : []),
+    ...customSections.map((section, index) => ({
+      id: `custom-${index}`,
+      label: section.title,
+    })),
   ];
 
   const sectionNumber = (id: string) =>
@@ -309,6 +327,7 @@ export default async function ProjectPage({
         </div>
       </nav>
 
+      {showSection("context") ? (
       <CaseSection
         id="context"
         number={sectionNumber("context")}
@@ -324,23 +343,31 @@ export default async function ProjectPage({
           </p>
         </div>
       </CaseSection>
+      ) : null}
 
-      {project.architecture ? (
+      {architectureVisible && mermaidCode ? (
         <CaseSection
           id="architecture"
           number={sectionNumber("architecture")}
           title="Architecture"
-          aside="Select a node to inspect its role. A list view contains the same information."
+          aside="Rendered from the Mermaid source. The diagram source and architecture notes are available below."
           wide
         >
-          <ArchitectureDiagram
-            architecture={project.architecture}
-            projectTitle={project.title}
-            idPrefix={project.slug}
+          <MermaidDiagram
+            code={mermaidCode}
+            caption={
+              project.architectureCaption ?? project.architecture?.caption
+            }
+            notes={
+              project.architecture
+                ? architectureNotes(project.architecture)
+                : undefined
+            }
           />
         </CaseSection>
       ) : null}
 
+      {showSection("challenge") ? (
       <CaseSection
         id="challenge"
         number={sectionNumber("challenge")}
@@ -373,8 +400,9 @@ export default async function ProjectPage({
           </div>
         ) : null}
       </CaseSection>
+      ) : null}
 
-      {project.outcomes.length || opsEntries.length ? (
+      {showSection("outcomes") && (project.outcomes.length || opsEntries.length) ? (
         <CaseSection
           id="outcomes"
           number={sectionNumber("outcomes")}
@@ -422,7 +450,7 @@ export default async function ProjectPage({
         </CaseSection>
       ) : null}
 
-      {project.codeSamples.length ? (
+      {showSection("proof") && project.codeSamples.length ? (
         <CaseSection
           id="proof"
           number={sectionNumber("proof")}
@@ -437,7 +465,7 @@ export default async function ProjectPage({
         </CaseSection>
       ) : null}
 
-      {project.gallery?.length ? (
+      {showSection("gallery") && project.gallery?.length ? (
         <CaseSection
           id="gallery"
           number={sectionNumber("gallery")}
@@ -471,7 +499,7 @@ export default async function ProjectPage({
         </CaseSection>
       ) : null}
 
-      {project.takeaways.length ? (
+      {showSection("takeaways") && project.takeaways.length ? (
         <CaseSection
           id="takeaways"
           number={sectionNumber("takeaways")}
@@ -492,6 +520,22 @@ export default async function ProjectPage({
           </ol>
         </CaseSection>
       ) : null}
+
+      {customSections.map((section, index) => (
+        <CaseSection
+          key={`custom-${index}`}
+          id={`custom-${index}`}
+          number={sectionNumber(`custom-${index}`)}
+          title={section.title}
+          aside="A custom section from the project template."
+        >
+          <div className="case-prose space-y-4">
+            {section.body.split(/\n\n+/).map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </CaseSection>
+      ))}
 
       {relatedStory ? (
         <section className="container-page pb-4">

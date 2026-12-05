@@ -153,6 +153,16 @@ const projectTemplate: Project = {
     ],
     edges: [{ from: "visitors", to: "app" }],
   },
+  sections: {
+    context: true,
+    architecture: true,
+    challenge: true,
+    outcomes: true,
+    proof: true,
+    gallery: true,
+    takeaways: true,
+  },
+  customSections: [],
   codeSamples: [],
   ops: {
     security: "Describe the security boundary.",
@@ -176,6 +186,8 @@ const certificationTemplate = {
     "Describe what the credential covered and what you can apply.",
   fileUrl: null,
   verifyUrl: null,
+  imageUrl: null,
+  imageAlt: "",
   status: "pending",
   publishApproved: false,
   order: 99,
@@ -223,6 +235,3 @@ export function getNewTemplate(collection: AdminCollectionName) {
   }
 }
 
-export function getTemplateJson(collection: AdminCollectionName) {
-  return JSON.stringify(getNewTemplate(collection), null, 2);
-}

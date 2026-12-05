@@ -11,7 +11,7 @@ document, upload media, and review contact messages.
 
 | Area | Capabilities |
 |---|---|
-| Projects | Add/edit/delete, categories, featured order, architecture JSON, outcomes, code samples, image/gallery URLs, publish flag |
+| Projects | Add/edit/delete, categories, featured order, Mermaid architecture source with live preview, editable section template, custom sections, outcomes, code samples, image/gallery uploads, publish flag |
 | Certifications | Add/edit/delete, issuer, category, proof file/verify URL, verification status, publish flag |
 | Engineer stories | Add/edit/delete, sanitized problem/decision/outcome, project link, publish flag |
 | Skill groups | Add/edit/delete, grouped tools, applied-in project links |
@@ -99,54 +99,49 @@ cookie and the admin allowlist/claim before writing.
 
 ## 5. Editing content
 
-Each collection opens a JSON editor containing the complete Firestore document. The server validates
-it against the same Zod schema used by the public site.
+Each collection opens a form-based editor. There is no JSON to hand-write: fill in the fields, upload
+media, and save. The server validates the record against the same Zod schema used by the public site.
 
 - The document ID becomes the URL slug for projects and stories.
 - The editor normalizes `slug`/`id` from the URL ID.
 - `publishApproved` controls whether the document appears in production reads.
 - The public site revalidates immediately after a save or delete.
 - Errors are returned before anything is written.
+- Projects have a section template: show or hide Context, Architecture, Challenge, Outcomes, Proof,
+  Gallery, and Takeaways, then add custom titled sections of your own.
 
 ### Project images
 
-1. Upload a screenshot from `/admin/media`.
-2. Copy the URL.
-3. In the project JSON, set:
+Open the project, use **Cover image** to upload the current site screenshot, and add alt text.
+**Gallery** accepts multiple uploads with alt text and an optional caption. The cover replaces the
+generated visual; the gallery adds a Gallery section to the case study.
 
-```json
-{
-  "imageUrl": "https://firebasestorage.googleapis.com/...",
-  "imageAlt": "Sanitized screenshot of the deployment",
-  "gallery": [
-    {
-      "url": "https://firebasestorage.googleapis.com/...",
-      "alt": "Architecture view",
-      "caption": "Optional caption"
-    }
-  ]
-}
+### Architecture diagrams
+
+Paste Mermaid source into **Architecture diagram** in the project editor. The editor renders a live
+preview, and the public case study renders the same source as a diagram. Example:
+
+```mermaid
+flowchart LR
+  subgraph edge["Edge"]
+    nginx["Nginx"]
+  end
+  subgraph app["Application"]
+    api["Laravel API"]
+  end
+  nginx -->|proxy| api
 ```
-
-`imageUrl` replaces the generated cover. `gallery` adds a Gallery section to the case study.
 
 ### Certifications
 
-Keep `publishApproved` false and `status` pending until the certificate PDF and/or public
-verification URL is available. A pending credential must not be published.
+Upload the certificate image, and optionally the PDF and issuer verification URL. Keep
+`publishApproved` false and `status` pending until that proof exists; a pending credential cannot be
+published. Published credentials get a detail page at `/certifications/[id]`.
 
 ### CV and cover letter
 
-Upload the PDF in `/admin/media`, then paste the URL into the site profile:
-
-```json
-"downloads": {
-  "cv": "https://firebasestorage.googleapis.com/...",
-  "coverLetter": "https://firebasestorage.googleapis.com/..."
-}
-```
-
-The header and `/resume` use these URLs. Keep old files in Storage only as long as needed.
+Open **Site profile**, then upload the CV and cover letter PDFs in **Downloads & portrait**. The
+header and `/resume` use these URLs. Keep old files in Cloudinary only as long as needed.
 
 ## 6. Media
 
@@ -155,7 +150,8 @@ The header and `/resume` use these URLs. Keep old files in Storage only as long 
 - Stored in Cloudinary under `eman-ryan-portfolio/uploads/`.
 - The upload route requires a valid admin session and uses the Cloudinary server SDK; the API secret
   never reaches the browser.
-- Copy the returned Cloudinary URL into the site profile, a certification, or a project image field.
+- The form editors upload directly; you can also copy a URL from `/admin/media` and paste it into a
+  URL field.
 - Deleting a media item removes it from Cloudinary.
 
 ## 7. Local emulator (optional)

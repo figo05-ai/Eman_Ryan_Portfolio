@@ -1,4 +1,5 @@
 import type { SiteProfile } from "@/lib/content/schema";
+import { journey } from "@/content/journey";
 
 export const siteProfile: SiteProfile = {
   name: "Eman Ryan",
@@ -16,6 +17,7 @@ export const siteProfile: SiteProfile = {
     "I care about systems that can be explained. A deployment is not finished when it works once; it is finished when the next person can see what changed, reproduce it, and reverse it. That is the standard I bring to infrastructure work.",
     "My practice spans AWS delivery, Docker Compose, Nginx, Laravel/MySQL/Redis, GitHub Actions, runtime security with gVisor, Falco, and eBPF, and observability with CloudWatch, Prometheus, and Grafana. I document the work as case studies rather than a wall of logos.",
   ],
+  journey,
   currentlyExploring: [
     "Azure and multi-cloud operations",
     "Kubernetes and runtime security",

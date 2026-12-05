@@ -173,17 +173,15 @@ await diagramPage.goto(
   `${baseUrl}/work/academy-aws-contabo-migration`,
   { waitUntil: "load" },
 );
-const diagram = diagramPage.locator('svg[role="group"]').first();
-const nodeCount = await diagram.locator('[role="button"]').count();
-await diagram.locator('[role="button"]').nth(2).click();
-const detailText = await diagramPage
-  .locator('[aria-live="polite"]')
-  .last()
-  .textContent();
-await diagramPage.getByRole("button", { name: "List" }).click();
-const listVisible = await diagramPage
-  .getByRole("button", { name: "List" })
-  .getAttribute("aria-pressed");
+await diagramPage.locator(".mermaid-shell svg").first().waitFor({
+  state: "visible",
+  timeout: 30000,
+});
+const diagram = diagramPage.locator(".mermaid-shell svg").first();
+const nodeCount = await diagram.locator("g.node").count();
+const diagramError = await diagramPage
+  .getByText("The Mermaid diagram could not be rendered.")
+  .count();
 await diagramPage.screenshot({
   path: path.join(outputDir, "project-diagram.png"),
 });
@@ -222,7 +220,7 @@ console.log(JSON.stringify({
   issues,
   consoleErrors,
   filterResult,
-  diagram: { nodeCount, detailText, listVisible },
+  diagram: { nodeCount, diagramError },
   contactState,
   menuClosed,
 }, null, 2));

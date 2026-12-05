@@ -122,7 +122,11 @@ export default async function AboutPage() {
             intro="Foundations, practice, and work in progress. No dates or employers are invented; those are added only after owner approval."
           />
           <div className="mt-10 max-w-3xl">
-            <JourneyTimeline milestones={journey} />
+            <JourneyTimeline
+              milestones={
+                profile.journey?.length ? profile.journey : journey
+              }
+            />
           </div>
         </div>
       </section>

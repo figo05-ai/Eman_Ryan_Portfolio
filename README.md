@@ -75,7 +75,7 @@ Never expose the Firebase Admin credentials to the browser. They are used only i
 The content source of truth is versioned TypeScript in `content/`:
 
 - `content/site.ts` — name, positioning, contact channels, CV/cover-letter URLs, portrait
-- `content/projects.ts` — case studies, architecture nodes/edges, outcomes, operating notes
+- `content/projects.ts` — case studies, Mermaid architecture source, outcomes, operating notes
 - `content/certifications.ts` — credential records
 - `content/skills.ts` — grouped skills with applied-in project links
 - `content/stories.ts` — sanitized engineer stories
@@ -153,12 +153,9 @@ server actions re-check the session and admin identity. The public site never lo
 
 ## Contact form
 
-The form is wired but disabled until a delivery path exists. Choose one:
-
-1. **Firestore**: fill Firebase Admin env values. Messages are written to `messages` by the server
-   route with validation, a honeypot, and a Firestore-backed rate limit.
-2. **Webhook**: set `CONTACT_WEBHOOK_URL`. The route forwards the validated message.
-3. **Email notification**: set Resend env values in addition to one of the above.
+The form is live when Firebase Admin env values are present. Messages are written to the `messages`
+collection by the server route with validation, a honeypot, and a Firestore-backed rate limit. The
+owner reads them at `/admin/messages`. An optional webhook or email notification can be added later.
 
 The browser never receives Firebase Admin credentials. Client-side writes to `messages` are
 denied by `firestore.rules`.
@@ -177,7 +174,7 @@ The code is portable between Vercel and Firebase App Hosting.
 
 - Connect the repository in the Firebase console.
 - Add the same env values as secrets.
-- Firestore, Storage, and the app can live in one Firebase project.
+- Firestore, Auth, and the app can live in one Firebase project; media lives in Cloudinary.
 
 After content changes, call the revalidation endpoint if you are not relying on the 5-minute ISR
 fallback:
@@ -200,8 +197,8 @@ app/
   layout.tsx             Root HTML, fonts, metadata
   sitemap/robots/manifest
 components/
-  admin/                 Admin shell, JSON editor, upload and message actions
-  architecture/          Interactive architecture diagram + list fallback
+  admin/                 Admin shell, form editors, media uploader and message actions
+  architecture/          Mermaid diagram renderer
   brand/                 Logo, project visuals, infrastructure map
   content/               Case-study sections, credentials, skills, timeline
   forms/                 Contact form
@@ -251,8 +248,9 @@ storage.rules            Public assets read; private storage denied
 ## Design and accessibility
 
 - WCAG 2.2 AA target: semantic landmarks, one H1 per page, visible focus, skip link, 44px targets,
-  labelled controls, keyboard-operable diagram/list toggle, reduced-motion support.
-- The architecture diagram has a full text/list alternative; nodes are buttons with descriptions.
+  labelled controls, reduced-motion support.
+- Architecture diagrams render from Mermaid source and expose the source plus a text list of layers
+  and nodes underneath, so the information is available without reading the SVG.
 - The hero map is thematic, not a claim about a client architecture.
 - Motion is CSS-first; the pipeline dot and topology reveal run once. `prefers-reduced-motion`
   removes the motion and leaves the information visible.
@@ -270,8 +268,9 @@ The build is intentionally honest about missing owner inputs:
 - The CV is live at `public/downloads/eman-ryan-cv.pdf` and is wired to the header and `/resume`.
   The general cover letter is still pending.
 - Credentials are candidate records with `publishApproved: false`; they show as verification
-  pending in preview mode until certificate proof is supplied.
+  pending in preview mode until a certificate image, PDF, or verification URL is supplied.
 - Client project links, screenshots, and sanitized code samples are omitted rather than invented.
+  Upload real screenshots and Mermaid diagrams from `/admin` when they are available.
 - The portrait is the ER monogram, not an AI-generated face.
 
 See `docs/ASSETS-TO-SUPPLY.md` for the exact list still needed before launch.
@@ -284,8 +283,8 @@ See `docs/ASSETS-TO-SUPPLY.md` for the exact list still needed before launch.
 - The site follows the handoff's 70% editorial / 30% technical-interaction balance.
 - The public role is **Cloud & DevSecOps Engineer**, aligned with the supplied CV.
 - English is the default language. Arabic/RTL is a phase-2 option, not silently mixed in.
-- No admin panel is included yet. The data model and rules are ready for one; content is currently
-  managed through the seed and Firebase console.
+- The admin panel is included: form-based editors for every public collection, media uploads via
+  Cloudinary, publish toggles, and a contact-message inbox.
 - Firebase Admin v12 is pinned because the runtime is Node 22; check compatibility before upgrading.
 
 ## Notes on unused Firebase services
@@ -300,6 +299,6 @@ all reads/writes if it exists in the project.
 - Code samples must be sanitized and explicitly flagged `sanitized: true`.
 - Firestore rules allow public reads only for approved content; writes require an admin claim.
 - `messages` and `rateLimits` are server-only.
-- The CSP allows the minimum needed for Next.js and Firebase Storage. Tighten it with nonces when
-  the final third-party script list is known.
+- The CSP allows the minimum needed for Next.js, Firebase Auth/Firestore, and Cloudinary media.
+  Tighten it with nonces when the final third-party script list is known.
 - Rotate any key that has ever been committed before publishing a repository.

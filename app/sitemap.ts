@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
-import { getProjects } from "@/lib/content/repository";
+import { getCertifications, getProjects } from "@/lib/content/repository";
 import { siteUrl } from "@/lib/site";
 
 export const revalidate = 300;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const projects = await getProjects();
+  const [projects, certifications] = await Promise.all([
+    getProjects(),
+    getCertifications(),
+  ]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     "",
@@ -30,5 +33,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: project.featured ? 0.8 : 0.6,
   }));
 
-  return [...staticRoutes, ...projectRoutes];
+  const certificationRoutes: MetadataRoute.Sitemap = certifications.map(
+    (certification) => ({
+      url: `${siteUrl}/certifications/${certification.id}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    }),
+  );
+
+  return [...staticRoutes, ...projectRoutes, ...certificationRoutes];
 }

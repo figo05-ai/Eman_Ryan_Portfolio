@@ -13,7 +13,7 @@ The build intentionally leaves these as honest pending states rather than invent
 
 - **Supplied:** `public/downloads/eman-ryan-cv.pdf` (from the owner's CV).
 - General cover letter PDF, if it should be public.
-- Certificate PDFs and public verification URLs for each claimed credential.
+- Certificate images (the actual certificate), PDFs, and public verification URLs for each claimed credential.
 - A decision on whether certificates should be individually downloadable or verify-only.
 
 ## Contact
@@ -25,8 +25,8 @@ The build intentionally leaves these as honest pending states rather than invent
 - Confirmation that the phone number may remain public on the site. It is currently published from
   the CV; set `contact.phone` to `null` in `content/site.ts` to remove it from the site (the CV PDF
   still contains it).
-- A decision on direct links only vs. an enabled contact form.
-- Privacy/consent wording if the form stores messages.
+- Confirm the enabled contact form is acceptable; it stores messages in Firestore and shows them in `/admin/messages`.
+- Privacy/consent wording for the stored messages.
 
 ## Projects
 
@@ -70,8 +70,8 @@ in the seed with verification still pending.
 
 ## File conventions
 
-- Logos: `public/brand/eman-ryan-*.svg`
-- Project images: `public/projects/<project-slug>/<descriptive-name>.webp`
-- Downloads: `public/downloads/<document>-v<version>.pdf`
-- Do not use spaces or customer names in public filenames.
+- Brand assets that ship with the app: `public/`.
+- Project screenshots and certificate images: upload through `/admin` to Cloudinary.
+- CVs, cover letters, and certificate PDFs: upload through `/admin` to Cloudinary.
+- Use descriptive public titles and alt text.
 - Keep original, unredacted files outside the repository.

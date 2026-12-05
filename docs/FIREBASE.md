@@ -4,28 +4,32 @@
 
 | Collection / document | Fields | Read by |
 |---|---|---|
-| `site/profile` | name, role, headline, about, contact, downloads, currentlyExploring | Server only |
+| `site/profile` | name, role, headline, about, journey, contact, downloads, currentlyExploring | Server only |
 | `projects/{slug}` | case-study fields, `publishApproved`, `verification` | Public page server code |
 | `certifications/{id}` | issuer, status, proof URLs, `publishApproved` | Public page server code |
 | `stories/{slug}` | sanitized problem/decision/outcome | Public page server code |
 | `skillGroups/{id}` | grouped tools, `appliedIn` project slugs | Public page server code |
 | `messages/{id}` | contact message, `status: new`, timestamps, hashed IP | Admin only |
+| `rateLimits/{hash}` | `windowStart`, `count` | Server only |
 
 Media files live in **Cloudinary**, not Firestore or Firebase Storage. Firebase Storage rules remain
 in the repository for optional future use.
-| `rateLimits/{hash}` | `windowStart`, `count` | Server only |
 
 The server reads with the Firebase Admin SDK. The public UI does not load the Firebase client
 SDK, which keeps the bundle small and avoids exposing database configuration.
 
 ## Write flow
 
-1. Content is edited in `content/`.
-2. `npm run validate:content` checks the schema and cross-references.
-3. `npm run seed` upserts the documents into Firestore with `merge: true`.
-4. Set `CONTENT_SOURCE=firestore` and restart.
-5. The public pages revalidate every 5 minutes. A future admin can call
-   `POST /api/revalidate` with `REVALIDATE_SECRET` for immediate updates.
+There are two write paths:
+
+1. **Admin (normal):** sign in at `/admin`, edit the form fields, save. The server action validates the
+   document, writes it with the Admin SDK, records `updatedBy`/`updatedAt`, and calls
+   `revalidatePath`.
+2. **Seed (versioned snapshot):** edit `content/`, run `npm run validate:content`, then `npm run seed`
+   to upsert the documents into Firestore with `merge: true`.
+
+Set `CONTENT_SOURCE=firestore` so the public pages read Firestore. Pages also revalidate every 5
+minutes as a fallback.
 
 ## Contact flow
 
@@ -48,18 +52,19 @@ SDK, which keeps the bundle small and avoids exposing database configuration.
 - `messages` and `rateLimits` are server-only.
 - Storage `public/**` is public read; writes require an admin claim. `private/**` is denied.
 
-## Future admin surface
+## Admin surface
 
-The data model is ready for a small admin route, but it is intentionally not included in the first
-build. When it is added:
+The admin is implemented at `/admin`:
 
-- Use Firebase Auth email/password with a custom `admin: true` claim.
-- Use an HttpOnly session cookie verified with the Admin SDK on the server.
-- Generate short-lived signed upload URLs for Storage instead of exposing broad write rules.
-- Add a publish toggle, draft preview, ordering controls, and an audit field (`updatedBy`,
-  `updatedAt`).
-- Trigger `/api/revalidate` or call `revalidatePath` from the server action after a publish.
-- Keep the admin bundle separate from the public pages.
+- Firebase Auth email/password plus an `ADMIN_EMAILS` allowlist (or `admin: true` claim).
+- HttpOnly `__session` cookie verified with the Admin SDK on the server.
+- Form-based editors for projects, certifications, stories, skill groups, and the site profile.
+- Publish toggles, ordering controls, section templates, and audit fields (`updatedBy`, `updatedAt`).
+- Cloudinary uploads through an authenticated server route; the API secret stays on the server.
+- `revalidatePath` after every save or delete.
+- The admin bundle is separate from the public pages.
+
+See `docs/ADMIN.md` for the workflow.
 
 ## Backup and rollback
 

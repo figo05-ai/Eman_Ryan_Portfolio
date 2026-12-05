@@ -139,6 +139,13 @@ export const getCertifications = cache(async (): Promise<Certification[]> => {
     .sort((a, b) => a.order - b.order);
 });
 
+export const getCertificationById = cache(
+  async (id: string): Promise<Certification | null> => {
+    const certifications = await getCertifications();
+    return certifications.find((certification) => certification.id === id) ?? null;
+  },
+);
+
 export const getStories = cache(async (): Promise<Story[]> => {
   const all = await readCollection(
     "stories",

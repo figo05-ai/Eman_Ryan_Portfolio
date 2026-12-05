@@ -86,10 +86,12 @@ bars or percentages.
 
 ## Update site profile, contact links, and downloads
 
-Edit `content/site.ts`:
+Edit `content/site.ts`, or use **Site profile** in `/admin` (recommended):
 
 - `contact` — only approved public URLs/numbers. Use `null` for anything not approved.
 - `downloads.cv` / `downloads.coverLetter` — approved PDF URLs. Use `null` until supplied.
+- `journey` — the About-page timeline. Keep the status honest (`foundation`, `practice`,
+  `current`, `next`).
 - `currentlyExploring` — label learning paths, not production claims.
 - `portraitUrl` — an approved real photo. Keep `null` to use the ER monogram.
 
@@ -97,10 +99,11 @@ Edit `content/site.ts`:
 
 - Prefer authentic, sanitized screenshots or the supplied vector diagrams.
 - Do not use made-up client screenshots, stock server photos, AI portraits, or fake certificate art.
-- Store project images under `public/projects/` or Firebase Storage; use descriptive filenames and
-  alt text.
-- Store approved PDFs under `public/downloads/` or Firebase Storage; never publish an unrestricted
-  archive of personal documents.
+- Upload project images, certificate images, and approved PDFs through `/admin` to Cloudinary. Use
+  descriptive alt text. Project covers should be current screenshots of the running site.
+- Never publish an unrestricted archive of personal documents.
+- Architecture diagrams use Mermaid source (`flowchart LR`, subgraphs, labeled edges). Store the
+  source in the project record so the diagram stays editable.
 - Sanitize every screenshot: no tokens, private IPs, customer names, billing data, or private repo
   paths.
 

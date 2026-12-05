@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { AdminJsonEditor } from "@/components/admin/AdminJsonEditor";
+import { ContentEditor } from "@/components/admin/ContentEditor";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import {
   adminCollections,
-  getTemplateJson,
+  getNewTemplate,
   isAdminCollection,
 } from "@/lib/admin/collections";
 import { getAdminDocument } from "@/lib/admin/data";
@@ -42,10 +42,7 @@ export default async function AdminNewDocumentPage({
     if (existing) redirect("/admin/content/site/profile");
   }
 
-  const template = JSON.parse(getTemplateJson(collection)) as Record<
-    string,
-    unknown
-  >;
+  const template = getNewTemplate(collection) as Record<string, unknown>;
   const initialId = isSite
     ? "profile"
     : typeof template.slug === "string"
@@ -59,7 +56,7 @@ export default async function AdminNewDocumentPage({
       <AdminPageHeader
         eyebrow="Content"
         title={`New ${config.singular}`}
-        intro="Start from the schema template, replace the placeholders, and save. The document ID becomes the URL slug where applicable."
+        intro="Start from a pre-filled template, replace the placeholders, and save. The document ID becomes the URL slug where applicable."
         action={
           <Link
             href={`/admin/content/${collection}`}
@@ -72,10 +69,10 @@ export default async function AdminNewDocumentPage({
       />
 
       <div className="mt-6">
-        <AdminJsonEditor
+        <ContentEditor
           collection={collection}
           id={initialId}
-          initialJson={JSON.stringify(template, null, 2)}
+          initialData={template}
           isNew
           canDelete={false}
           publicPath={null}

@@ -1,4 +1,6 @@
-import { Award, ExternalLink, FileText, Lock } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Award } from "lucide-react";
 import { Chip } from "@/components/ui/Chip";
 import type { Certification } from "@/lib/content/schema";
 import { cn } from "@/lib/utils";
@@ -30,68 +32,75 @@ export function CredentialCard({
   className?: string;
 }) {
   return (
-    <article
+    <Link
+      href={`/certifications/${certification.id}`}
       className={cn(
-        "flex flex-col rounded-[24px] border border-mist bg-white/70 p-5",
+        "group flex flex-col overflow-hidden rounded-[24px] border border-mist bg-white/70 transition-colors hover:border-brand/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ivory",
         className,
       )}
     >
-      <div className="flex items-start justify-between gap-3">
-        <span className="flex size-10 items-center justify-center rounded-full bg-iris-soft text-brand">
-          <Award className="size-[18px]" aria-hidden="true" />
-        </span>
-        <Chip tone={certification.status === "verified" ? "iris" : "neutral"}>
-          {certification.status === "verified"
-            ? "Verified"
-            : "Verification pending"}
-        </Chip>
+      <div className="relative aspect-[4/3] overflow-hidden border-b border-mist bg-iris-soft/60">
+        {certification.imageUrl ? (
+          <Image
+            src={certification.imageUrl}
+            alt={
+              certification.imageAlt ||
+              `${certification.title} certificate`
+            }
+            fill
+            unoptimized
+            sizes="(max-width: 768px) 100vw, 33vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.015]"
+          />
+        ) : (
+          <>
+            <div className="dot-grid absolute inset-0 opacity-50" aria-hidden="true" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
+              <span className="flex size-14 items-center justify-center rounded-full border border-white/80 bg-white/70 text-brand shadow-soft">
+                <Award className="size-6" aria-hidden="true" />
+              </span>
+              <span className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-slate">
+                Certificate image pending upload
+              </span>
+            </div>
+          </>
+        )}
+        <div className="absolute right-3 top-3">
+          <Chip
+            tone={certification.status === "verified" ? "iris" : "neutral"}
+          >
+            {certification.status === "verified"
+              ? "Verified"
+              : "Verification pending"}
+          </Chip>
+        </div>
       </div>
 
-      <p className="mt-5 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-slate">
-        {typeLabels[certification.credentialType]} ·{" "}
-        {categoryLabels[certification.category]}
-      </p>
-      <h3 className="mt-2 text-lg font-semibold leading-snug tracking-[-0.025em] text-ink">
-        {certification.title}
-      </h3>
-      <p className="mt-1 text-sm text-slate">{certification.issuer}</p>
-
-      {!compact ? (
-        <p className="mt-4 text-sm leading-6 text-slate">
-          {certification.learningOutcome}
+      <div className="flex flex-1 flex-col p-5">
+        <p className="text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-slate">
+          {typeLabels[certification.credentialType]} ·{" "}
+          {categoryLabels[certification.category]}
         </p>
-      ) : null}
+        <h3 className="mt-2 text-lg font-semibold leading-snug tracking-[-0.025em] text-ink">
+          {certification.title}
+        </h3>
+        <p className="mt-1 text-sm text-slate">{certification.issuer}</p>
 
-      <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
-        {certification.fileUrl ? (
-          <a
-            href={certification.fileUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-mist bg-white/70 px-3.5 text-xs font-semibold text-ink transition-colors hover:border-brand/30"
-          >
-            <FileText className="size-3.5" aria-hidden="true" />
-            View PDF
-          </a>
-        ) : null}
-        {certification.verifyUrl ? (
-          <a
-            href={certification.verifyUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-mist bg-white/70 px-3.5 text-xs font-semibold text-ink transition-colors hover:border-brand/30"
-          >
-            <ExternalLink className="size-3.5" aria-hidden="true" />
-            Verify
-          </a>
-        ) : null}
-        {!certification.fileUrl && !certification.verifyUrl ? (
-          <p className="inline-flex items-center gap-1.5 text-xs leading-5 text-slate">
-            <Lock className="size-3.5" aria-hidden="true" />
-            Proof and verification link pending owner approval.
+        {!compact ? (
+          <p className="mt-3 text-sm leading-6 text-slate">
+            {certification.learningOutcome}
           </p>
         ) : null}
+
+        <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+          <span className="text-sm font-semibold text-brand">
+            View credential
+          </span>
+          <span className="inline-flex size-9 items-center justify-center rounded-full border border-mist bg-white/60 text-brand transition-colors group-hover:border-brand/30 group-hover:bg-iris-soft">
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </span>
+        </div>
       </div>
-    </article>
+    </Link>
   );
 }

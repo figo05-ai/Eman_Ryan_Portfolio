@@ -138,6 +138,27 @@ export const projectSchema = z.object({
   tradeoffs: z.array(z.string().min(1)).default([]),
   outcomes: z.array(outcomeSchema).default([]),
   architecture: architectureSchema.optional(),
+  architectureMermaid: z.string().optional(),
+  architectureCaption: z.string().optional(),
+  sections: z
+    .object({
+      context: z.boolean().default(true),
+      architecture: z.boolean().default(true),
+      challenge: z.boolean().default(true),
+      outcomes: z.boolean().default(true),
+      proof: z.boolean().default(true),
+      gallery: z.boolean().default(true),
+      takeaways: z.boolean().default(true),
+    })
+    .optional(),
+  customSections: z
+    .array(
+      z.object({
+        title: z.string().min(2),
+        body: z.string().min(2),
+      }),
+    )
+    .optional(),
   codeSamples: z.array(codeSampleSchema).default([]),
   liveUrl: z.string().url().optional(),
   repoUrl: z.string().url().optional(),
@@ -177,8 +198,11 @@ export const certificationSchema = z.object({
     "training",
   ]),
   learningOutcome: z.string().min(10),
+  details: z.string().optional(),
   fileUrl: z.string().url().nullable().optional(),
   verifyUrl: z.string().url().nullable().optional(),
+  imageUrl: z.string().min(1).nullable().optional(),
+  imageAlt: z.string().optional(),
   status: z.enum(["verified", "pending"]),
   publishApproved: z.boolean(),
   order: z.number().int().nonnegative(),
@@ -222,6 +246,16 @@ export const skillGroupSchema = z.object({
 
 export type SkillGroup = z.infer<typeof skillGroupSchema>;
 
+export const journeyMilestoneSchema = z.object({
+  id: z.string().min(2),
+  label: z.string().min(2),
+  title: z.string().min(2),
+  description: z.string().min(20),
+  status: z.enum(["foundation", "practice", "current", "next"]),
+});
+
+export type JourneyMilestone = z.infer<typeof journeyMilestoneSchema>;
+
 export const contactChannelsSchema = z.object({
   email: z.string().email().nullable(),
   phone: z.string().nullable(),
@@ -234,6 +268,7 @@ export const contactChannelsSchema = z.object({
 
 export type ContactChannels = z.infer<typeof contactChannelsSchema>;
 
+
 export const siteProfileSchema = z.object({
   name: z.string().min(2),
   displayName: z.string().min(2),
@@ -243,6 +278,7 @@ export const siteProfileSchema = z.object({
   positioning: z.string().min(20),
   intro: z.string().min(40),
   about: z.array(z.string().min(20)).min(1),
+  journey: z.array(journeyMilestoneSchema).optional(),
   currentlyExploring: z.array(z.string().min(2)).default([]),
   contact: contactChannelsSchema,
   downloads: z.object({
@@ -267,12 +303,3 @@ export const contactRequestSchema = z.object({
 
 export type ContactRequest = z.infer<typeof contactRequestSchema>;
 
-export const journeyMilestoneSchema = z.object({
-  id: z.string().min(2),
-  label: z.string().min(2),
-  title: z.string().min(2),
-  description: z.string().min(20),
-  status: z.enum(["foundation", "practice", "current", "next"]),
-});
-
-export type JourneyMilestone = z.infer<typeof journeyMilestoneSchema>;
