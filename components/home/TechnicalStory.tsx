@@ -39,7 +39,7 @@ export function TechnicalStory({
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate">
                 {story.title}
               </p>
-              <span className="rounded-full border border-coral/25 bg-coral/10 px-2.5 py-1 text-[0.65rem] font-medium text-ink">
+              <span className="rounded-full border border-coral/25 bg-white/70 px-2.5 py-1 text-[0.65rem] font-medium text-ink">
                 Sanitized incident note
               </span>
             </div>

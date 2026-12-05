@@ -81,7 +81,7 @@ export function MermaidDiagram({
   return (
     <figure
       className={cn(
-        "rounded-[28px] border border-mist bg-white/65 p-4 md:p-6",
+        "rounded-[30px] border border-mist bg-white/65 p-4 md:p-6",
         className,
       )}
     >
@@ -92,13 +92,13 @@ export function MermaidDiagram({
           dangerouslySetInnerHTML={{ __html: svg }}
         />
       ) : error ? (
-        <div className="rounded-2xl border border-coral/25 bg-coral/10 p-4">
+        <div className="rounded-2xl border border-coral/25 bg-white/70 p-4">
           <p className="flex items-center gap-2 text-sm font-semibold text-ink">
             <AlertTriangle className="size-4 text-coral" aria-hidden="true" />
             The Mermaid diagram could not be rendered.
           </p>
           <p className="mt-2 text-xs leading-5 text-slate">{error}</p>
-          <pre className="mt-3 max-h-72 overflow-auto whitespace-pre-wrap font-mono text-[0.7rem] leading-5 text-slate">
+          <pre className="mt-3 max-h-72 overflow-auto whitespace-pre-wrap font-mono text-[0.82rem] leading-5 text-slate">
             {code}
           </pre>
         </div>
@@ -128,7 +128,7 @@ export function MermaidDiagram({
         <div className="mt-2 flex justify-end">
           <CopyButton code={code} />
         </div>
-        <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap font-mono text-[0.7rem] leading-5 text-slate">
+        <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap font-mono text-[0.82rem] leading-5 text-slate">
           {code}
         </pre>
       </details>

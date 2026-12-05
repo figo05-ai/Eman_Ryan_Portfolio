@@ -61,7 +61,7 @@ export default async function ContactPage() {
       <div className="container-page py-10 md:py-14">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           <div className="min-w-0 lg:col-span-5">
-            <div className="min-w-0 rounded-[28px] border border-mist bg-white/65 p-6">
+            <div className="min-w-0 rounded-[30px] border border-mist bg-white/65 p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate">
                 Direct channels
               </p>
@@ -139,7 +139,7 @@ export default async function ContactPage() {
               </div>
             </div>
 
-            <div className="mt-4 rounded-[24px] border border-mist bg-ivory/70 p-5 text-sm leading-6 text-slate">
+            <div className="mt-4 rounded-[20px] border border-mist bg-ivory/70 p-5 text-sm leading-6 text-slate">
               <p className="font-semibold text-ink">Privacy</p>
               <p className="mt-1.5">
                 Messages are stored only to respond to the inquiry. They are not

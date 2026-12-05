@@ -94,7 +94,7 @@ export function ProjectCard({
         <h3 className="text-2xl font-semibold leading-[1.12] tracking-[-0.035em] text-ink md:text-[1.7rem]">
           {project.title}
         </h3>
-        <p className="mt-3 max-w-xl text-sm leading-6 text-slate md:text-[0.95rem] md:leading-7">
+        <p className="mt-3 max-w-xl text-base leading-7 text-ink">
           {project.shortSummary}
         </p>
 

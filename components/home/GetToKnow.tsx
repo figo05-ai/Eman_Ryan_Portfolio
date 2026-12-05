@@ -44,7 +44,7 @@ export function GetToKnow({ socialLinks }: { socialLinks: ContactChannel[] }) {
       aria-label="Get to know my work"
       className="container-page -mt-2 scroll-mt-24 pb-2 md:-mt-4"
     >
-      <div className="rounded-[28px] border border-mist bg-white/70 p-3 shadow-[0_20px_60px_-46px_rgba(32,39,71,0.4)] backdrop-blur-sm md:p-4">
+      <div className="rounded-[30px] border border-mist bg-white/70 p-3 shadow-[0_20px_60px_-46px_rgba(32,39,71,0.4)] backdrop-blur-sm md:p-4">
         <div className="grid gap-3 md:grid-cols-12 md:items-center">
           <div className="px-3 py-2 md:col-span-3 md:px-4">
             <p className="eyebrow">

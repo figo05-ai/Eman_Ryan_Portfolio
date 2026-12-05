@@ -74,7 +74,7 @@ export function MediaUploader() {
   }
 
   return (
-    <section className="overflow-hidden rounded-[24px] border border-mist bg-white/65">
+    <section className="overflow-hidden rounded-[20px] border border-mist bg-white/65">
       <div className="p-5 md:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -184,7 +184,7 @@ export function MediaUploader() {
         {error ? (
           <div
             role="alert"
-            className="mt-4 flex items-start gap-2 rounded-xl border border-coral/25 bg-coral/10 px-3.5 py-3 text-sm leading-6 text-ink"
+            className="mt-4 flex items-start gap-2 rounded-xl border border-coral/25 bg-white/70 px-3.5 py-3 text-sm leading-6 text-ink"
           >
             <X className="mt-1 size-4 shrink-0 text-coral" aria-hidden="true" />
             <p>{error}</p>
@@ -245,7 +245,7 @@ export function MediaUploader() {
             </button>
           </div>
 
-          <p className="mt-3 break-all rounded-lg border border-brand/10 bg-white/60 px-2.5 py-2 font-mono text-[0.65rem] leading-5 text-slate">
+          <p className="mt-3 break-all rounded-xl border border-brand/10 bg-white/60 px-2.5 py-2 font-mono text-[0.65rem] leading-5 text-slate">
             {uploadedUrl}
           </p>
           <p className="mt-2 text-[0.68rem] leading-5 text-slate">

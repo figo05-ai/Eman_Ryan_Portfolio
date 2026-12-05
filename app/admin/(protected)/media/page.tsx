@@ -45,7 +45,7 @@ export default async function AdminMediaPage() {
       </div>
 
       {!result.configured ? (
-        <div className="mt-6 rounded-2xl border border-coral/25 bg-coral/10 px-4 py-3 text-sm leading-6 text-ink">
+        <div className="mt-6 rounded-2xl border border-coral/25 bg-white/70 px-4 py-3 text-sm leading-6 text-ink">
           Cloudinary is not configured. Add CLOUDINARY_CLOUD_NAME,
           CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET to the environment.
         </div>
@@ -58,7 +58,7 @@ export default async function AdminMediaPage() {
             return (
               <li
                 key={item.path}
-                className="overflow-hidden rounded-[24px] border border-mist bg-white/65"
+                className="overflow-hidden rounded-[20px] border border-mist bg-white/65"
               >
                 <div className="relative aspect-[4/3] bg-ivory">
                   {isImage ? (
@@ -109,7 +109,7 @@ export default async function AdminMediaPage() {
           })}
         </ul>
       ) : (
-        <div className="mt-6 rounded-[24px] border border-dashed border-mist bg-white/50 px-6 py-14 text-center">
+        <div className="mt-6 rounded-[20px] border border-dashed border-mist bg-white/50 px-6 py-14 text-center">
           <h2 className="text-xl font-semibold tracking-[-0.03em] text-ink">
             No files yet.
           </h2>

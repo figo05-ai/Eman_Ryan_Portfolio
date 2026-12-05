@@ -133,7 +133,7 @@ export function ContactForm({
   if (status === "success") {
     return (
       <div
-        className="rounded-[26px] border border-brand/20 bg-white/75 p-6 md:p-8"
+        className="rounded-[20px] border border-brand/20 bg-white/75 p-6 md:p-8"
         aria-live="polite"
       >
         <span className="flex size-12 items-center justify-center rounded-full bg-iris-soft text-brand">
@@ -160,7 +160,7 @@ export function ContactForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-[26px] border border-mist bg-white/70 p-5 md:p-7"
+      className="rounded-[20px] border border-mist bg-white/70 p-5 md:p-7"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -177,7 +177,7 @@ export function ContactForm({
       </div>
 
       {!deliveryConfigured ? (
-        <div className="mt-5 rounded-2xl border border-coral/25 bg-coral/10 px-4 py-3 text-sm leading-6 text-ink">
+        <div className="mt-5 rounded-2xl border border-coral/25 bg-white/70 px-4 py-3 text-sm leading-6 text-ink">
           <p className="font-semibold">The form is in preview mode.</p>
           <p className="mt-1 text-slate">
             Submission will be enabled once the contact inbox is connected. The
@@ -367,7 +367,7 @@ export function ContactForm({
 
       {status === "error" ? (
         <p
-          className="mt-4 rounded-xl border border-coral/25 bg-coral/10 px-3.5 py-2.5 text-sm leading-6 text-ink"
+          className="mt-4 rounded-xl border border-coral/25 bg-white/70 px-3.5 py-2.5 text-sm leading-6 text-ink"
           aria-live="polite"
         >
           {serverError}

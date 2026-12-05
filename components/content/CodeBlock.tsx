@@ -38,7 +38,7 @@ export async function CodeBlock({ sample }: { sample: CodeSample }) {
         </div>
       </div>
       <div
-        className="max-h-[32rem] overflow-auto p-4 text-[0.8rem] leading-6 [&_pre]:m-0 [&_pre]:bg-transparent [&_code]:font-mono"
+        className="max-h-[32rem] overflow-auto p-4 text-[0.85rem] leading-6 [&_pre]:m-0 [&_pre]:bg-transparent [&_code]:font-mono"
         dangerouslySetInnerHTML={{ __html: highlighted }}
       />
       <figcaption className="sr-only">

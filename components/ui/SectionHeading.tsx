@@ -39,7 +39,7 @@ export function SectionHeading({
           {title}
         </h2>
         {intro ? (
-          <div className="mt-5 max-w-2xl text-base leading-7 text-slate md:text-lg md:leading-8">
+          <div className="mt-5 max-w-2xl text-base leading-7 text-ink md:text-lg md:leading-8">
             {intro}
           </div>
         ) : null}

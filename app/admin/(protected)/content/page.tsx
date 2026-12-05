@@ -50,7 +50,7 @@ export default async function AdminContentPage() {
             <Link
               key={key}
               href={href}
-              className="group rounded-[24px] border border-mist bg-white/65 p-5 transition-colors hover:border-brand/30 hover:bg-white"
+              className="group rounded-[20px] border border-mist bg-white/65 p-5 transition-colors hover:border-brand/30 hover:bg-white"
             >
               <div className="flex items-start justify-between gap-3">
                 <span className="flex size-10 items-center justify-center rounded-full bg-iris-soft text-brand">

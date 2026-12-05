@@ -56,7 +56,7 @@ export default async function ResumePage() {
 
       <div className="container-page py-10 md:py-14">
         <div className="grid gap-4 md:grid-cols-2">
-          <article className="rounded-[28px] border border-mist bg-white/70 p-6 md:p-7">
+          <article className="rounded-[30px] border border-mist bg-white/70 p-6 md:p-7">
             <div className="flex items-start justify-between gap-4">
               <span className="flex size-12 items-center justify-center rounded-full bg-iris-soft text-brand">
                 <FileText className="size-5" aria-hidden="true" />
@@ -98,7 +98,7 @@ export default async function ResumePage() {
 
           <article
             id="cover-letter"
-            className="scroll-mt-28 rounded-[28px] border border-mist bg-white/70 p-6 md:p-7"
+            className="scroll-mt-28 rounded-[30px] border border-mist bg-white/70 p-6 md:p-7"
           >
             <div className="flex items-start justify-between gap-4">
               <span className="flex size-12 items-center justify-center rounded-full bg-powder text-brand">
@@ -141,7 +141,7 @@ export default async function ResumePage() {
         </div>
 
         <div className="mt-6 grid gap-4 md:grid-cols-12">
-          <article className="rounded-[26px] border border-mist bg-ivory/70 p-6 md:col-span-7">
+          <article className="rounded-[20px] border border-mist bg-ivory/70 p-6 md:col-span-7">
             <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-ink">
               What the CV covers
             </h2>
@@ -155,7 +155,7 @@ export default async function ResumePage() {
             </ul>
           </article>
 
-          <article className="flex flex-col justify-between rounded-[26px] border border-mist bg-white/70 p-6 md:col-span-5">
+          <article className="flex flex-col justify-between rounded-[20px] border border-mist bg-white/70 p-6 md:col-span-5">
             <div>
               <span className="flex size-10 items-center justify-center rounded-full bg-iris-soft text-brand">
                 <Award className="size-[18px]" aria-hidden="true" />

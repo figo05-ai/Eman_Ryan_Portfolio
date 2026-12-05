@@ -13,7 +13,7 @@ export function ContactCTA({ channels }: { channels: ContactChannel[] }) {
       className="container-page scroll-mt-24 pb-16 md:pb-24"
     >
       <div
-        className="relative overflow-hidden rounded-[36px] border border-iris/20 bg-iris-soft p-7 md:p-12 lg:p-14"
+        className="relative overflow-hidden rounded-[30px] border border-iris/20 bg-iris-soft p-7 md:p-12 lg:p-14"
         data-reveal
       >
         <div className="dot-grid absolute inset-0 opacity-50" aria-hidden="true" />

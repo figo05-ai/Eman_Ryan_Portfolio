@@ -32,7 +32,7 @@ export function PageHero({
         </div>
         <div className="md:col-span-4">
           <div
-            className="max-w-md text-base leading-7 text-slate"
+            className="max-w-md text-base leading-7 text-ink"
             data-enter
             style={{ animationDelay: "140ms" }}
           >

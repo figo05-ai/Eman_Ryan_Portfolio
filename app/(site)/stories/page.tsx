@@ -65,7 +65,7 @@ export default async function StoriesPage() {
                     <span className="font-mono text-[0.68rem] text-brand">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="rounded-full border border-coral/25 bg-coral/10 px-2.5 py-1 text-[0.65rem] font-medium text-ink">
+                    <span className="rounded-full border border-coral/25 bg-white/70 px-2.5 py-1 text-[0.65rem] font-medium text-ink">
                       Sanitized incident note
                     </span>
                   </div>
@@ -129,7 +129,7 @@ export default async function StoriesPage() {
             })}
           </div>
         ) : (
-          <div className="mx-auto max-w-2xl rounded-[28px] border border-dashed border-mist bg-white/50 px-6 py-16 text-center">
+          <div className="mx-auto max-w-2xl rounded-[30px] border border-dashed border-mist bg-white/50 px-6 py-16 text-center">
             <h2 className="text-xl font-semibold tracking-[-0.03em] text-ink">
               Stories are being reviewed.
             </h2>

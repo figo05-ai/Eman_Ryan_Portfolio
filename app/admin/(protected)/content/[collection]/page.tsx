@@ -73,14 +73,14 @@ export default async function AdminCollectionPage({
       />
 
       {!result.configured ? (
-        <div className="mt-6 rounded-2xl border border-coral/25 bg-coral/10 px-4 py-3 text-sm leading-6 text-ink">
+        <div className="mt-6 rounded-2xl border border-coral/25 bg-white/70 px-4 py-3 text-sm leading-6 text-ink">
           Firestore is not configured. Add the Admin credentials before editing
           content.
         </div>
       ) : null}
 
       {result.documents.length ? (
-        <ul className="mt-6 divide-y divide-mist rounded-[24px] border border-mist bg-white/60">
+        <ul className="mt-6 divide-y divide-mist rounded-[20px] border border-mist bg-white/60">
           {result.documents.map((document) => (
             <li
               key={document.id}
@@ -143,7 +143,7 @@ export default async function AdminCollectionPage({
           ))}
         </ul>
       ) : (
-        <div className="mt-6 rounded-[24px] border border-dashed border-mist bg-white/50 px-6 py-14 text-center">
+        <div className="mt-6 rounded-[20px] border border-dashed border-mist bg-white/50 px-6 py-14 text-center">
           <h2 className="text-xl font-semibold tracking-[-0.03em] text-ink">
             Nothing here yet.
           </h2>

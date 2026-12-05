@@ -294,7 +294,7 @@ export function ContentEditor({
           {sectionNav.length ? (
             <nav
               aria-label="Form sections"
-              className="hidden rounded-[24px] border border-mist bg-white/60 p-2 lg:block"
+              className="hidden rounded-[20px] border border-mist bg-white/60 p-2 lg:block"
             >
               <p className="px-2.5 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-slate">
                 Sections
@@ -314,7 +314,7 @@ export function ContentEditor({
             </nav>
           ) : null}
 
-          <div className="rounded-[24px] border border-mist bg-ivory/70 p-5">
+          <div className="rounded-[20px] border border-mist bg-ivory/70 p-5">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate">
               Publishing
             </p>
@@ -335,7 +335,7 @@ export function ContentEditor({
             ) : null}
           </div>
 
-          <div className="rounded-[24px] border border-mist bg-white/60 p-5">
+          <div className="rounded-[20px] border border-mist bg-white/60 p-5">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate">
               Validation
             </p>

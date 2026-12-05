@@ -121,7 +121,7 @@ export default async function CertificationPage({
               <p className="mt-3 text-lg font-medium text-slate">
                 {certification.issuer}
               </p>
-              <p className="mt-5 max-w-2xl text-base leading-8 text-slate">
+              <p className="mt-5 max-w-2xl text-base leading-8 text-ink">
                 {certification.learningOutcome}
               </p>
 
@@ -212,7 +212,7 @@ export default async function CertificationPage({
             <h2 className="section-title mt-3 text-2xl text-ink md:text-3xl">
               What this credential covered.
             </h2>
-            <div className="mt-4 space-y-4 text-sm leading-7 text-slate">
+            <div className="mt-4 space-y-4 text-base leading-7 text-ink">
               {certification.details
                 .split(/\n\s*\n/)
                 .map((paragraph) => paragraph.trim())

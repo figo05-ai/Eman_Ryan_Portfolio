@@ -98,7 +98,7 @@ export default async function AdminOverviewPage() {
       </div>
 
       {!counts.configured ? (
-        <div className="mt-6 rounded-2xl border border-coral/25 bg-coral/10 px-4 py-3 text-sm leading-6 text-ink">
+        <div className="mt-6 rounded-2xl border border-coral/25 bg-white/70 px-4 py-3 text-sm leading-6 text-ink">
           <p className="font-semibold">Firestore is not configured.</p>
           <p className="mt-1 text-slate">
             Add the Firebase Admin credentials and set{" "}
@@ -120,7 +120,7 @@ export default async function AdminOverviewPage() {
             <Link
               key={card.key}
               href={card.href}
-              className="group rounded-[24px] border border-mist bg-white/65 p-5 transition-colors hover:border-brand/30 hover:bg-white"
+              className="group rounded-[20px] border border-mist bg-white/65 p-5 transition-colors hover:border-brand/30 hover:bg-white"
             >
               <div className="flex items-start justify-between gap-3">
                 <span className="flex size-10 items-center justify-center rounded-full bg-iris-soft text-brand">
@@ -146,7 +146,7 @@ export default async function AdminOverviewPage() {
       </div>
 
       <div className="mt-8 grid gap-4 lg:grid-cols-12">
-        <div className="rounded-[24px] border border-mist bg-white/60 p-5 lg:col-span-7">
+        <div className="rounded-[20px] border border-mist bg-white/60 p-5 lg:col-span-7">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-slate">
               Recent messages
@@ -185,7 +185,7 @@ export default async function AdminOverviewPage() {
           )}
         </div>
 
-        <div className="rounded-[24px] border border-mist bg-iris-soft/50 p-5 lg:col-span-5">
+        <div className="rounded-[20px] border border-mist bg-iris-soft/50 p-5 lg:col-span-5">
           <p className="text-sm font-semibold uppercase tracking-[0.12em] text-slate">
             Operating notes
           </p>

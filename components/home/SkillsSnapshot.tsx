@@ -46,7 +46,7 @@ export function SkillsSnapshot({ groups }: { groups: SkillGroup[] }) {
           return (
             <article
               key={group.id}
-              className="flex flex-col rounded-[26px] border border-mist bg-white/65 p-6"
+              className="flex flex-col rounded-[20px] border border-mist bg-white/65 p-6"
               data-reveal
               style={
                 {

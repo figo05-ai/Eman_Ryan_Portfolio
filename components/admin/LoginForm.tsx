@@ -77,7 +77,7 @@ export function LoginForm({
 
   if (!serverConfigured || !firebaseClientConfigured) {
     return (
-      <div className="rounded-[26px] border border-coral/25 bg-coral/10 p-5 text-sm leading-6 text-ink">
+      <div className="rounded-[20px] border border-coral/25 bg-white/70 p-5 text-sm leading-6 text-ink">
         <p className="font-semibold">Admin access is not configured yet.</p>
         <p className="mt-2 text-slate">
           Add the Firebase Admin credentials, the public Firebase client
@@ -138,7 +138,7 @@ export function LoginForm({
 
       {error ? (
         <p
-          className="rounded-xl border border-coral/25 bg-coral/10 px-3.5 py-2.5 text-sm leading-6 text-ink"
+          className="rounded-xl border border-coral/25 bg-white/70 px-3.5 py-2.5 text-sm leading-6 text-ink"
           aria-live="polite"
         >
           {error}

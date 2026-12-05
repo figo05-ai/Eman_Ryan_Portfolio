@@ -105,7 +105,7 @@ export function WorkExplorer({
 
   return (
     <div>
-      <div className="rounded-[28px] border border-mist bg-white/65 p-3 shadow-[0_18px_50px_-40px_rgba(32,39,71,0.35)] md:p-4">
+      <div className="rounded-[30px] border border-mist bg-white/65 p-3 shadow-[0_18px_50px_-40px_rgba(32,39,71,0.35)] md:p-4">
         {showCategoryFilters ? (
           <div className="scrollbar-none -mx-1 flex gap-1 overflow-x-auto px-1 pb-2">
             {categories.map((item) => {
@@ -230,7 +230,7 @@ export function WorkExplorer({
           ))}
         </div>
       ) : (
-        <div className="mt-8 rounded-[28px] border border-dashed border-mist bg-white/50 px-6 py-16 text-center">
+        <div className="mt-8 rounded-[30px] border border-dashed border-mist bg-white/50 px-6 py-16 text-center">
           <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-iris-soft text-brand">
             <Search className="size-5" aria-hidden="true" />
           </div>

@@ -52,7 +52,7 @@ export function HowIWork() {
 
         <div className="mt-12 grid gap-6 lg:grid-cols-12 lg:items-stretch">
           <div
-            className="rounded-[28px] border border-white/80 bg-white/75 p-5 shadow-soft lg:col-span-7 lg:p-7"
+            className="rounded-[30px] border border-white/80 bg-white/75 p-5 shadow-soft lg:col-span-7 lg:p-7"
             data-reveal
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -97,7 +97,7 @@ export function HowIWork() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-[28px] border border-white/50 bg-brand p-6 text-white lg:col-span-5 lg:p-8">
+          <div className="flex flex-col justify-between rounded-[30px] border border-white/50 bg-brand p-6 text-white lg:col-span-5 lg:p-8">
             <Waypoints className="size-8 text-white/85" aria-hidden="true" />
             <div className="mt-12">
               <p className="text-2xl font-medium leading-snug tracking-[-0.03em]">

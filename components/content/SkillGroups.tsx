@@ -39,7 +39,7 @@ export function SkillGroups({
         return (
           <article
             key={group.id}
-            className="rounded-[26px] border border-mist bg-white/65 p-5 md:p-6"
+            className="rounded-[20px] border border-mist bg-white/65 p-5 md:p-6"
           >
             <div className="flex items-start gap-4">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-iris-soft text-brand">

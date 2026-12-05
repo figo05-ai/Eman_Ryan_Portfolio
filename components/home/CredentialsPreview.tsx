@@ -47,7 +47,7 @@ export function CredentialsPreview({
             ))}
           </div>
         ) : (
-          <div className="mt-10 rounded-[28px] border border-dashed border-mist bg-white/50 p-8">
+          <div className="mt-10 rounded-[30px] border border-dashed border-mist bg-white/50 p-8">
             <p className="text-sm leading-7 text-slate">
               Credentials are being verified before publication. This section
               stays empty until the owner supplies the issuer, date, and proof.

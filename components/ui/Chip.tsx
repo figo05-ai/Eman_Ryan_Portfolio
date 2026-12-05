@@ -7,7 +7,7 @@ const tones: Record<Tone, string> = {
   neutral: "border-mist bg-white/70 text-slate",
   iris: "border-iris/20 bg-iris-soft text-iris",
   powder: "border-brand/15 bg-powder text-brand",
-  coral: "border-coral/25 bg-coral/10 text-ink",
+  coral: "border-coral/25 bg-white/70 text-ink",
   dark: "border-ink/10 bg-ink text-white",
 };
 

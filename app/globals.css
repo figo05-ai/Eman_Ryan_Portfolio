@@ -16,13 +16,12 @@
   --color-danger: #b14a36;
   --color-mist: #e2e1eb; /* Border Mist */
 
-  --radius-sm: 12px;
-  --radius-md: 20px;
-  --radius-lg: 30px;
-  --radius-xl: 38px;
+  --radius-lg: 30px; /* hero panels */
+  --radius-xl: 12px; /* small controls, inputs */
+  --radius-2xl: 20px; /* medium panels */
 
   --text-hero: clamp(2.6rem, 5.6vw, 4.5rem);
-  --text-section: clamp(2rem, 4vw, 3.5rem);
+  --text-section: clamp(2rem, 3.2vw, 2.875rem);
   --text-subsection: clamp(1.55rem, 2.4vw, 2rem);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -129,14 +128,14 @@
 
   .display {
     font-weight: 650;
-    letter-spacing: -0.052em;
-    line-height: 0.98;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
   }
 
   .section-title {
     font-weight: 650;
-    letter-spacing: -0.045em;
-    line-height: 1.03;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
   }
 
   .surface {
@@ -167,9 +166,9 @@
 
   .case-prose {
     max-width: 68ch;
-    color: var(--color-slate);
+    color: var(--color-ink);
     font-size: 1.0625rem;
-    line-height: 1.75;
+    line-height: 1.7;
   }
 
   .case-prose strong {

@@ -28,7 +28,7 @@ export default async function AdminMessagesPage() {
       />
 
       {!result.configured ? (
-        <div className="mt-6 rounded-2xl border border-coral/25 bg-coral/10 px-4 py-3 text-sm leading-6 text-ink">
+        <div className="mt-6 rounded-2xl border border-coral/25 bg-white/70 px-4 py-3 text-sm leading-6 text-ink">
           Firestore is not configured, so the inbox cannot load.
         </div>
       ) : null}
@@ -38,7 +38,7 @@ export default async function AdminMessagesPage() {
           {result.messages.map((message) => (
             <li
               key={message.id}
-              className="rounded-[24px] border border-mist bg-white/65 p-5"
+              className="rounded-[20px] border border-mist bg-white/65 p-5"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -77,7 +77,7 @@ export default async function AdminMessagesPage() {
           ))}
         </ul>
       ) : (
-        <div className="mt-6 rounded-[24px] border border-dashed border-mist bg-white/50 px-6 py-14 text-center">
+        <div className="mt-6 rounded-[20px] border border-dashed border-mist bg-white/50 px-6 py-14 text-center">
           <h2 className="text-xl font-semibold tracking-[-0.03em] text-ink">
             No messages yet.
           </h2>

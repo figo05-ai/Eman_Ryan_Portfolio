@@ -131,7 +131,7 @@ export default async function CertificationsPage({
             ))}
           </div>
         ) : (
-          <div className="mt-8 rounded-[28px] border border-dashed border-mist bg-white/50 px-6 py-16 text-center">
+          <div className="mt-8 rounded-[30px] border border-dashed border-mist bg-white/50 px-6 py-16 text-center">
             <h2 className="text-xl font-semibold tracking-[-0.03em] text-ink">
               No credentials in this category yet.
             </h2>
@@ -148,7 +148,7 @@ export default async function CertificationsPage({
           </div>
         )}
 
-        <div className="mt-10 rounded-[24px] border border-mist bg-ivory/70 p-5 text-sm leading-6 text-slate">
+        <div className="mt-10 rounded-[20px] border border-mist bg-ivory/70 p-5 text-sm leading-6 text-slate">
           <p className="font-semibold text-ink">What “verified” means here</p>
           <p className="mt-1.5 max-w-3xl">
             The issuer and date are confirmed, and a public verification link or

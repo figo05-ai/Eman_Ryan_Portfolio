@@ -417,7 +417,7 @@ export function SectionCard({
   return (
     <section
       id={id}
-      className="scroll-mt-28 rounded-[24px] border border-mist bg-white/65 p-5 md:p-6"
+      className="scroll-mt-28 rounded-[20px] border border-mist bg-white/65 p-5 md:p-6"
     >
       <h2 className="text-lg font-semibold tracking-[-0.02em] text-ink">
         {title}

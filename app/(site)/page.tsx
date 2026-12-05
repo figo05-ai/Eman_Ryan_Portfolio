@@ -76,7 +76,7 @@ export default async function HomePage() {
             </h1>
 
             <p
-              className="mt-6 max-w-xl text-base leading-8 text-slate md:text-lg md:leading-9"
+              className="mt-6 max-w-xl text-base leading-8 text-ink md:text-lg md:leading-9"
               data-enter
               style={{ animationDelay: "160ms" }}
             >

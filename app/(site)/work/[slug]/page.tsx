@@ -265,7 +265,7 @@ export default async function ProjectPage({
               </div>
 
               {project.demoNotice ? (
-                <div className="mt-6 flex items-start gap-3 rounded-2xl border border-coral/25 bg-coral/10 px-4 py-3 text-sm leading-6 text-ink">
+                <div className="mt-6 flex items-start gap-3 rounded-2xl border border-coral/25 bg-white/70 px-4 py-3 text-sm leading-6 text-ink">
                   <Info className="mt-0.5 size-4 shrink-0 text-coral" aria-hidden="true" />
                   <p>{project.demoNotice}</p>
                 </div>
@@ -539,7 +539,7 @@ export default async function ProjectPage({
 
       {relatedStory ? (
         <section className="container-page pb-4">
-          <div className="rounded-[28px] border border-mist bg-iris-soft/50 p-6 md:p-8">
+          <div className="rounded-[30px] border border-mist bg-iris-soft/50 p-6 md:p-8">
             <p className="eyebrow">
               <span className="signal-dot" aria-hidden="true" />
               Related engineer story

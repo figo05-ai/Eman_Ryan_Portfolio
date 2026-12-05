@@ -45,7 +45,7 @@ export function AdminShell({
       </header>
 
       {process.env.CONTENT_SOURCE !== "firestore" ? (
-        <div className="border-b border-coral/25 bg-coral/10">
+        <div className="border-b border-coral/25 bg-white/70">
           <div className="container-page flex items-start gap-2 py-3 text-sm leading-6 text-ink">
             <AlertTriangle
               className="mt-0.5 size-4 shrink-0 text-coral"

@@ -217,7 +217,7 @@ export function ProjectVisual({
   return (
     <div
       className={cn(
-        "dot-grid relative overflow-hidden rounded-[26px] border border-white/70",
+        "dot-grid relative overflow-hidden rounded-[20px] border border-white/70",
         tones[variant],
         className,
       )}
@@ -232,7 +232,7 @@ export function ProjectVisual({
       >
         <Art />
       </svg>
-      <div className="absolute inset-0 rounded-[26px] ring-1 ring-inset ring-white/50" />
+      <div className="absolute inset-0 rounded-[20px] ring-1 ring-inset ring-white/50" />
     </div>
   );
 }

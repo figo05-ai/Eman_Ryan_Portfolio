@@ -35,7 +35,7 @@ export function CredentialCard({
     <Link
       href={`/certifications/${certification.id}`}
       className={cn(
-        "group flex flex-col overflow-hidden rounded-[24px] border border-mist bg-white/70 transition-colors hover:border-brand/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ivory",
+        "group flex flex-col overflow-hidden rounded-[20px] border border-mist bg-white/70 transition-colors hover:border-brand/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ivory",
         className,
       )}
     >

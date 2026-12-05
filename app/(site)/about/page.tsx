@@ -89,7 +89,7 @@ export default async function AboutPage() {
             <h2 className="section-title mt-4 text-section text-ink">
               The quiet layer behind the product.
             </h2>
-            <div className="mt-6 space-y-4 text-base leading-8 text-slate">
+            <div className="mt-6 space-y-4 text-base leading-8 text-ink">
               {profile.about.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -141,7 +141,7 @@ export default async function AboutPage() {
           {principles.map((principle, index) => (
             <article
               key={principle.number}
-              className="rounded-[26px] border border-mist bg-white/65 p-6"
+              className="rounded-[20px] border border-mist bg-white/65 p-6"
               data-reveal
               style={
                 {
