@@ -121,6 +121,17 @@ export const projectSchema = z.object({
   tags: z.array(z.string().min(1)).default([]),
   dates: z.string().min(1).optional(),
   visual: visualVariantSchema,
+  imageUrl: z.string().min(1).nullable().optional(),
+  imageAlt: z.string().optional(),
+  gallery: z
+    .array(
+      z.object({
+        url: z.string().min(1),
+        alt: z.string().min(1),
+        caption: z.string().optional(),
+      }),
+    )
+    .optional(),
   statusNote: z.string().optional(),
   problem: z.string().min(20),
   approach: z.string().min(20),

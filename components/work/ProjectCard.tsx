@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ProjectVisual } from "@/components/brand/ProjectVisual";
@@ -42,17 +43,38 @@ export function ProjectCard({
         className={cn(
           "relative overflow-hidden rounded-[30px] border border-mist bg-surface",
           variant === "wide" ? "md:col-span-7" : "",
+          project.imageUrl
+            ? variant === "wide"
+              ? "min-h-[320px] md:min-h-[460px]"
+              : "aspect-[4/3]"
+            : "",
         )}
       >
-        <ProjectVisual
-          variant={project.visual}
-          className={cn(
-            "transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.018]",
-            variant === "wide"
-              ? "aspect-[5/4] h-full min-h-[300px] md:aspect-auto"
-              : "aspect-[4/3]",
-          )}
-        />
+        {project.imageUrl ? (
+          <Image
+            src={project.imageUrl}
+            alt={project.imageAlt || project.title}
+            fill
+            unoptimized
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
+            className={cn(
+              "object-cover transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.018]",
+              variant === "wide"
+                ? "min-h-[300px]"
+                : "",
+            )}
+          />
+        ) : (
+          <ProjectVisual
+            variant={project.visual}
+            className={cn(
+              "transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.018]",
+              variant === "wide"
+                ? "aspect-[5/4] h-full min-h-[300px] md:aspect-auto"
+                : "aspect-[4/3]",
+            )}
+          />
+        )}
         <div className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between gap-3">
           <CategoryBadge category={project.category} />
           <span className="hidden rounded-full border border-white/60 bg-white/70 px-2.5 py-1 text-[0.65rem] font-medium text-slate backdrop-blur sm:inline-flex">

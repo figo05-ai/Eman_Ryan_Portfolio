@@ -1,6 +1,18 @@
 import type { NextConfig } from "next";
 
 const isDevelopment = process.env.NODE_ENV === "development";
+const authEmulator = process.env.NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST;
+const storageEmulator =
+  process.env.FIREBASE_STORAGE_EMULATOR_HOST ??
+  process.env.STORAGE_EMULATOR_HOST;
+const storageEmulatorUrl = storageEmulator
+  ? storageEmulator.startsWith("http")
+    ? storageEmulator
+    : `http://${storageEmulator}`
+  : null;
+const storageEmulatorParsed = storageEmulatorUrl
+  ? new URL(storageEmulatorUrl)
+  : null;
 
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -8,11 +20,15 @@ const contentSecurityPolicy = [
   "form-action 'self'",
   "frame-ancestors 'none'",
   "object-src 'none'",
-  "img-src 'self' data: blob: https://firebasestorage.googleapis.com",
+  `img-src 'self' data: blob: https://firebasestorage.googleapis.com${
+    storageEmulatorUrl ? ` ${storageEmulatorUrl}` : ""
+  }`,
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
   `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""}`,
-  "connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://firebasestorage.googleapis.com https://*.googleapis.com",
+  `connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://firebasestorage.googleapis.com https://*.googleapis.com${
+    authEmulator ? ` ${authEmulator} ws://127.0.0.1:9099` : ""
+  }${storageEmulatorUrl ? ` ${storageEmulatorUrl}` : ""}`,
 ].join("; ");
 
 const nextConfig: NextConfig = {
@@ -28,6 +44,15 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "firebasestorage.googleapis.com",
       },
+      ...(storageEmulator
+        ? [
+            {
+              protocol: "http" as const,
+              hostname: storageEmulatorParsed?.hostname ?? "127.0.0.1",
+              port: storageEmulatorParsed?.port ?? "",
+            },
+          ]
+        : []),
     ],
   },
   async headers() {

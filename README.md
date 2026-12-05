@@ -14,6 +14,8 @@ brand handoff in `Eman_Ryan_Portfolio_Developer_Brief.md` and the assets in `ass
 - **Firebase**: Firestore + Storage + optional Auth for a future admin surface
 - **Firebase Admin SDK** for server-side reads/writes; the public pages do not load the Firebase
   client SDK
+- **Private admin** at `/admin` with Firebase Auth, a server-verified session cookie, full content
+  CRUD, media uploads, and a message inbox
 - **Lucide** icons, custom brand SVGs, inline SVG diagrams
 - **Playwright Core** for local visual/page QA (no browser download; uses the cached Chromium)
 - No animation library: CSS transitions plus small IntersectionObserver helpers
@@ -52,6 +54,11 @@ Copy `.env.example` and fill only what you need:
 | `FIREBASE_PROJECT_ID` | Firebase project ID |
 | `FIREBASE_CLIENT_EMAIL` | Service account email |
 | `FIREBASE_PRIVATE_KEY` | Service account private key, with `\n` escapes |
+| `FIREBASE_STORAGE_BUCKET` | Optional Storage bucket override |
+| `NEXT_PUBLIC_FIREBASE_API_KEY` | Firebase Web API key for the admin login only |
+| `ADMIN_EMAILS` | Comma-separated admin allowlist |
+| `NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST` | Optional Auth emulator URL |
+| `FIREBASE_STORAGE_EMULATOR_HOST` / `STORAGE_EMULATOR_HOST` | Optional Storage emulator URL |
 | `FIRESTORE_EMULATOR_HOST` | e.g. `127.0.0.1:8080` for the emulator |
 | `CONTACT_WEBHOOK_URL` | Optional: forward contact messages to a webhook |
 | `RESEND_API_KEY` | Optional: email notification through Resend |
@@ -125,6 +132,22 @@ FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
 
 See `docs/CONTENT-GUIDE.md` for the fields and the approval workflow.
 
+## Admin
+
+`/admin` is a private content control room. It can add, edit, publish, and delete projects,
+certifications, stories, skill groups, and the site profile; upload media; and read contact messages.
+
+Setup summary:
+
+1. Enable Firebase Auth Email/Password and create an admin user.
+2. Add the Firebase Admin credentials and the Firebase Web API key above.
+3. Add the admin email to `ADMIN_EMAILS` or run `npm run grant:admin -- owner@example.com`.
+4. Set `CONTENT_SOURCE=firestore`.
+5. Sign in at `/admin/login`.
+
+The full sequence is in `docs/ADMIN.md`. The admin uses a server-verified HttpOnly session cookie;
+server actions re-check the session and admin identity. The public site never loads the admin bundle.
+
 ## Contact form
 
 The form is wired but disabled until a delivery path exists. Choose one:
@@ -166,8 +189,15 @@ curl -X POST https://your-domain.example/api/revalidate \
 ## Project structure
 
 ```text
-app/                     Routes, metadata, sitemap/robots, API routes
+app/
+  (site)/                Public pages and the public chrome layout
+  admin/                 Private admin routes + login
+  api/admin/             Session, logout, and upload endpoints
+  api/contact/           Contact delivery route
+  layout.tsx             Root HTML, fonts, metadata
+  sitemap/robots/manifest
 components/
+  admin/                 Admin shell, JSON editor, upload and message actions
   architecture/          Interactive architecture diagram + list fallback
   brand/                 Logo, project visuals, infrastructure map
   content/               Case-study sections, credentials, skills, timeline
@@ -178,8 +208,9 @@ components/
   ui/                    Buttons, chips, icons, section headings
 content/                 Versioned seed content
 lib/
+  admin/                 Admin auth, collections, data, media
   content/               Schemas, repository, filters
-  firebase/              Admin SDK singleton
+  firebase/              Admin SDK singleton + admin login REST helper
   contact.ts             Contact channel normalization
   seo.ts                 Structured-data builders
   site.ts                Site config/nav
@@ -204,6 +235,7 @@ storage.rules            Public assets read; private storage denied
 | `npm test` | Vitest |
 | `npm run check` | Lint + typecheck + content validation + tests |
 | `npm run seed` | Upsert local seed content into Firestore |
+| `npm run grant:admin -- email@example.com` | Set the `admin: true` custom claim on a Firebase Auth user |
 | `npm run seed:emulator` | Seed the Firestore emulator |
 | `npm run assets` | Regenerate OG image and square icons |
 | `npm run visual:check` | Screenshot sections at 1440 and 390 |

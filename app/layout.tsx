@@ -1,12 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { ScrollReveal } from "@/components/layout/ScrollReveal";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { getContactChannels, getSocialLinks } from "@/lib/contact";
-import { getSiteProfile } from "@/lib/content/repository";
-import { personJsonLd, websiteJsonLd } from "@/lib/seo";
 import {
   isPreviewBuild,
   siteDescription,
@@ -81,15 +74,11 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const profile = await getSiteProfile();
-  const contactChannels = getContactChannels(profile.contact);
-  const socialLinks = getSocialLinks(profile.contact);
-
   return (
     <html lang="en" className={inter.variable}>
       <head>
@@ -100,19 +89,7 @@ export default async function RootLayout({
         />
       </head>
       <body id="top" className="bg-ivory text-ink antialiased">
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <SiteHeader
-          socialLinks={socialLinks}
-          cvUrl={profile.downloads.cv}
-        />
-        <main id="main" tabIndex={-1}>
-          {children}
-        </main>
-        <SiteFooter profile={profile} contactChannels={contactChannels} />
-        <ScrollReveal />
-        <JsonLd data={[websiteJsonLd(), personJsonLd(profile)]} />
+        {children}
       </body>
     </html>
   );

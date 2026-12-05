@@ -18,7 +18,8 @@
     "assets": "tsx scripts/generate-assets.ts",
     "visual:check": "node scripts/visual-check.mjs",
     "check": "npm run lint && npm run typecheck && npm run validate:content && npm run test",
-    "page:check": "node scripts/page-check.mjs"
+    "page:check": "node scripts/page-check.mjs",
+    "grant:admin": "tsx scripts/grant-admin.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

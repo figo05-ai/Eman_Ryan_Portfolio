@@ -6,6 +6,7 @@ import {
 } from "firebase-admin/app";
 import { getFirestore, type Firestore } from "firebase-admin/firestore";
 import { getStorage } from "firebase-admin/storage";
+import { getAuth, type Auth } from "firebase-admin/auth";
 
 type StorageClient = ReturnType<typeof getStorage>;
 
@@ -13,6 +14,7 @@ type FirebaseAdmin = {
   app: App;
   db: Firestore;
   storage: StorageClient;
+  auth: Auth;
 };
 
 let cached: FirebaseAdmin | null | undefined;
@@ -38,7 +40,14 @@ export function getFirebaseAdmin(): FirebaseAdmin | null {
   const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
   const privateKey = getPrivateKey();
   const hasCredentials = Boolean(clientEmail && privateKey);
-  const isEmulator = Boolean(process.env.FIRESTORE_EMULATOR_HOST);
+  const isEmulator = Boolean(
+    process.env.FIRESTORE_EMULATOR_HOST ||
+      process.env.FIREBASE_AUTH_EMULATOR_HOST ||
+      process.env.FIREBASE_STORAGE_EMULATOR_HOST ||
+      process.env.STORAGE_EMULATOR_HOST,
+  );
+  const storageBucket =
+    process.env.FIREBASE_STORAGE_BUCKET || `${projectId}.appspot.com`;
 
   if (!hasCredentials && !isEmulator) {
     cached = null;
@@ -57,8 +66,9 @@ export function getFirebaseAdmin(): FirebaseAdmin | null {
                 privateKey: privateKey as string,
               }),
               projectId,
+              storageBucket,
             }
-          : { projectId },
+          : { projectId, storageBucket },
         "portfolio-admin",
       );
 
@@ -66,6 +76,7 @@ export function getFirebaseAdmin(): FirebaseAdmin | null {
       app,
       db: getFirestore(app),
       storage: getStorage(app),
+      auth: getAuth(app),
     };
     return cached;
   } catch (error) {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -129,10 +130,19 @@ export default async function ProjectPage({
     ...(project.codeSamples.length
       ? [{ id: "proof", label: "Proof" }]
       : []),
+    ...(project.gallery?.length
+      ? [{ id: "gallery", label: "Gallery" }]
+      : []),
     ...(project.takeaways.length
       ? [{ id: "takeaways", label: "Takeaways" }]
       : []),
   ];
+
+  const sectionNumber = (id: string) =>
+    String(sections.findIndex((section) => section.id === id) + 1).padStart(
+      2,
+      "0",
+    );
 
   return (
     <>
@@ -254,13 +264,28 @@ export default async function ProjectPage({
             </div>
 
             <div className="lg:col-span-5" data-enter style={{ animationDelay: "120ms" }}>
-              <ProjectVisual
-                variant={project.visual}
-                className="aspect-[5/4] shadow-soft"
-              />
+              {project.imageUrl ? (
+                <div className="relative aspect-[5/4] overflow-hidden rounded-[30px] border border-mist bg-surface shadow-soft">
+                  <Image
+                    src={project.imageUrl}
+                    alt={project.imageAlt || project.title}
+                    fill
+                    priority
+                    unoptimized
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover"
+                  />
+                </div>
+              ) : (
+                <ProjectVisual
+                  variant={project.visual}
+                  className="aspect-[5/4] shadow-soft"
+                />
+              )}
               <p className="mt-3 text-xs leading-5 text-slate">
-                A system sketch, not a screenshot. The diagram and case study
-                carry the evidence.
+                {project.imageUrl
+                  ? "Project image supplied for this case study."
+                  : "A system sketch, not a screenshot. The diagram and case study carry the evidence."}
               </p>
             </div>
           </div>
@@ -286,7 +311,7 @@ export default async function ProjectPage({
 
       <CaseSection
         id="context"
-        number="01"
+        number={sectionNumber("context")}
         title="Context & responsibility"
         aside="What the system serves, what changed, and where my ownership stopped."
       >
@@ -303,7 +328,7 @@ export default async function ProjectPage({
       {project.architecture ? (
         <CaseSection
           id="architecture"
-          number="02"
+          number={sectionNumber("architecture")}
           title="Architecture"
           aside="Select a node to inspect its role. A list view contains the same information."
           wide
@@ -318,7 +343,7 @@ export default async function ProjectPage({
 
       <CaseSection
         id="challenge"
-        number={project.architecture ? "03" : "02"}
+        number={sectionNumber("challenge")}
         title="Engineering challenge"
         aside="The decision, the trade-offs, and what was deliberately not done."
       >
@@ -352,7 +377,7 @@ export default async function ProjectPage({
       {project.outcomes.length || opsEntries.length ? (
         <CaseSection
           id="outcomes"
-          number={project.architecture ? "04" : "03"}
+          number={sectionNumber("outcomes")}
           title="Outcomes & operating notes"
           aside="Only observed or documented outcomes. No uptime figure is claimed without a measurement record."
         >
@@ -400,7 +425,7 @@ export default async function ProjectPage({
       {project.codeSamples.length ? (
         <CaseSection
           id="proof"
-          number={project.architecture ? "05" : "04"}
+          number={sectionNumber("proof")}
           title="Implementation proof"
           aside="Sanitized excerpts only. Secrets, private hosts, and customer data are removed before publication."
         >
@@ -412,18 +437,44 @@ export default async function ProjectPage({
         </CaseSection>
       ) : null}
 
+      {project.gallery?.length ? (
+        <CaseSection
+          id="gallery"
+          number={sectionNumber("gallery")}
+          title="Gallery"
+          aside="Sanitized screenshots and evidence supplied for this case study."
+        >
+          <div className="grid gap-4 sm:grid-cols-2">
+            {project.gallery.map((item, index) => (
+              <figure
+                key={`${item.url}-${index}`}
+                className="overflow-hidden rounded-2xl border border-mist bg-white/60"
+              >
+                <div className="relative aspect-[4/3] bg-ivory">
+                  <Image
+                    src={item.url}
+                    alt={item.alt}
+                    fill
+                    unoptimized
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+                {item.caption ? (
+                  <figcaption className="px-4 py-3 text-xs leading-5 text-slate">
+                    {item.caption}
+                  </figcaption>
+                ) : null}
+              </figure>
+            ))}
+          </div>
+        </CaseSection>
+      ) : null}
+
       {project.takeaways.length ? (
         <CaseSection
           id="takeaways"
-          number={
-            project.architecture
-              ? project.codeSamples.length
-                ? "06"
-                : "05"
-              : project.codeSamples.length
-                ? "05"
-                : "04"
-          }
+          number={sectionNumber("takeaways")}
           title="Takeaways"
           aside="The lesson is part of the deliverable."
         >

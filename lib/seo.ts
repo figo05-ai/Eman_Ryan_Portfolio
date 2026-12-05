@@ -57,6 +57,7 @@ export function projectJsonLd(project: Project, profile: SiteProfile) {
       jobTitle: profile.role,
       url: absoluteUrl("/"),
     },
+    image: project.imageUrl ?? undefined,
     keywords: [...project.stack, ...project.tags].join(", "),
     genre: project.category,
     inLanguage: "en",
