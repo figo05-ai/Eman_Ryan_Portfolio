@@ -1,0 +1,43 @@
+{
+  "identity": {
+    "brand": "eman ryan",
+    "role": "Cloud & DevOps Engineer"
+  },
+  "colors": {
+    "background": "#FAF9F6",
+    "surface": "#FFFFFF",
+    "surfaceIris": "#EDE9FF",
+    "surfaceBlue": "#EAF0FF",
+    "iris": "#6D54C9",
+    "signalCoral": "#ED795D",
+    "primary": "#4355BA",
+    "primaryHover": "#35449C",
+    "text": "#202747",
+    "muted": "#59607A",
+    "stroke": "#E2E1EB",
+    "focus": "#4355BA"
+  },
+  "fonts": {
+    "headings": "Inter Display, Inter, system-ui, sans-serif",
+    "body": "Inter, system-ui, sans-serif",
+    "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+  },
+  "radius": {
+    "sm": "12px",
+    "md": "20px",
+    "lg": "30px"
+  },
+  "spacingBase": "8px",
+  "motion": {
+    "microMs": 180,
+    "revealMs": 450,
+    "pageMs": 300,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+  },
+  "grid": {
+    "maxWidth": "1200px",
+    "desktopColumns": 12,
+    "tabletColumns": 8,
+    "mobileColumns": 4
+  }
+}

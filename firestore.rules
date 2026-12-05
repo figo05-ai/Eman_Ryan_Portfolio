@@ -1,0 +1,52 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    function isPublished() {
+      return resource.data.publishApproved == true;
+    }
+
+    match /projects/{id} {
+      allow read: if isPublished();
+      allow write: if isAdmin();
+    }
+
+    match /certifications/{id} {
+      allow read: if isPublished();
+      allow write: if isAdmin();
+    }
+
+    match /stories/{id} {
+      allow read: if isPublished();
+      allow write: if isAdmin();
+    }
+
+    match /skillGroups/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /site/{id} {
+      allow read: if isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Contact messages are written by the server with the Admin SDK only.
+    match /messages/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    // Rate-limit records are server-only.
+    match /rateLimits/{id} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

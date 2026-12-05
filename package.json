@@ -1,0 +1,49 @@
+{
+  "name": "eman-ryan-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Eman Ryan — Cloud & DevOps engineering portfolio",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "validate:content": "tsx scripts/validate-content.ts",
+    "seed": "tsx scripts/seed.ts",
+    "seed:emulator": "FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 GCLOUD_PROJECT=eman-ryan-portfolio-dev tsx scripts/seed.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prebuild": "npm run validate:content",
+    "assets": "tsx scripts/generate-assets.ts",
+    "visual:check": "node scripts/visual-check.mjs",
+    "check": "npm run lint && npm run typecheck && npm run validate:content && npm run test",
+    "page:check": "node scripts/page-check.mjs"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "firebase-admin": "^12.7.0",
+    "lucide-react": "^1.88.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "shiki": "^4.6.0",
+    "tailwind-merge": "^3.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.18.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "dotenv": "^17.2.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.0",
+    "playwright-core": "^1.65.2",
+    "sharp": "^0.34.3",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,11 @@
+/* eman ryan portfolio - Indigo / Iris / Coral (v2) */
+:root {
+  --color-bg:#FAF9F6; --color-surface:#FFFFFF; --color-iris-soft:#EDE9FF;
+  --color-blue-soft:#EAF0FF; --color-iris:#6D54C9; --color-coral:#ED795D;
+  --color-primary:#4355BA; --color-primary-hover:#35449C;
+  --color-text:#202747; --color-muted:#59607A; --color-stroke:#E2E1EB;
+  --container:1200px; --radius-sm:12px; --radius-md:20px; --radius-lg:30px;
+  --focus-ring:0 0 0 3px #4355BA;
+  --ease-expressive:cubic-bezier(0.22,1,0.36,1);
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}

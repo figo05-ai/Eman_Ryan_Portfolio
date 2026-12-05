@@ -1,0 +1,260 @@
+# Eman Ryan — Portfolio
+
+A portfolio for **Eman Ryan**, Cloud & DevOps Engineer. The visual direction follows the supplied
+brand handoff in `Eman_Ryan_Portfolio_Developer_Brief.md` and the assets in `assets/`.
+
+> **Preview status:** the site currently ships with `NEXT_PUBLIC_SITE_STAGE=preview`. It is marked
+> as a preview in the footer and excluded from search engines. Do not set it to `production` until
+> the owner has approved the content, links, credentials, CV, and contact channels.
+
+## Stack
+
+- **Next.js 16.5** App Router, React 19, TypeScript strict
+- **Tailwind CSS 4** with CSS-variable design tokens
+- **Firebase**: Firestore + Storage + optional Auth for a future admin surface
+- **Firebase Admin SDK** for server-side reads/writes; the public pages do not load the Firebase
+  client SDK
+- **Lucide** icons, custom brand SVGs, inline SVG diagrams
+- **Playwright Core** for local visual/page QA (no browser download; uses the cached Chromium)
+- No animation library: CSS transitions plus small IntersectionObserver helpers
+
+## Quick start
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Open http://localhost:3000. If port 3000 is occupied:
+
+```bash
+npm run dev -- --port 3100
+```
+
+Production check:
+
+```bash
+npm run check
+npm run build
+npm start
+```
+
+## Environment
+
+Copy `.env.example` and fill only what you need:
+
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL, no trailing slash |
+| `NEXT_PUBLIC_SITE_STAGE` | `preview` (noindex) or `production` |
+| `CONTENT_SOURCE` | `local` (default) or `firestore` |
+| `FIREBASE_PROJECT_ID` | Firebase project ID |
+| `FIREBASE_CLIENT_EMAIL` | Service account email |
+| `FIREBASE_PRIVATE_KEY` | Service account private key, with `\n` escapes |
+| `FIRESTORE_EMULATOR_HOST` | e.g. `127.0.0.1:8080` for the emulator |
+| `CONTACT_WEBHOOK_URL` | Optional: forward contact messages to a webhook |
+| `RESEND_API_KEY` | Optional: email notification through Resend |
+| `CONTACT_FROM_EMAIL` / `CONTACT_TO_EMAIL` | Optional: Resend sender/recipient |
+| `REVALIDATE_SECRET` | Bearer secret for `/api/revalidate` |
+
+Never expose the Firebase Admin credentials to the browser. They are used only in server code.
+
+## Content
+
+The content source of truth is versioned TypeScript in `content/`:
+
+- `content/site.ts` — name, positioning, contact channels, CV/cover-letter URLs, portrait
+- `content/projects.ts` — case studies, architecture nodes/edges, outcomes, operating notes
+- `content/certifications.ts` — credential records
+- `content/skills.ts` — grouped skills with applied-in project links
+- `content/stories.ts` — sanitized engineer stories
+- `content/journey.ts` — the learning/practice timeline
+
+### Local mode (default)
+
+`CONTENT_SOURCE=local` reads the seed files directly. This is the fastest development mode and
+works without Firebase credentials.
+
+### Firestore mode
+
+1. Create a Firebase project with Firestore and Storage.
+2. Create a service account and put its values in `.env.local`.
+3. Deploy rules and indexes:
+
+```bash
+npx firebase-tools deploy --only firestore:rules,firestore:indexes,storage
+```
+
+4. Seed the content:
+
+```bash
+npm run seed
+```
+
+5. Set `CONTENT_SOURCE=firestore` and restart the app.
+
+The repository keeps a versioned seed as a reviewable snapshot. Firestore is the runtime content
+store; the seed is the rollback path. Every content document has a `publishApproved` flag.
+
+### Emulator
+
+```bash
+npx firebase-tools emulators:start --only firestore,auth,storage
+npm run seed:emulator
+```
+
+> Firebase CLI 15 requires Java 21+. If the machine has Java 17 (as this workspace did), use
+> `npx -y firebase-tools@13.35.1 emulators:start --only firestore --project demo-portfolio` or
+> install JDK 21. The seed script works against any running Firestore emulator.
+
+Then set in `.env.local`:
+
+```dotenv
+CONTENT_SOURCE=firestore
+FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
+```
+
+### Publishing rules
+
+- Production pages read only records with `publishApproved: true`.
+- Preview mode shows draft records with a visible preview note.
+- The repository treats `verification: "pending"` as **not a live/uptime claim**.
+- Certifications with `status: "pending"` must stay `publishApproved: false`.
+- Never add a live link, client name, metric, or code excerpt without owner permission.
+
+See `docs/CONTENT-GUIDE.md` for the fields and the approval workflow.
+
+## Contact form
+
+The form is wired but disabled until a delivery path exists. Choose one:
+
+1. **Firestore**: fill Firebase Admin env values. Messages are written to `messages` by the server
+   route with validation, a honeypot, and a Firestore-backed rate limit.
+2. **Webhook**: set `CONTACT_WEBHOOK_URL`. The route forwards the validated message.
+3. **Email notification**: set Resend env values in addition to one of the above.
+
+The browser never receives Firebase Admin credentials. Client-side writes to `messages` are
+denied by `firestore.rules`.
+
+## Deployment
+
+The code is portable between Vercel and Firebase App Hosting.
+
+### Vercel
+
+- Import the repository, set the env values above, and deploy.
+- Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS URL.
+- Keep preview deployments on `NEXT_PUBLIC_SITE_STAGE=preview`.
+
+### Firebase App Hosting
+
+- Connect the repository in the Firebase console.
+- Add the same env values as secrets.
+- Firestore, Storage, and the app can live in one Firebase project.
+
+After content changes, call the revalidation endpoint if you are not relying on the 5-minute ISR
+fallback:
+
+```bash
+curl -X POST https://your-domain.example/api/revalidate \
+  -H "Authorization: Bearer $REVALIDATE_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"paths":["/","/work","/work/academy-aws-contabo-migration"]}'
+```
+
+## Project structure
+
+```text
+app/                     Routes, metadata, sitemap/robots, API routes
+components/
+  architecture/          Interactive architecture diagram + list fallback
+  brand/                 Logo, project visuals, infrastructure map
+  content/               Case-study sections, credentials, skills, timeline
+  forms/                 Contact form
+  home/                  Homepage sections
+  layout/                Header, footer, reveal observer
+  seo/                   JSON-LD
+  ui/                    Buttons, chips, icons, section headings
+content/                 Versioned seed content
+lib/
+  content/               Schemas, repository, filters
+  firebase/              Admin SDK singleton
+  contact.ts             Contact channel normalization
+  seo.ts                 Structured-data builders
+  site.ts                Site config/nav
+public/brand/            Approved logo/icon files
+public/og.png            Social preview
+scripts/                 Seed, validation, asset generation, QA
+tests/                   Vitest content/filter/contact tests
+firestore.rules          Public read of approved content; server/admin writes
+storage.rules            Public assets read; private storage denied
+```
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Validate content and build |
+| `npm start` | Start the production server |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript |
+| `npm run validate:content` | Schema + cross-reference checks |
+| `npm test` | Vitest |
+| `npm run check` | Lint + typecheck + content validation + tests |
+| `npm run seed` | Upsert local seed content into Firestore |
+| `npm run seed:emulator` | Seed the Firestore emulator |
+| `npm run assets` | Regenerate OG image and square icons |
+| `npm run visual:check` | Screenshot sections at 1440 and 390 |
+| `npm run page:check` | Route, overflow, console, filter, menu, and form checks |
+
+`page:check` and `visual:check` use `playwright-core` and the cached Chromium at
+`~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome`. Override with `CHROME_PATH`.
+
+## Design and accessibility
+
+- WCAG 2.2 AA target: semantic landmarks, one H1 per page, visible focus, skip link, 44px targets,
+  labelled controls, keyboard-operable diagram/list toggle, reduced-motion support.
+- The architecture diagram has a full text/list alternative; nodes are buttons with descriptions.
+- The hero map is thematic, not a claim about a client architecture.
+- Motion is CSS-first; the pipeline dot and topology reveal run once. `prefers-reduced-motion`
+  removes the motion and leaves the information visible.
+- No dark mode (the brief calls for a warm light canvas). No stock server/AI imagery.
+
+Run Lighthouse on a representative page before launch. The target is accessibility ≥ 0.95 and
+Core Web Vitals LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 where field data exists.
+
+## Current placeholders
+
+The build is intentionally honest about missing owner inputs:
+
+- Contact channels are `null`; the contact page shows the pending state and a disabled form.
+- CV and cover letter URLs are `null`; `/resume` explains that approved PDFs are pending.
+- Credentials are candidate records with `publishApproved: false`; they show as verification
+  pending in preview mode.
+- Client project links, screenshots, and sanitized code samples are omitted rather than invented.
+- The portrait is the ER monogram, not an AI-generated face.
+
+See `docs/ASSETS-TO-SUPPLY.md` for the exact list needed before launch.
+
+## Decisions and assumptions
+
+- The latest handoff (v2, 19 Nov 2026) is the color/type source: Indigo/Iris/Coral on warm ivory.
+  Older "soft mint" references are superseded; tokens are easy to swap if the owner sends a final
+  palette PDF.
+- The site follows the handoff's 70% editorial / 30% technical-interaction balance.
+- English is the default language. Arabic/RTL is a phase-2 option, not silently mixed in.
+- No admin panel is included yet. The data model and rules are ready for one; content is currently
+  managed through the seed and Firebase console.
+- Firebase Admin v12 is pinned because the runtime is Node 22; check compatibility before upgrading.
+
+## Security notes
+
+- No credentials, private hostnames, raw logs, or customer data belong in `content/` or `public/`.
+- Code samples must be sanitized and explicitly flagged `sanitized: true`.
+- Firestore rules allow public reads only for approved content; writes require an admin claim.
+- `messages` and `rateLimits` are server-only.
+- The CSP allows the minimum needed for Next.js and Firebase Storage. Tighten it with nonces when
+  the final third-party script list is known.
+- Rotate any key that has ever been committed before publishing a repository.
