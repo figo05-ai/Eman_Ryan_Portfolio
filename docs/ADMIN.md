@@ -16,7 +16,7 @@ document, upload media, and review contact messages.
 | Engineer stories | Add/edit/delete, sanitized problem/decision/outcome, project link, publish flag |
 | Skill groups | Add/edit/delete, grouped tools, applied-in project links |
 | Site profile | Name, role, about copy, contact channels, currently exploring, CV/cover letter/portrait URLs |
-| Media | Upload PNG/JPEG/WebP/SVG/PDF (≤ 8 MB), copy URL, delete |
+| Media | Upload PNG/JPEG/WebP/SVG/PDF (≤ 8 MB) to Cloudinary, copy URL, delete |
 | Messages | Read, mark read/replied, delete |
 
 The site profile is a singleton and cannot be deleted. All other collections support add/delete.
@@ -24,7 +24,7 @@ The site profile is a singleton and cannot be deleted. All other collections sup
 ## 1. Firebase project setup
 
 1. Create a Firebase project.
-2. Enable **Firestore** and **Storage**.
+2. Enable **Firestore**. Firebase Storage is optional; media uses Cloudinary.
 3. Enable **Authentication → Sign-in method → Email/Password**.
 4. Add a web app and copy its Web API key.
 5. Create a service account for the Admin SDK.
@@ -61,6 +61,10 @@ FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY----
 FIREBASE_STORAGE_BUCKET=...           # optional if the default bucket is correct
 
 NEXT_PUBLIC_FIREBASE_API_KEY=...
+
+CLOUDINARY_CLOUD_NAME=...
+CLOUDINARY_API_KEY=...
+CLOUDINARY_API_SECRET=...
 
 ADMIN_EMAILS=owner@example.com
 NEXT_PUBLIC_SITE_URL=https://your-domain.example
@@ -148,9 +152,11 @@ The header and `/resume` use these URLs. Keep old files in Storage only as long 
 
 - Allowed: PNG, JPEG, WebP, SVG, PDF.
 - Maximum: 8 MB.
-- Stored under `public/uploads/`.
-- The upload route requires a valid admin session and uses the Admin SDK.
-- Storage rules allow public reads for `public/**`; writes from the browser are not allowed.
+- Stored in Cloudinary under `eman-ryan-portfolio/uploads/`.
+- The upload route requires a valid admin session and uses the Cloudinary server SDK; the API secret
+  never reaches the browser.
+- Copy the returned Cloudinary URL into the site profile, a certification, or a project image field.
+- Deleting a media item removes it from Cloudinary.
 
 ## 7. Local emulator (optional)
 

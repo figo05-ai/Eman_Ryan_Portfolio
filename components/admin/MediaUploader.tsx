@@ -36,7 +36,9 @@ export function MediaUploader() {
       }
 
       setUploadedUrl(payload.url);
+      // Cloudinary indexing can lag by a moment; refresh now and again shortly.
       router.refresh();
+      window.setTimeout(() => router.refresh(), 2000);
     } catch {
       setError("Upload failed. Check the connection and try again.");
     } finally {
@@ -51,8 +53,9 @@ export function MediaUploader() {
         Upload a file
       </p>
       <p className="mt-1.5 text-sm leading-6 text-slate">
-        PNG, JPEG, WebP, SVG, or PDF, up to 8 MB. The file is stored under
-        Firebase Storage <span className="font-mono text-xs">public/uploads/</span>.
+        PNG, JPEG, WebP, SVG, or PDF, up to 8 MB. The file is stored in
+        Cloudinary under{" "}
+        <span className="font-mono text-xs">eman-ryan-portfolio/uploads/</span>.
       </p>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -92,6 +95,9 @@ export function MediaUploader() {
           <p className="text-xs font-semibold text-brand">File uploaded</p>
           <p className="mt-1 break-all font-mono text-[0.7rem] text-slate">
             {uploadedUrl}
+          </p>
+          <p className="mt-1 text-[0.68rem] leading-5 text-slate">
+            The media library may take a moment to update after upload.
           </p>
           <button
             type="button"

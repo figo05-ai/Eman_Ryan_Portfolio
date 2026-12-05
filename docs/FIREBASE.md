@@ -10,6 +10,9 @@
 | `stories/{slug}` | sanitized problem/decision/outcome | Public page server code |
 | `skillGroups/{id}` | grouped tools, `appliedIn` project slugs | Public page server code |
 | `messages/{id}` | contact message, `status: new`, timestamps, hashed IP | Admin only |
+
+Media files live in **Cloudinary**, not Firestore or Firebase Storage. Firebase Storage rules remain
+in the repository for optional future use.
 | `rateLimits/{hash}` | `windowStart`, `count` | Server only |
 
 The server reads with the Firebase Admin SDK. The public UI does not load the Firebase client
@@ -78,3 +81,9 @@ CONTENT_SOURCE=firestore FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_PROJECT
 ```
 
 The seed and contact write paths were exercised against the emulator during development.
+
+## Realtime Database
+
+The portfolio does not use Firebase Realtime Database. If a default RTDB instance exists in the
+project, disable it or set its rules to deny all reads/writes. The web config `databaseURL` is not
+used by this application.

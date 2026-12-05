@@ -263,12 +263,13 @@ export async function deleteMessageAction(input: {
 
 export async function deleteMediaAction(input: {
   path: string;
+  resourceType: "image" | "raw";
 }): Promise<ActionResult> {
   const session = await getAdminSession();
   if (!session) return { ok: false, error: "Unauthorized." };
 
   try {
-    await deleteMedia(input.path);
+    await deleteMedia(input.path, input.resourceType);
     return { ok: true };
   } catch (error) {
     console.error("[admin] Media delete failed.", error);

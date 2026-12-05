@@ -1,7 +1,10 @@
-import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/admin/auth";
-import { getFirebaseAdmin } from "@/lib/firebase/admin";
+import {
+  CLOUDINARY_FOLDER,
+  cloudinaryConfigured,
+  getCloudinary,
+} from "@/lib/cloudinary";
 
 export const runtime = "nodejs";
 
@@ -14,16 +17,21 @@ const allowedTypes = new Set([
   "application/pdf",
 ]);
 
+type CloudinaryUploadResult = {
+  public_id: string;
+  secure_url: string;
+  resource_type: string;
+};
+
 export async function POST(request: Request) {
   const session = await getAdminSession();
   if (!session) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
 
-  const admin = getFirebaseAdmin();
-  if (!admin) {
+  if (!cloudinaryConfigured) {
     return NextResponse.json(
-      { error: "Firebase Admin is not configured." },
+      { error: "Cloudinary is not configured." },
       { status: 503 },
     );
   }
@@ -44,49 +52,49 @@ export async function POST(request: Request) {
 
   if (!allowedTypes.has(file.type)) {
     return NextResponse.json(
-      {
-        error:
-          "Allowed types: PNG, JPEG, WebP, SVG, and PDF.",
-      },
+      { error: "Allowed types: PNG, JPEG, WebP, SVG, and PDF." },
       { status: 415 },
     );
   }
 
-  const safeName =
-    file.name.replace(/[^a-zA-Z0-9._-]/g, "-").slice(-120) || "upload";
-  const path = `public/uploads/${Date.now()}-${safeName}`;
-  const token = randomUUID();
+  const resourceType = file.type === "application/pdf" ? "raw" : "image";
   const buffer = Buffer.from(await file.arrayBuffer());
+  const cloudinary = getCloudinary();
 
   try {
-    const bucket = process.env.FIREBASE_STORAGE_BUCKET
-      ? admin.storage.bucket(process.env.FIREBASE_STORAGE_BUCKET)
-      : admin.storage.bucket();
+    const result = await new Promise<CloudinaryUploadResult>(
+      (resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(
+          {
+            folder: CLOUDINARY_FOLDER,
+            resource_type: resourceType,
+            use_filename: true,
+            unique_filename: true,
+            overwrite: false,
+          },
+          (error, uploaded) => {
+            if (error || !uploaded) {
+              reject(error ?? new Error("Cloudinary upload failed."));
+              return;
+            }
+            resolve(uploaded as CloudinaryUploadResult);
+          },
+        );
 
-    await bucket.file(path).save(buffer, {
-      contentType: file.type,
-      metadata: {
-        metadata: {
-          firebaseStorageDownloadTokens: token,
-        },
+        stream.end(buffer);
       },
+    );
+
+    return NextResponse.json({
+      ok: true,
+      path: result.public_id,
+      resourceType,
+      url: result.secure_url,
     });
-
-    const emulator =
-      process.env.FIREBASE_STORAGE_EMULATOR_HOST ??
-      process.env.STORAGE_EMULATOR_HOST;
-    const host = emulator
-      ? emulator.startsWith("http")
-        ? emulator
-        : `http://${emulator}`
-      : "https://firebasestorage.googleapis.com";
-    const url = `${host}/v0/b/${bucket.name}/o/${encodeURIComponent(path)}?alt=media&token=${token}`;
-
-    return NextResponse.json({ ok: true, path, url });
   } catch (error) {
-    console.error("[admin] Upload failed.", error);
+    console.error("[admin] Cloudinary upload failed.", error);
     return NextResponse.json(
-      { error: "The file could not be uploaded." },
+      { error: "The file could not be uploaded to Cloudinary." },
       { status: 500 },
     );
   }

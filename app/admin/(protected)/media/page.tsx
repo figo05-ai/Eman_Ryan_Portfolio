@@ -28,7 +28,7 @@ export default async function AdminMediaPage() {
       <AdminPageHeader
         eyebrow="Media"
         title="Files and screenshots."
-        intro="Upload a CV, certificate PDF, or project image, then copy its URL into the relevant JSON document. Files live in Firebase Storage under public/uploads/."
+        intro="Upload a CV, certificate PDF, or project image, then copy its URL into the relevant JSON document. Files live in Cloudinary under eman-ryan-portfolio/uploads/."
         action={
           <Link
             href="/"
@@ -46,8 +46,8 @@ export default async function AdminMediaPage() {
 
       {!result.configured ? (
         <div className="mt-6 rounded-2xl border border-coral/25 bg-coral/10 px-4 py-3 text-sm leading-6 text-ink">
-          Firebase Storage is not configured. Add the Firebase Admin
-          credentials and a storage bucket to upload files.
+          Cloudinary is not configured. Add CLOUDINARY_CLOUD_NAME,
+          CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET to the environment.
         </div>
       ) : null}
 
@@ -98,7 +98,10 @@ export default async function AdminMediaPage() {
                       <ImageIcon className="size-3" aria-hidden="true" />
                       Open
                     </a>
-                    <MediaDeleteButton path={item.path} />
+                    <MediaDeleteButton
+                      path={item.path}
+                      resourceType={item.resourceType}
+                    />
                   </div>
                 </div>
               </li>

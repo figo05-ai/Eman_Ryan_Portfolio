@@ -20,7 +20,7 @@ const contentSecurityPolicy = [
   "form-action 'self'",
   "frame-ancestors 'none'",
   "object-src 'none'",
-  `img-src 'self' data: blob: https://firebasestorage.googleapis.com${
+  `img-src 'self' data: blob: https://firebasestorage.googleapis.com https://res.cloudinary.com${
     storageEmulatorUrl ? ` ${storageEmulatorUrl}` : ""
   }`,
   "font-src 'self' data:",
@@ -43,6 +43,10 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "firebasestorage.googleapis.com",
+      },
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
       },
       ...(storageEmulator
         ? [

@@ -1,4 +1,10 @@
-import { getFirebaseAdmin } from "@/lib/firebase/admin";
+import {
+  CLOUDINARY_FOLDER,
+  cloudinaryConfigured,
+  getCloudinary,
+} from "@/lib/cloudinary";
+
+export type MediaResourceType = "image" | "raw";
 
 export type MediaItem = {
   path: string;
@@ -7,78 +13,107 @@ export type MediaItem = {
   contentType: string;
   size: number;
   updatedAt: string | null;
+  resourceType: MediaResourceType;
 };
 
-function buildDownloadUrl(bucket: string, path: string, token?: string) {
-  const encoded = encodeURIComponent(path);
-  const emulator =
-    process.env.FIREBASE_STORAGE_EMULATOR_HOST ??
-    process.env.STORAGE_EMULATOR_HOST;
-  const host = emulator
-    ? emulator.startsWith("http")
-      ? emulator
-      : `http://${emulator}`
-    : "https://firebasestorage.googleapis.com";
-  const base = `${host}/v0/b/${bucket}/o/${encoded}?alt=media`;
-  return token ? `${base}&token=${token}` : base;
+type CloudinaryResource = {
+  public_id: string;
+  secure_url: string;
+  format?: string;
+  bytes?: number;
+  created_at?: string;
+};
+
+function contentTypeFor(resource: CloudinaryResource, type: MediaResourceType) {
+  if (type === "raw") {
+    return resource.format === "pdf"
+      ? "application/pdf"
+      : "application/octet-stream";
+  }
+
+  if (resource.format === "jpg") return "image/jpeg";
+  if (resource.format === "svg") return "image/svg+xml";
+  return `image/${resource.format ?? "png"}`;
 }
 
-function getBucket() {
-  const admin = getFirebaseAdmin();
-  if (!admin) throw new Error("Firebase Admin is not configured.");
-  return process.env.FIREBASE_STORAGE_BUCKET
-    ? admin.storage.bucket(process.env.FIREBASE_STORAGE_BUCKET)
-    : admin.storage.bucket();
+function nameFor(resource: CloudinaryResource) {
+  const base = resource.public_id.split("/").pop() ?? resource.public_id;
+  if (base.includes(".") || !resource.format) return base;
+  return `${base}.${resource.format}`;
+}
+
+function mapResource(
+  resource: CloudinaryResource,
+  resourceType: MediaResourceType,
+): MediaItem {
+  return {
+    path: resource.public_id,
+    name: nameFor(resource),
+    url: resource.secure_url,
+    contentType: contentTypeFor(resource, resourceType),
+    size: resource.bytes ?? 0,
+    updatedAt: resource.created_at ?? null,
+    resourceType,
+  };
 }
 
 export async function listMedia(): Promise<{
   configured: boolean;
   items: MediaItem[];
 }> {
-  const admin = getFirebaseAdmin();
-  if (!admin) return { configured: false, items: [] };
+  if (!cloudinaryConfigured) {
+    return { configured: false, items: [] };
+  }
 
   try {
-    const bucket = getBucket();
-    const [files] = await bucket.getFiles({
-      prefix: "public/uploads/",
-      maxResults: 200,
-    });
-
-    const items = await Promise.all(
-      files.map(async (file) => {
-        const [metadata] = await file.getMetadata();
-        const tokens = metadata.metadata?.firebaseStorageDownloadTokens;
-        const token =
-          typeof tokens === "string" ? tokens.split(",")[0] : undefined;
-
-        return {
-          path: file.name,
-          name: file.name.split("/").pop() ?? file.name,
-          url: buildDownloadUrl(bucket.name, file.name, token),
-          contentType: metadata.contentType ?? "application/octet-stream",
-          size: Number(metadata.size ?? 0),
-          updatedAt: metadata.updated ?? null,
-        };
+    const cloudinary = getCloudinary();
+    const [images, raw] = await Promise.all([
+      cloudinary.api.resources({
+        type: "upload",
+        resource_type: "image",
+        prefix: `${CLOUDINARY_FOLDER}/`,
+        max_results: 100,
       }),
-    );
+      cloudinary.api.resources({
+        type: "upload",
+        resource_type: "raw",
+        prefix: `${CLOUDINARY_FOLDER}/`,
+        max_results: 100,
+      }),
+    ]);
+
+    const items = [
+      ...(images.resources as CloudinaryResource[]).map((resource) =>
+        mapResource(resource, "image"),
+      ),
+      ...(raw.resources as CloudinaryResource[]).map((resource) =>
+        mapResource(resource, "raw"),
+      ),
+    ];
 
     items.sort((a, b) => (b.updatedAt ?? "").localeCompare(a.updatedAt ?? ""));
-
     return { configured: true, items };
   } catch (error) {
-    console.error("[admin] Could not list media.", error);
+    console.error("[admin] Could not list Cloudinary media.", error);
     return { configured: true, items: [] };
   }
 }
 
-export async function deleteMedia(path: string) {
-  if (!path.startsWith("public/uploads/")) {
-    throw new Error("Only files under public/uploads can be deleted.");
+export async function deleteMedia(
+  path: string,
+  resourceType: MediaResourceType,
+) {
+  if (!path.startsWith(`${CLOUDINARY_FOLDER}/`)) {
+    throw new Error("Only portfolio uploads can be deleted.");
   }
 
-  const admin = getFirebaseAdmin();
-  if (!admin) throw new Error("Firebase Admin is not configured.");
+  if (resourceType !== "image" && resourceType !== "raw") {
+    throw new Error("Invalid media resource type.");
+  }
 
-  await getBucket().file(path).delete();
+  const cloudinary = getCloudinary();
+  await cloudinary.uploader.destroy(path, {
+    resource_type: resourceType,
+    invalidate: true,
+  });
 }

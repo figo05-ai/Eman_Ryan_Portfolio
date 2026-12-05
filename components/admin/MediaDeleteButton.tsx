@@ -5,7 +5,13 @@ import { useRouter } from "next/navigation";
 import { Loader2, Trash2 } from "lucide-react";
 import { deleteMediaAction } from "@/app/admin/(protected)/actions";
 
-export function MediaDeleteButton({ path }: { path: string }) {
+export function MediaDeleteButton({
+  path,
+  resourceType,
+}: {
+  path: string;
+  resourceType: "image" | "raw";
+}) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState("");
@@ -14,7 +20,7 @@ export function MediaDeleteButton({ path }: { path: string }) {
     if (!window.confirm("Delete this file from Firebase Storage?")) return;
     setError("");
     startTransition(async () => {
-      const result = await deleteMediaAction({ path });
+      const result = await deleteMediaAction({ path, resourceType });
       if (!result.ok) {
         setError(result.error ?? "Delete failed.");
         return;

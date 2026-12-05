@@ -23,6 +23,7 @@
     "deploy:rules": "tsx scripts/deploy-rules.ts"
   },
   "dependencies": {
+    "cloudinary": "^2.11.0",
     "clsx": "^2.1.1",
     "firebase-admin": "^12.7.0",
     "lucide-react": "^1.88.0",

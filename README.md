@@ -11,7 +11,7 @@ brand handoff in `Eman_Ryan_Portfolio_Developer_Brief.md` and the assets in `ass
 
 - **Next.js 16.5** App Router, React 19, TypeScript strict
 - **Tailwind CSS 4** with CSS-variable design tokens
-- **Firebase**: Firestore + Storage + optional Auth for a future admin surface
+- **Firebase**: Firestore + Auth for the admin; **Cloudinary** for media delivery
 - **Firebase Admin SDK** for server-side reads/writes; the public pages do not load the Firebase
   client SDK
 - **Private admin** at `/admin` with Firebase Auth, a server-verified session cookie, full content
@@ -54,8 +54,11 @@ Copy `.env.example` and fill only what you need:
 | `FIREBASE_PROJECT_ID` | Firebase project ID |
 | `FIREBASE_CLIENT_EMAIL` | Service account email |
 | `FIREBASE_PRIVATE_KEY` | Service account private key, with `\n` escapes |
-| `FIREBASE_STORAGE_BUCKET` | Optional Storage bucket override |
+| `FIREBASE_STORAGE_BUCKET` | Optional Firebase Storage bucket (legacy/optional) |
 | `NEXT_PUBLIC_FIREBASE_API_KEY` | Firebase Web API key for the admin login only |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud for admin media |
+| `CLOUDINARY_API_KEY` | Cloudinary API key (server only) |
+| `CLOUDINARY_API_SECRET` | Cloudinary API secret (server only) |
 | `ADMIN_EMAILS` | Comma-separated admin allowlist |
 | `NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST` | Optional Auth emulator URL |
 | `FIREBASE_STORAGE_EMULATOR_HOST` / `STORAGE_EMULATOR_HOST` | Optional Storage emulator URL |
@@ -284,6 +287,12 @@ See `docs/ASSETS-TO-SUPPLY.md` for the exact list still needed before launch.
 - No admin panel is included yet. The data model and rules are ready for one; content is currently
   managed through the seed and Firebase console.
 - Firebase Admin v12 is pinned because the runtime is Node 22; check compatibility before upgrading.
+
+## Notes on unused Firebase services
+
+The application uses Firestore, Firebase Auth, and Cloudinary. Firebase Storage is optional and is
+not used by the current media library. Firebase Realtime Database is not used; disable it or deny
+all reads/writes if it exists in the project.
 
 ## Security notes
 
