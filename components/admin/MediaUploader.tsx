@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 const accept =
-  "image/png,image/jpeg,image/webp,image/svg+xml,application/pdf";
+  "image/png,image/jpeg,image/webp,image/avif,image/gif,image/svg+xml,application/pdf";
 
 export function MediaUploader() {
   const router = useRouter();
@@ -146,7 +146,7 @@ export function MediaUploader() {
                   : "Choose a file or drag it here"}
             </p>
             <p className="mt-1 text-xs leading-5 text-slate">
-              PNG, JPEG, WebP, SVG, or PDF
+              PNG, JPEG, WebP, AVIF, GIF, SVG, or PDF
             </p>
           </div>
 

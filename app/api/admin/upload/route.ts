@@ -13,9 +13,22 @@ const allowedTypes = new Set([
   "image/png",
   "image/jpeg",
   "image/webp",
+  "image/avif",
+  "image/gif",
   "image/svg+xml",
   "application/pdf",
 ]);
+
+function publicIdFor(file: File) {
+  const base = file.name
+    .replace(/\.[^.]+$/, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60);
+  const suffix = Math.random().toString(36).slice(2, 8);
+  return `${base || "upload"}-${suffix}`;
+}
 
 type CloudinaryUploadResult = {
   public_id: string;
@@ -52,7 +65,7 @@ export async function POST(request: Request) {
 
   if (!allowedTypes.has(file.type)) {
     return NextResponse.json(
-      { error: "Allowed types: PNG, JPEG, WebP, SVG, and PDF." },
+      { error: "Allowed types: PNG, JPEG, WebP, AVIF, GIF, SVG, and PDF." },
       { status: 415 },
     );
   }
@@ -67,9 +80,8 @@ export async function POST(request: Request) {
         const stream = cloudinary.uploader.upload_stream(
           {
             folder: CLOUDINARY_FOLDER,
+            public_id: publicIdFor(file),
             resource_type: resourceType,
-            use_filename: true,
-            unique_filename: true,
             overwrite: false,
           },
           (error, uploaded) => {

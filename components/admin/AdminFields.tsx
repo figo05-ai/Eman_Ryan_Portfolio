@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import Image from "next/image";
 import { Check, Loader2, Plus, Trash2, Upload } from "lucide-react";
 import { buttonClasses, Button } from "@/components/ui/Button";
@@ -219,7 +219,7 @@ export function UploadField({
   label,
   value,
   onChange,
-  accept = "image/png,image/jpeg,image/webp,image/svg+xml",
+  accept = "image/png,image/jpeg,image/webp,image/avif,image/gif,image/svg+xml,application/pdf",
   preview = "image",
   hint,
 }: {
@@ -231,12 +231,17 @@ export function UploadField({
   hint?: string;
 }) {
   const id = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState(false);
+  const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
 
   async function upload(file: File) {
+    if (pending) return;
+
     setPending(true);
     setError("");
+
     const formData = new FormData();
     formData.append("file", file);
 
@@ -257,82 +262,142 @@ export function UploadField({
       setError("Upload failed. Check the connection and try again.");
     } finally {
       setPending(false);
+      if (inputRef.current) inputRef.current.value = "";
     }
+  }
+
+  function handleFiles(files: FileList | null) {
+    const file = files?.[0];
+    if (file) void upload(file);
   }
 
   return (
     <AdminField label={label} hint={hint} error={error} htmlFor={id}>
-      <div className="space-y-2">
+      <div className="space-y-3">
         {value ? (
-          preview === "image" ? (
-            <div className="relative aspect-[4/3] w-full max-w-sm overflow-hidden rounded-xl border border-mist bg-ivory">
-              <Image
-                src={value}
-                alt=""
-                fill
-                unoptimized
-                sizes="320px"
-                className="object-cover"
-              />
-            </div>
-          ) : (
-            <a
-              href={value}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-mist bg-white/70 px-3.5 text-xs font-semibold text-brand"
-            >
-              Open current file
-            </a>
-          )
-        ) : null}
+          <div className="flex flex-wrap items-start gap-3">
+            {preview === "image" ? (
+              <div className="relative aspect-[4/3] w-full max-w-sm overflow-hidden rounded-xl border border-mist bg-ivory">
+                <Image
+                  src={value}
+                  alt=""
+                  fill
+                  unoptimized
+                  sizes="320px"
+                  className="object-cover"
+                />
+              </div>
+            ) : preview === "file" ? (
+              <a
+                href={value}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-mist bg-white/70 px-3.5 text-xs font-semibold text-brand"
+              >
+                Open current file
+              </a>
+            ) : null}
 
-        <div className="flex flex-wrap items-center gap-2">
-          <label
-            htmlFor={id}
-            className={buttonClasses({
-              variant: "secondary",
-              size: "sm",
-              className: "cursor-pointer",
-            })}
-          >
-            {pending ? (
-              <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
-            ) : (
-              <Upload className="size-3.5" aria-hidden="true" />
-            )}
-            {pending ? "Uploading" : "Upload"}
-          </label>
-          <input
-            id={id}
-            type="file"
-            accept={accept}
-            className="sr-only"
-            onChange={(event) => {
-              const file = event.target.files?.[0];
-              if (file) void upload(file);
-              event.target.value = "";
-            }}
-          />
-          {value ? (
             <button
               type="button"
               onClick={() => onChange("")}
-              className="inline-flex min-h-11 items-center gap-1 rounded-full px-2.5 text-xs font-medium text-slate transition-colors hover:text-danger sm:min-h-9"
+              className="inline-flex min-h-11 items-center gap-1 rounded-full border border-mist bg-white/60 px-3 text-xs font-medium text-slate transition-colors hover:border-coral/40 hover:text-danger"
             >
-              <Trash2 className="size-3" aria-hidden="true" />
+              <Trash2 className="size-3.5" aria-hidden="true" />
               Remove
             </button>
-          ) : null}
-        </div>
+          </div>
+        ) : null}
+
+        <button
+          type="button"
+          disabled={pending}
+          onClick={() => inputRef.current?.click()}
+          onDragEnter={(event) => {
+            event.preventDefault();
+            setDragging(true);
+          }}
+          onDragOver={(event) => {
+            event.preventDefault();
+            setDragging(true);
+          }}
+          onDragLeave={(event) => {
+            if (event.currentTarget.contains(event.relatedTarget as Node)) {
+              return;
+            }
+            setDragging(false);
+          }}
+          onDrop={(event) => {
+            event.preventDefault();
+            setDragging(false);
+            handleFiles(event.dataTransfer.files);
+          }}
+          className={cn(
+            "flex w-full flex-col items-center gap-3 rounded-2xl border border-dashed px-4 py-5 text-center transition-colors disabled:cursor-wait disabled:opacity-70 sm:flex-row sm:text-left",
+            dragging
+              ? "border-brand bg-iris-soft/70"
+              : "border-mist bg-ivory/45 hover:border-brand/30 hover:bg-white/70",
+          )}
+        >
+          <span
+            className={cn(
+              "flex size-10 shrink-0 items-center justify-center rounded-full border transition-colors",
+              dragging
+                ? "border-brand/30 bg-white text-brand"
+                : "border-mist bg-white/80 text-brand",
+            )}
+          >
+            {pending ? (
+              <Loader2 className="size-5 animate-spin" aria-hidden="true" />
+            ) : (
+              <Upload className="size-5" aria-hidden="true" />
+            )}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-semibold text-ink">
+              {pending
+                ? "Uploading…"
+                : value
+                  ? `Replace ${label.toLowerCase()}`
+                  : "Upload from your device"}
+            </span>
+            <span className="mt-1 block text-[0.7rem] leading-5 text-slate">
+              PNG, JPG, WebP, AVIF, GIF, SVG, or PDF · up to 8 MB
+            </span>
+          </span>
+          <span
+            className={buttonClasses({
+              variant: "secondary",
+              size: "sm",
+              className: "pointer-events-none min-h-10 shrink-0",
+            })}
+          >
+            Choose file
+          </span>
+        </button>
 
         <input
-          type="url"
-          value={value ?? ""}
-          onChange={(event) => onChange(event.target.value)}
-          placeholder="Or paste an https:// URL"
-          className={inputClasses}
+          ref={inputRef}
+          id={id}
+          type="file"
+          accept={accept}
+          className="sr-only"
+          onChange={(event) => handleFiles(event.target.files)}
         />
+
+        <details className="rounded-xl border border-mist bg-ivory/50 px-3 py-2">
+          <summary className="cursor-pointer text-xs font-medium text-slate">
+            Or paste a URL instead
+          </summary>
+          <input
+            type="url"
+            value={value ?? ""}
+            onChange={(event) => onChange(event.target.value)}
+            placeholder="https://…"
+            aria-label={`${label} URL`}
+            className={cn(inputClasses, "mt-2")}
+          />
+        </details>
       </div>
     </AdminField>
   );

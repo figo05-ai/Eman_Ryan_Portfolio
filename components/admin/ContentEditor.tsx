@@ -983,7 +983,7 @@ function CertificationForm({
           value={asString(data.imageUrl) || null}
           onChange={(value) => update("imageUrl", value || null)}
           preview="image"
-          hint="PNG, JPEG, WebP, or SVG. A real certificate image, not stock art."
+          hint="PNG, JPEG, WebP, AVIF, GIF, or SVG. A real certificate image, not stock art."
         />
         <TextField
           label="Image alt text"

@@ -16,7 +16,7 @@ document, upload media, and review contact messages.
 | Engineer stories | Add/edit/delete, sanitized problem/decision/outcome, project link, publish flag |
 | Skill groups | Add/edit/delete, grouped tools, applied-in project links |
 | Site profile | Name, role, about copy, contact channels, currently exploring, CV/cover letter/portrait URLs |
-| Media | Upload PNG/JPEG/WebP/SVG/PDF (≤ 8 MB) to Cloudinary, copy URL, delete |
+| Media | Upload PNG/JPEG/WebP/AVIF/GIF/SVG/PDF (≤ 8 MB) to Cloudinary from the device, copy URL, delete |
 | Messages | Read, mark read/replied, delete |
 
 The site profile is a singleton and cannot be deleted. All other collections support add/delete.
@@ -145,7 +145,7 @@ header and `/resume` use these URLs. Keep old files in Cloudinary only as long a
 
 ## 6. Media
 
-- Allowed: PNG, JPEG, WebP, SVG, PDF.
+- Allowed: PNG, JPEG, WebP, AVIF, GIF, SVG, PDF.
 - Maximum: 8 MB.
 - Stored in Cloudinary under `eman-ryan-portfolio/uploads/`.
 - The upload route requires a valid admin session and uses the Cloudinary server SDK; the API secret
