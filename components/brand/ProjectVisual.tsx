@@ -4,10 +4,10 @@ import { cn } from "@/lib/utils";
 const tones: Record<VisualVariant, string> = {
   migration: "bg-iris-soft",
   edge: "bg-powder",
-  containers: "bg-sand",
+  containers: "bg-powder",
   api: "bg-powder",
   pipeline: "bg-iris-soft",
-  terraform: "bg-sand",
+  terraform: "bg-iris-soft",
   app: "bg-powder",
   monitoring: "bg-iris-soft",
 };
@@ -26,8 +26,8 @@ function MigrationArt() {
       <rect x="360" y="110" width="208" height="196" rx="30" fill="var(--color-surface)" stroke="var(--color-brand)" strokeWidth="1.5" />
       <rect x="386" y="142" width="76" height="54" rx="14" fill="var(--color-iris-soft)" stroke="var(--color-iris)" strokeWidth="1.2" />
       <rect x="474" y="142" width="68" height="54" rx="14" fill="var(--color-powder)" stroke="var(--color-brand)" strokeWidth="1.2" />
-      <rect x="386" y="210" width="156" height="18" rx="9" fill="var(--color-sand)" />
-      <rect x="386" y="238" width="120" height="18" rx="9" fill="var(--color-sand)" />
+      <rect x="386" y="210" width="156" height="18" rx="9" fill="var(--color-powder)" />
+      <rect x="386" y="238" width="120" height="18" rx="9" fill="var(--color-powder)" />
       <path d="M386 280 H542" stroke="var(--color-mist)" />
       <path d="M404 296 C 450 296, 472 313, 504 313" stroke="var(--color-brand)" strokeWidth="1.5" fill="none" />
       <circle cx="504" cy="313" r="4" fill="var(--color-coral)" />
@@ -133,7 +133,7 @@ function TerraformArt() {
               width="54"
               height="42"
               rx="10"
-              fill={row === 1 && column === 1 ? "var(--color-iris-soft)" : "var(--color-sand)"}
+              fill={row === 1 && column === 1 ? "var(--color-iris-soft)" : "var(--color-powder)"}
               stroke={row === 1 && column === 1 ? "var(--color-iris)" : "var(--color-mist)"}
               strokeWidth="1.2"
             />

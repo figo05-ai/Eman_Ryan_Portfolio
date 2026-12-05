@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #faf9f6;
-  --color-surface: #ffffff;
-  --color-ink: #202747;
-  --color-slate: #59607a;
-  --color-brand: #4355ba;
-  --color-brand-hover: #35449c;
-  --color-iris: #6d54c9;
-  --color-iris-soft: #ede9ff;
-  --color-powder: #eaf0ff;
-  --color-coral: #ed795d;
+  /* Brand handoff v2 — canonical palette */
+  --color-ivory: #faf9f6; /* Warm Ivory */
+  --color-surface: #ffffff; /* Pure White */
+  --color-ink: #202747; /* Deep Ink */
+  --color-slate: #59607a; /* Muted Slate */
+  --color-brand: #4355ba; /* Primary Indigo */
+  --color-brand-hover: #35449c; /* Indigo Hover */
+  --color-iris: #6d54c9; /* Iris Purple */
+  --color-iris-soft: #ede9ff; /* Soft Iris */
+  --color-powder: #eaf0ff; /* Powder Blue */
+  --color-coral: #ed795d; /* Signal Coral — marks only, not body text */
+  /* Accessible error derivative of Signal Coral for small body text */
   --color-danger: #b14a36;
-  --color-mist: #e2e1eb;
-  --color-sand: #f2efe7;
+  --color-mist: #e2e1eb; /* Border Mist */
 
   --radius-sm: 12px;
   --radius-md: 20px;

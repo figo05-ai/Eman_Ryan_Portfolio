@@ -12,7 +12,7 @@ export function CredentialsPreview({
   return (
     <section
       id="credentials"
-      className="scroll-mt-24 border-y border-mist bg-sand/60"
+      className="scroll-mt-24 border-y border-mist bg-powder/45"
     >
       <div className="container-page section">
         <SectionHeading
