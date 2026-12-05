@@ -82,7 +82,7 @@ export function getContactChannels(
       id: "github",
       label: "GitHub",
       href: contact.github,
-      display: "GitHub",
+      display: contact.github.replace(/^https?:\/\/(www\.)?/, ""),
     });
   }
 
@@ -91,7 +91,7 @@ export function getContactChannels(
       id: "linkedin",
       label: "LinkedIn",
       href: contact.linkedin,
-      display: "LinkedIn",
+      display: contact.linkedin.replace(/^https?:\/\/(www\.)?/, ""),
     });
   }
 

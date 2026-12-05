@@ -5,34 +5,39 @@ export const skillGroups: SkillGroup[] = [
     id: "cloud-infrastructure",
     title: "Cloud & infrastructure",
     description:
-      "Linux hosts, cloud delivery, reverse proxies, and the resource decisions that keep services reachable.",
+      "AWS delivery, Linux hosts, reverse proxies, and the resource decisions that keep services reachable.",
     order: 1,
     items: [
       {
         name: "AWS",
-        appliedIn: ["hindrah-edge-delivery", "academy-aws-contabo-migration"],
-        note: "EC2, S3, CloudFront, ACM",
+        appliedIn: [
+          "technical-office-application-infrastructure",
+          "hindrah-edge-delivery",
+          "high-availability-aws",
+        ],
+        note: "EC2, S3, Route 53, Auto Scaling, Elastic IPs, CloudWatch, Lambda, SNS",
       },
       {
-        name: "Contabo",
-        appliedIn: ["academy-aws-contabo-migration"],
+        name: "Terraform",
+        appliedIn: ["devops-task-terraform-nginx"],
+        note: "Infrastructure as code",
       },
       {
         name: "Linux",
         appliedIn: [
-          "academy-aws-contabo-migration",
+          "technical-office-application-infrastructure",
           "ecommerce-api-containers",
-          "gym-management-demo",
+          "secure-container-sandbox",
         ],
       },
       {
         name: "Nginx",
         appliedIn: [
-          "academy-aws-contabo-migration",
+          "technical-office-application-infrastructure",
           "ecommerce-api-containers",
           "skill-up-api-hardening",
         ],
-        note: "Reverse proxy, rate limiting",
+        note: "Reverse proxy, load balancing, rate limiting",
       },
     ],
   },
@@ -48,53 +53,71 @@ export const skillGroups: SkillGroup[] = [
         appliedIn: [
           "academy-aws-contabo-migration",
           "hindrah-edge-delivery",
+          "z-chain-platform",
+          "skill-up-api-hardening",
           "devops-task-github-actions",
         ],
+      },
+      {
+        name: "Git",
+        appliedIn: ["z-chain-platform"],
+        note: "Branch protection and review workflows",
       },
       {
         name: "Jenkins",
         appliedIn: ["devops-task-jenkins-pipeline"],
       },
       {
-        name: "Terraform",
-        appliedIn: ["devops-task-terraform-nginx"],
-        note: "Local Docker provider",
+        name: "Ansible",
+        appliedIn: [],
+        note: "Training/practice",
       },
       {
-        name: "Docker Hub / GHCR",
-        appliedIn: [
-          "devops-task-github-actions",
-          "academy-aws-contabo-migration",
-        ],
+        name: "Vercel",
+        appliedIn: [],
+        note: "Frontend delivery",
       },
     ],
   },
   {
     id: "security-reliability",
-    title: "Security & reliability",
+    title: "Security, monitoring & testing",
     description:
-      "Practical controls at the boundary: rate limits, validation, secrets, backups, and restore checks.",
+      "Practical controls at the boundary: runtime isolation, rate limits, validation, backups, load tests, and incident response.",
     order: 3,
     items: [
       {
-        name: "Rate limiting",
+        name: "Falco + eBPF",
+        appliedIn: ["secure-container-sandbox"],
+        note: "Runtime threat monitoring",
+      },
+      {
+        name: "gVisor",
+        appliedIn: ["secure-container-sandbox"],
+        note: "Container isolation with runsc",
+      },
+      {
+        name: "HTTP 429 rate limiting",
         appliedIn: ["skill-up-api-hardening"],
         note: "Nginx edge control",
       },
       {
-        name: "Input validation",
-        appliedIn: ["skill-up-api-hardening"],
-      },
-      {
         name: "Backup & restore",
-        appliedIn: ["academy-aws-contabo-migration"],
+        appliedIn: ["academy-aws-contabo-migration", "secure-container-sandbox"],
       },
       {
-        name: "Secrets handling",
-        appliedIn: [
-          "academy-aws-contabo-migration",
-          "devops-task-github-actions",
-        ],
+        name: "Automated incident response",
+        appliedIn: ["high-availability-aws"],
+        note: "AWS Lambda + SNS",
+      },
+      {
+        name: "k6 load testing",
+        appliedIn: ["high-availability-aws"],
+      },
+      {
+        name: "Prometheus + Grafana",
+        appliedIn: [],
+        note: "Monitoring practice",
       },
     ],
   },
@@ -108,22 +131,26 @@ export const skillGroups: SkillGroup[] = [
       {
         name: "Docker",
         appliedIn: [
-          "academy-aws-contabo-migration",
+          "technical-office-application-infrastructure",
           "ecommerce-api-containers",
-          "gym-management-demo",
+          "secure-container-sandbox",
+          "skill-up-api-hardening",
         ],
       },
       {
         name: "Docker Compose",
-        appliedIn: ["skill-up-api-hardening"],
+        appliedIn: [
+          "technical-office-application-infrastructure",
+          "skill-up-api-hardening",
+        ],
       },
       {
         name: "Multi-stage builds",
         appliedIn: ["ecommerce-api-containers"],
       },
       {
-        name: "Container resource limits",
-        appliedIn: ["ecommerce-api-containers", "gym-management-demo"],
+        name: "Linux swap & resource limits",
+        appliedIn: ["ecommerce-api-containers"],
       },
     ],
   },
@@ -137,27 +164,57 @@ export const skillGroups: SkillGroup[] = [
       {
         name: "MySQL",
         appliedIn: [
-          "academy-aws-contabo-migration",
           "technical-office-application-infrastructure",
+          "academy-aws-contabo-migration",
         ],
       },
       {
         name: "Redis",
         appliedIn: [
-          "academy-aws-contabo-migration",
           "technical-office-application-infrastructure",
+          "academy-aws-contabo-migration",
+          "ecommerce-api-containers",
         ],
       },
       {
-        name: "SQL Server",
-        appliedIn: ["ecommerce-api-containers", "gym-management-demo"],
+        name: "Azure SQL Edge / SQL Server",
+        appliedIn: ["ecommerce-api-containers"],
+      },
+      {
+        name: "CloudWatch",
+        appliedIn: [
+          "technical-office-application-infrastructure",
+          "high-availability-aws",
+        ],
       },
       {
         name: "Logs & resource checks",
         appliedIn: [
           "academy-aws-contabo-migration",
           "ecommerce-api-containers",
+          "high-availability-aws",
         ],
+      },
+    ],
+  },
+  {
+    id: "web-delivery",
+    title: "Web delivery & automation",
+    description:
+      "The path from domain to browser: TLS, reverse proxies, scripts, and the delivery edge.",
+    order: 6,
+    items: [
+      {
+        name: "Let's Encrypt / TLS",
+        appliedIn: ["technical-office-application-infrastructure"],
+      },
+      {
+        name: "Nginx load balancing",
+        appliedIn: ["technical-office-application-infrastructure"],
+      },
+      {
+        name: "Bash & Crontab",
+        appliedIn: ["secure-container-sandbox"],
       },
     ],
   },
@@ -166,7 +223,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Learning path",
     description:
       "Work in progress, labeled honestly. These are study and practice areas, not production claims.",
-    order: 6,
+    order: 7,
     items: [
       {
         name: "Azure",
@@ -177,11 +234,6 @@ export const skillGroups: SkillGroup[] = [
         name: "Multi-cloud operations",
         appliedIn: [],
         note: "Learning path",
-      },
-      {
-        name: "Ansible",
-        appliedIn: [],
-        note: "Learning path — configuration automation",
       },
     ],
   },

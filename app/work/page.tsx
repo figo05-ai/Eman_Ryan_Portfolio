@@ -10,7 +10,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Selected cloud, DevOps, and infrastructure case studies: production systems, live demos, and engineering labs.",
+    "Selected cloud, DevSecOps, and infrastructure case studies: production systems, live demos, and engineering labs.",
   alternates: { canonical: "/work" },
 };
 

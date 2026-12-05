@@ -21,12 +21,14 @@ export function personJsonLd(profile: SiteProfile) {
     knowsAbout: [
       "Cloud infrastructure",
       "DevOps",
+      "DevSecOps",
       "Linux",
       "Docker",
       "CI/CD",
       "AWS",
       "Nginx",
-      "Application security",
+      "Runtime security",
+      "Observability",
     ],
     sameAs: socialUrls(profile),
   };

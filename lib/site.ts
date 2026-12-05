@@ -3,9 +3,9 @@ export const siteUrl = (
 ).replace(/\/$/, "");
 
 export const siteName = "Eman Ryan";
-export const siteRole = "Cloud & DevOps Engineer";
+export const siteRole = "Cloud & DevSecOps Engineer";
 export const siteDescription =
-  "Eman Ryan is a Cloud & DevOps Engineer focused on reliable deployments, infrastructure automation, and practical security.";
+  "Eman Ryan is a Cloud & DevSecOps Engineer focused on reliable deployments, infrastructure automation, runtime security, and observability.";
 
 export const isPreviewBuild =
   process.env.NEXT_PUBLIC_SITE_STAGE !== "production";

@@ -69,7 +69,7 @@ export default async function ResumePage() {
               Curriculum vitae
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate">
-              The current CV, reviewed and redacted for public distribution.
+              The current CV, supplied by the owner for public download.
             </p>
             <div className="mt-6">
               {cvReady ? (

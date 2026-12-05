@@ -6,6 +6,7 @@ import {
   Compass,
   Database,
   GitBranch,
+  Globe,
   ShieldCheck,
 } from "lucide-react";
 import type { Project, SkillGroup } from "@/lib/content/schema";
@@ -16,6 +17,7 @@ const icons = {
   "security-reliability": ShieldCheck,
   "containers-runtime": Boxes,
   "data-observability": Database,
+  "web-delivery": Globe,
   "learning-path": Compass,
 } as const;
 

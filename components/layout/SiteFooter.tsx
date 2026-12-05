@@ -108,7 +108,7 @@ export function SiteFooter({
 
         <div className="mt-10 flex flex-col gap-3 border-t border-mist pt-6 text-xs text-slate md:flex-row md:items-center md:justify-between">
           <p>
-            © {year} Eman Ryan. Cloud & DevOps Engineer.
+            © {year} Eman Ryan. Cloud & DevSecOps Engineer.
           </p>
           <p>
             Built with Next.js, TypeScript, and Firebase.

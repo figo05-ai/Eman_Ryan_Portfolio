@@ -18,7 +18,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Eman Ryan is a Cloud & DevOps Engineer working across Linux, containers, CI/CD, AWS delivery, and practical security.",
+    "Eman Ryan is a Cloud & DevSecOps Engineer working across AWS, Linux, containers, CI/CD, runtime security, and observability.",
   alternates: { canonical: "/about" },
 };
 

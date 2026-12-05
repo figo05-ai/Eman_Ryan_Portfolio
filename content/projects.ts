@@ -157,8 +157,7 @@ export const projects: Project[] = [
     shortSummary:
       "A React/Vite storefront delivered through S3, CloudFront, and ACM, with GitHub Actions handling the asset release and cache invalidation.",
     category: "production",
-    featured: true,
-    featuredOrder: 2,
+    featured: false,
     order: 2,
     collaborationType: "client",
     role: "Cloud delivery & automation",
@@ -279,25 +278,34 @@ export const projects: Project[] = [
     slug: "ecommerce-api-containers",
     title: "E-Commerce API — containers, Nginx, and a memory limit",
     shortSummary:
-      "A production-style .NET API with a multi-stage container build, Nginx in front, SQL and Redis behind, and a memory problem worth documenting.",
+      "A production-style .NET API with a multi-stage container build, Nginx in front, SQL Server migrated to Azure SQL Edge, and Linux swap used to stop an OOM failure.",
     category: "live-demo",
     featured: true,
     featuredOrder: 3,
     order: 3,
     collaborationType: "personal",
     role: "Containerization & runtime troubleshooting",
-    stack: [".NET", "Docker", "Nginx", "SQL Server", "Redis", "Linux"],
+    stack: [
+      ".NET",
+      "Docker",
+      "Nginx",
+      "SQL Server",
+      "Azure SQL Edge",
+      "Redis",
+      "Linux swap",
+    ],
     tags: ["Containers", "Reverse proxy", "Memory", "API"],
     visual: "containers",
     statusNote:
       "Live demo candidate. Pending secure rework, validation, and owner approval. No live link is published.",
     problem:
-      "The API needed a reproducible container build and a reverse proxy, but the runtime footprint had to fit a constrained host. A build that succeeds on a laptop is not the same thing as a runtime that survives a small server.",
+      "The API needed a reproducible container build and a reverse proxy, but the runtime footprint had to fit a constrained AWS host. A build that succeeds on a laptop is not the same thing as a runtime that survives a small server, and the deployment was running into OOM pressure.",
     approach:
-      "Used a multi-stage Docker build to separate build and runtime layers, put Nginx in front of the API, and traced memory pressure through the container and host limits. SQL and Redis were mapped as explicit runtime dependencies rather than hidden assumptions.",
+      "Used a multi-stage Docker build to separate build and runtime layers, configured Linux swap on AWS, and migrated SQL Server to Azure SQL Edge to reduce the database's memory footprint. Nginx became the reverse proxy with self-signed SSL, and AWS security groups restricted the ports that were actually exposed.",
     tradeoffs: [
       "A multi-stage build keeps the runtime image smaller but makes the build stage more resource-hungry.",
-      "Nginx adds a hop, but it also gives rate limiting, request boundaries, and a clean place to terminate client traffic.",
+      "Linux swap protects the host from an OOM stop but is slower than memory; it is a buffer, not a capacity plan.",
+      "Azure SQL Edge reduced the memory footprint but added a compatibility surface to validate.",
     ],
     outcomes: [
       {
@@ -307,18 +315,18 @@ export const projects: Project[] = [
       },
       {
         label: "Edge",
-        value: "Nginx reverse proxy in front of the API",
-        note: "A single, documented entry point.",
+        value: "Nginx reverse proxy with self-signed SSL",
+        note: "A single, documented entry point with restricted AWS security-group ports.",
       },
       {
         label: "Runtime",
-        value: "Memory pressure documented and traced",
-        note: "The investigation is part of the case study, not a hidden fix.",
+        value: "OOM pressure mitigated with Linux swap",
+        note: "The memory investigation is part of the case study, not a hidden fix.",
       },
       {
-        label: "Dependencies",
-        value: "SQL Server and Redis mapped explicitly",
-        note: "The demo's runtime surface is visible.",
+        label: "Database",
+        value: "SQL Server migrated to Azure SQL Edge",
+        note: "A lower-footprint database choice for the constrained host.",
       },
     ],
     architecture: {
@@ -340,21 +348,21 @@ export const projects: Project[] = [
         },
         {
           id: "nginx",
-          label: "Nginx",
+          label: "Nginx + SSL",
           layer: "edge",
-          description: "Reverse proxy and request boundary.",
+          description: "Reverse proxy, request boundary, and self-signed SSL.",
         },
         {
           id: "api",
           label: ".NET API",
           layer: "app",
-          description: "Containerized application runtime.",
+          description: "Containerized application runtime with Linux swap on the host.",
         },
         {
           id: "sql",
-          label: "SQL Server",
+          label: "Azure SQL Edge",
           layer: "data",
-          description: "Relational persistence.",
+          description: "Lower-footprint relational persistence after the SQL Server migration.",
         },
         {
           id: "redis",
@@ -375,7 +383,7 @@ export const projects: Project[] = [
       "Demo environment pending secure rework — no live link is published.",
     ops: {
       security:
-        "The demo is not presented as production-ready; secure rework is a release gate.",
+        "Nginx and AWS security-group port routing define the exposed boundary; the demo is not presented as production-ready.",
       backups:
         "Database persistence is part of the demo setup; no recovery claim is made.",
       releases:
@@ -387,59 +395,75 @@ export const projects: Project[] = [
     },
     takeaways: [
       "The build stage is part of the runtime budget.",
-      "A reverse proxy is a boundary, not decoration.",
-      "Naming a demo a demo is a security and credibility decision.",
+      "Swap can buy a host time, but it does not replace memory planning.",
+      "The reverse proxy and security groups are both part of the boundary.",
     ],
     publishApproved: true,
     verification: "pending",
   },
   {
     slug: "technical-office-application-infrastructure",
-    title: "Technical Office Academy — application infrastructure",
+    title: "Technical Office Academy — production platform on AWS EC2",
     shortSummary:
-      "Application infrastructure for a learning platform: Docker, Nginx, Laravel, MySQL, Redis, and the operational details that keep a deployment boring.",
+      "A production learning platform on AWS EC2, with Docker Compose, Laravel, MySQL, Redis, Nginx, and Let's Encrypt handling the path from domain to application.",
     category: "production",
-    featured: false,
+    featured: true,
+    featuredOrder: 2,
     order: 4,
     collaborationType: "client",
-    role: "Application infrastructure",
-    stack: ["Docker", "Nginx", "Laravel", "MySQL", "Redis", "Linux"],
-    tags: ["Infrastructure", "Containers", "Operations"],
+    role: "Cloud & DevOps Engineer",
+    stack: [
+      "AWS EC2",
+      "Docker Compose",
+      "Nginx",
+      "Laravel",
+      "MySQL",
+      "Redis",
+      "Let's Encrypt",
+      "Linux",
+    ],
+    tags: ["Production", "AWS", "Containers", "TLS"],
     visual: "app",
     statusNote:
-      "Owner verification pending. This is a logical infrastructure view based on the documented stack.",
+      "Owner verification pending. The platform is described from the owner's CV; no uptime figure is claimed.",
     problem:
-      "The application needed a runtime that could be operated rather than merely started: a reverse proxy, a database, a cache, and a clear place for background work.",
+      "The platform needed a production runtime that could serve real users, handle domain routing and TLS, and remain operable when something broke. A collection of running containers is not the same thing as an operated service.",
     approach:
-      "Organized the runtime around Docker, Nginx, Laravel, MySQL, and Redis. The deployment model kept the web process, background work, and data services legible to the next operator.",
+      "Architected and deployed the platform on AWS EC2, orchestrated Laravel, MySQL, and Redis with Docker Compose, configured Nginx as a reverse proxy, and automated SSL with Let's Encrypt. Domain routing and production troubleshooting stayed part of the documented operating model.",
     tradeoffs: [
-      "A multi-service deployment is easier to reason about than a single opaque host, but it requires explicit health checks and resource planning.",
-      "Keeping familiar open-source components lowers operational novelty; it does not remove the need for documentation.",
+      "A single EC2 host is simpler to operate but concentrates failure and resource pressure.",
+      "Automated Let's Encrypt certificates reduce certificate drift but add a renewal dependency that has to be watched.",
     ],
     outcomes: [
       {
         label: "Runtime",
-        value: "Containerized application services",
-        note: "Web, data, and cache services have explicit roles.",
+        value: "Production platform on AWS EC2",
+        note: "A documented host and service layout for a real learning platform.",
       },
       {
         label: "Edge",
-        value: "Nginx in front of the application",
-        note: "A single entry point for HTTP traffic.",
+        value: "Nginx reverse proxy with Let's Encrypt",
+        note: "Domain routing and automated TLS are part of the deployment.",
+      },
+      {
+        label: "Services",
+        value: "Laravel, MySQL, and Redis with Docker Compose",
+        note: "The multi-tier runtime is explicit rather than an opaque host.",
       },
       {
         label: "Operations",
-        value: "Service responsibilities documented",
-        note: "The deployment can be explained without opening a terminal first.",
+        value: "Monitoring and production troubleshooting",
+        note: "The platform is treated as an operating service.",
       },
     ],
     architecture: {
-      kind: "logical",
+      kind: "evidence",
       caption:
-        "Logical application infrastructure based on the documented stack. It is not a claim about a specific host layout.",
+        "Production platform layout described in the owner's CV: AWS EC2, Docker Compose services, Nginx, and automated TLS.",
       layers: [
         { id: "client", label: "Clients" },
         { id: "edge", label: "Edge" },
+        { id: "host", label: "Host" },
         { id: "app", label: "Application" },
         { id: "data", label: "Data" },
       ],
@@ -452,15 +476,21 @@ export const projects: Project[] = [
         },
         {
           id: "nginx",
-          label: "Nginx",
+          label: "Nginx + TLS",
           layer: "edge",
-          description: "Reverse proxy and HTTP entry point.",
+          description: "Reverse proxy, domain routing, and Let's Encrypt TLS.",
+        },
+        {
+          id: "ec2",
+          label: "AWS EC2",
+          layer: "host",
+          description: "Linux host running the production platform.",
         },
         {
           id: "laravel",
           label: "Laravel app",
           layer: "app",
-          description: "Primary application runtime.",
+          description: "Primary application runtime inside Docker Compose.",
         },
         {
           id: "mysql",
@@ -477,7 +507,8 @@ export const projects: Project[] = [
       ],
       edges: [
         { from: "visitors", to: "nginx" },
-        { from: "nginx", to: "laravel" },
+        { from: "nginx", to: "ec2", label: "route" },
+        { from: "ec2", to: "laravel" },
         { from: "laravel", to: "mysql" },
         { from: "laravel", to: "redis" },
       ],
@@ -485,48 +516,62 @@ export const projects: Project[] = [
     codeSamples: [],
     ops: {
       security:
-        "The application sits behind a reverse proxy; secrets are kept in the deployment environment.",
+        "The application sits behind a reverse proxy; secrets stay in the deployment environment and credentials are not committed.",
       backups: "Database backup is part of the operating checklist.",
-      releases: "Application releases are container-based.",
-      monitoring: "Service health and resource use are checked after release.",
+      releases: "Application releases are container-based through Docker Compose.",
+      monitoring:
+        "CloudWatch and service checks support production monitoring; no uptime figure is claimed here.",
       limitations:
-        "The logical view does not expose private host details or client infrastructure.",
+        "The case study does not expose private host details or client infrastructure.",
     },
     takeaways: [
       "A deployment is easier to operate when each service has one job.",
+      "TLS automation removes a recurring manual task, but the renewal path still needs an owner.",
       "The reverse proxy is part of the application boundary.",
-      "Documentation is an operational dependency.",
     ],
     publishApproved: true,
     verification: "pending",
   },
   {
     slug: "skill-up-api-hardening",
-    title: "Skill-Up API — hardening the edge",
+    title: "Skill-Up API — Docker microservices and edge hardening",
     shortSummary:
-      "An API hardening pass: Docker Compose, Nginx rate limiting, validation, and a team penetration-test review before the demo could be called ready.",
+      "A Docker-based microservices API with zero-downtime deployment, unified GitHub workflows, Nginx rate limiting, and HTTP 429 responses for abusive traffic.",
     category: "live-demo",
     featured: false,
-    order: 5,
+    order: 6,
     collaborationType: "team",
-    role: "API hardening & deployment",
-    stack: ["API", "Docker Compose", "Nginx", "SQL", "Security"],
-    tags: ["Security", "Rate limiting", "Validation", "Docker"],
+    role: "DevSecOps engineer",
+    stack: [
+      "Docker",
+      "Docker Compose",
+      "GitHub Actions",
+      "Nginx",
+      "HTTP 429",
+      "SQL",
+    ],
+    tags: ["Security", "Rate limiting", "Zero downtime", "Docker"],
     visual: "api",
     statusNote:
       "Live demo candidate. Final validation and owner approval are pending. No live link is published.",
     problem:
-      "The API needed a safer edge and clearer validation before it could be shown as a demo. A working endpoint is not the same thing as a defensible one.",
+      "The API needed a safer edge, a repeatable release path, and clearer validation before it could be shown as a demo. A working endpoint is not the same thing as a defensible one.",
     approach:
-      "Put Nginx in front of the API, added rate limiting, tightened input validation, and worked through the team's penetration-test feedback. The goal was not to claim production readiness; it was to make the demo's boundaries honest and testable.",
+      "Orchestrated a Docker-based microservices environment with zero-downtime deployments and unified GitHub workflows. Nginx sat in front of the API, rate limiting returned HTTP 429 for abusive traffic, validation was tightened, and the team's penetration-test feedback was worked through.",
     tradeoffs: [
       "Rate limiting at the edge protects the application but can surprise legitimate clients if the thresholds are undocumented.",
+      "Zero-downtime deployment adds coordination overhead; the release path has to be tested, not assumed.",
       "Validation adds work to every endpoint, but it moves failures to a predictable place.",
     ],
     outcomes: [
       {
+        label: "Release",
+        value: "Zero-downtime Docker deployment",
+        note: "Unified GitHub workflows support the release path.",
+      },
+      {
         label: "Edge",
-        value: "Rate limiting configured in Nginx",
+        value: "Nginx rate limiting with HTTP 429",
         note: "Abuse resistance sits in front of the application.",
       },
       {
@@ -543,7 +588,7 @@ export const projects: Project[] = [
     architecture: {
       kind: "logical",
       caption:
-        "Logical request path for the hardened demo API. The edge is Nginx with rate limiting.",
+        "Logical request path for the hardened demo API. The edge is Nginx with HTTP 429 rate limiting.",
       layers: [
         { id: "client", label: "Clients" },
         { id: "edge", label: "Edge" },
@@ -559,15 +604,15 @@ export const projects: Project[] = [
         },
         {
           id: "nginx",
-          label: "Nginx + limits",
+          label: "Nginx + 429",
           layer: "edge",
           description: "Reverse proxy with request rate limiting.",
         },
         {
           id: "api",
-          label: "Application API",
+          label: "Docker services",
           layer: "app",
-          description: "Validated application endpoints.",
+          description: "Containerized microservices with a zero-downtime release path.",
         },
         {
           id: "db",
@@ -587,16 +632,17 @@ export const projects: Project[] = [
       "Demo environment pending final validation — no live link is published.",
     ops: {
       security:
-        "Rate limiting and validation are release gates; the demo is not labeled production.",
+        "Rate limiting, HTTP 429 responses, and validation are release gates; the demo is not labeled production.",
       backups: "Database persistence is part of the demo setup.",
-      releases: "Docker Compose provides the runtime boundary.",
+      releases:
+        "Docker Compose and unified GitHub workflows provide the runtime and release boundary.",
       monitoring: "Penetration-test findings are tracked as fixes, not hidden.",
       limitations:
         "No security score or uptime figure is claimed.",
     },
     takeaways: [
       "A rate limit is a product decision as much as a security control.",
-      "Validation belongs before business logic.",
+      "Zero-downtime is a release property, not a slogan; the path has to be tested.",
       "A demo becomes credible when its boundaries are labeled.",
     ],
     publishApproved: true,
@@ -609,7 +655,7 @@ export const projects: Project[] = [
       "A containerized .NET application on EC2, with the database and resource trade-offs documented alongside the deployment.",
     category: "live-demo",
     featured: false,
-    order: 6,
+    order: 7,
     collaborationType: "personal",
     role: "Deployment",
     stack: [".NET", "EC2", "Docker", "SQL Server", "Linux"],
@@ -709,7 +755,7 @@ export const projects: Project[] = [
       "A small CI exercise: build a Docker image on GitHub Actions and push it to Docker Hub.",
     category: "lab",
     featured: false,
-    order: 7,
+    order: 10,
     collaborationType: "training",
     role: "Lab",
     stack: ["GitHub Actions", "Docker", "Docker Hub"],
@@ -804,7 +850,7 @@ export const projects: Project[] = [
       "A Jenkins pipeline exercise with simulated stages, labeled as simulated so it is not mistaken for a real deployment.",
     category: "lab",
     featured: false,
-    order: 8,
+    order: 11,
     collaborationType: "training",
     role: "Lab",
     stack: ["Jenkins", "Pipeline", "Git"],
@@ -923,7 +969,7 @@ export const projects: Project[] = [
       "Terraform provisioning a local Nginx container: a small exercise in state, providers, and repeatable infrastructure.",
     category: "lab",
     featured: false,
-    order: 9,
+    order: 12,
     collaborationType: "training",
     role: "Lab",
     stack: ["Terraform", "Docker", "Nginx"],
@@ -1013,4 +1059,382 @@ export const projects: Project[] = [
     publishApproved: true,
     verification: "approved",
   },
+  {
+    slug: "z-chain-platform",
+    title: "Z-Chain ecosystem — platform & DevOps lead",
+    shortSummary:
+      "Cloud infrastructure and CI/CD for a cross-functional team, with advanced GitHub Actions workflows and branch protection rulesets.",
+    category: "production",
+    featured: false,
+    order: 5,
+    collaborationType: "team",
+    role: "Platform & DevOps Lead",
+    stack: [
+      "AWS",
+      "GitHub Actions",
+      "Docker",
+      "Git",
+      "Branch protection",
+      "CI/CD",
+    ],
+    tags: ["Platform", "CI/CD", "Team lead", "GitHub"],
+    visual: "pipeline",
+    statusNote:
+      "Role and scope are documented in the owner's CV. Publication, links, and metrics are pending owner verification.",
+    problem:
+      "A cross-functional team spanning backend, frontend, security, and data needed a shared cloud and release foundation without losing code integrity.",
+    approach:
+      "Managed cloud infrastructure and CI/CD pipelines for the team, configured advanced GitHub Actions workflows, and enforced branch protection rulesets so changes moved through a visible review path.",
+    tradeoffs: [
+      "Branch protection slows direct hotfixes but makes the review path explicit.",
+      "A shared pipeline needs clear ownership or it quietly becomes everyone's side project.",
+    ],
+    outcomes: [
+      {
+        label: "Platform",
+        value: "Shared cloud and pipeline foundation",
+        note: "Backend, frontend, security, and data work share the delivery path.",
+      },
+      {
+        label: "Integrity",
+        value: "Branch protection rulesets",
+        note: "Changes are reviewed before the mainline moves.",
+      },
+      {
+        label: "CI/CD",
+        value: "Advanced GitHub Actions workflows",
+        note: "The release path is automated and visible.",
+      },
+    ],
+    architecture: {
+      kind: "logical",
+      caption:
+        "Logical platform and CI/CD layout described in the CV. No specific host or customer topology is claimed.",
+      layers: [
+        { id: "team", label: "Team" },
+        { id: "source", label: "Source" },
+        { id: "ci", label: "CI/CD" },
+        { id: "cloud", label: "Runtime" },
+      ],
+      nodes: [
+        {
+          id: "developers",
+          label: "Developers",
+          layer: "team",
+          description:
+            "Cross-functional contributors across backend, frontend, security, and data.",
+        },
+        {
+          id: "github",
+          label: "GitHub",
+          layer: "source",
+          description: "Source control and review surface.",
+        },
+        {
+          id: "protection",
+          label: "Branch protection",
+          layer: "source",
+          description: "Rulesets that keep the mainline reviewed and stable.",
+        },
+        {
+          id: "actions",
+          label: "GitHub Actions",
+          layer: "ci",
+          description: "Advanced workflows for the shared release path.",
+        },
+        {
+          id: "runtime",
+          label: "Cloud runtime",
+          layer: "cloud",
+          description: "The infrastructure the team deploys into.",
+        },
+        {
+          id: "docker",
+          label: "Containers",
+          layer: "cloud",
+          description: "Containerized application delivery.",
+        },
+      ],
+      edges: [
+        { from: "developers", to: "github" },
+        { from: "github", to: "protection", label: "review" },
+        { from: "github", to: "actions" },
+        { from: "actions", to: "runtime" },
+        { from: "runtime", to: "docker" },
+      ],
+    },
+    codeSamples: [],
+    ops: {
+      security:
+        "Branch protection and review rules protect the mainline.",
+      backups: "Source-control history is the rollback path.",
+      releases: "GitHub Actions executes the shared pipeline.",
+      monitoring:
+        "Workflow status and review checks are the visible signals.",
+      limitations:
+        "No uptime, deployment frequency, or client claim is made here.",
+    },
+    takeaways: [
+      "A platform team's first product is a release path others can trust.",
+      "Branch protection is a technical control and a social contract.",
+      "Shared pipelines need an owner.",
+    ],
+    publishApproved: true,
+    verification: "pending",
+  },
+  {
+    slug: "secure-container-sandbox",
+    title: "Secure container sandbox & automated backups",
+    shortSummary:
+      "A DevSecOps build combining Docker, gVisor, Falco, and eBPF for runtime monitoring, with Crontab-driven volume backups and an EC2/Elastic IP recovery model.",
+    category: "lab",
+    featured: false,
+    order: 8,
+    collaborationType: "personal",
+    role: "DevSecOps engineer",
+    stack: [
+      "Docker",
+      "gVisor",
+      "Falco",
+      "eBPF",
+      "Bash",
+      "Crontab",
+      "AWS EC2",
+      "Elastic IPs",
+    ],
+    tags: ["Runtime security", "Backups", "eBPF", "Containers"],
+    visual: "monitoring",
+    statusNote:
+      "Engineering security build documented in the owner's CV. It is not presented as a client production service or an uptime claim.",
+    problem:
+      "A containerized workload needed stronger runtime isolation and a backup path that did not depend on someone remembering to run it.",
+    approach:
+      "Combined Docker with gVisor (runsc) and Falco/eBPF probes for runtime visibility, then scheduled daily Docker-volume backups with Bash and Crontab. Modelled a remote recovery path using EC2 and Elastic IPs.",
+    tradeoffs: [
+      "gVisor improves isolation but changes the runtime surface and needs compatibility testing.",
+      "Crontab is simple and transparent; it is not a distributed scheduler.",
+      "A remote backup target is only useful if the restore path is tested.",
+    ],
+    outcomes: [
+      {
+        label: "Runtime",
+        value: "gVisor sandbox with Falco/eBPF monitoring",
+        note: "Runtime visibility is part of the design.",
+      },
+      {
+        label: "Backups",
+        value: "Daily Docker-volume backups via Crontab",
+        note: "The schedule is explicit and versioned.",
+      },
+      {
+        label: "Recovery",
+        value: "EC2 + Elastic IP recovery model",
+        note: "The remote path is documented, not assumed.",
+      },
+    ],
+    architecture: {
+      kind: "evidence",
+      caption:
+        "Security and backup architecture described in the owner's CV.",
+      layers: [
+        { id: "runtime", label: "Runtime" },
+        { id: "security", label: "Security" },
+        { id: "automation", label: "Automation" },
+        { id: "recovery", label: "Recovery" },
+      ],
+      nodes: [
+        {
+          id: "docker",
+          label: "Docker",
+          layer: "runtime",
+          description: "Container runtime for the workload.",
+        },
+        {
+          id: "gvisor",
+          label: "gVisor (runsc)",
+          layer: "security",
+          description: "A stronger isolation boundary around the workload.",
+        },
+        {
+          id: "falco",
+          label: "Falco + eBPF",
+          layer: "security",
+          description: "Runtime threat monitoring with eBPF probes.",
+        },
+        {
+          id: "cron",
+          label: "Bash + Crontab",
+          layer: "automation",
+          description: "Scheduled backup scripts for Docker volumes.",
+        },
+        {
+          id: "volumes",
+          label: "Docker volumes",
+          layer: "recovery",
+          description: "Critical data included in the backup set.",
+        },
+        {
+          id: "ec2",
+          label: "EC2 + Elastic IP",
+          layer: "recovery",
+          description: "Remote recovery target described in the project.",
+        },
+      ],
+      edges: [
+        { from: "docker", to: "gvisor" },
+        { from: "gvisor", to: "falco", label: "monitor" },
+        { from: "cron", to: "volumes", label: "backup" },
+        { from: "volumes", to: "ec2", label: "remote" },
+      ],
+    },
+    codeSamples: [],
+    ops: {
+      security:
+        "The sandbox adds isolation and runtime monitoring; it is an engineering build, not a client production claim.",
+      backups: "Daily Docker-volume backups are scheduled with Bash and Crontab.",
+      releases: "Container images provide the runtime boundary.",
+      monitoring: "Falco and eBPF provide runtime signals.",
+      limitations:
+        "The restore and disaster-recovery path is documented; no measured recovery-time figure is claimed.",
+    },
+    takeaways: [
+      "Isolation and monitoring are different controls; use both.",
+      "A backup schedule without a restore path is only a hope.",
+      "Small automation scripts are infrastructure too.",
+    ],
+    publishApproved: true,
+    verification: "pending",
+  },
+  {
+    slug: "high-availability-aws",
+    title: "High-availability AWS infrastructure & automated security response",
+    shortSummary:
+      "An auto-healing AWS design with EC2 Auto Scaling, CloudWatch monitoring, a Python Lambda incident-response path, and k6 load validation.",
+    category: "lab",
+    featured: false,
+    order: 9,
+    collaborationType: "personal",
+    role: "Cloud & DevSecOps engineer",
+    stack: [
+      "AWS EC2",
+      "Auto Scaling Groups",
+      "CloudWatch",
+      "Lambda",
+      "Python",
+      "SNS",
+      "k6",
+    ],
+    tags: ["High availability", "Monitoring", "Serverless", "Load testing"],
+    visual: "monitoring",
+    statusNote:
+      "Engineering build documented in the owner's CV. No production uptime or SLA is claimed.",
+    problem:
+      "A static host is a single failure domain. The design needed to replace a host and surface incidents without manual polling.",
+    approach:
+      "Designed an auto-healing AWS infrastructure with EC2 Auto Scaling Groups and CloudWatch monitoring, then added a serverless incident-response path using AWS Lambda and SNS. Validated resilience with k6 load testing.",
+    tradeoffs: [
+      "Auto Scaling improves availability but introduces scaling policy and instance-health complexity.",
+      "Serverless incident response reduces operational glue code but adds IAM and event-source surface.",
+      "Load testing is evidence only when the test conditions are documented.",
+    ],
+    outcomes: [
+      {
+        label: "Availability",
+        value: "Auto Scaling group design",
+        note: "Instance replacement is part of the model.",
+      },
+      {
+        label: "Monitoring",
+        value: "CloudWatch signals",
+        note: "Health and resource signals are explicit.",
+      },
+      {
+        label: "Response",
+        value: "Lambda + SNS incident path",
+        note: "Serverless automation for the response step.",
+      },
+      {
+        label: "Validation",
+        value: "k6 load testing",
+        note: "The resilience claim is tied to a test, not an adjective.",
+      },
+    ],
+    architecture: {
+      kind: "logical",
+      caption:
+        "Logical high-availability and incident-response design described in the CV.",
+      layers: [
+        { id: "traffic", label: "Traffic" },
+        { id: "compute", label: "Compute" },
+        { id: "monitoring", label: "Monitoring" },
+        { id: "response", label: "Response" },
+      ],
+      nodes: [
+        {
+          id: "traffic",
+          label: "Traffic",
+          layer: "traffic",
+          description: "Incoming workload.",
+        },
+        {
+          id: "asg",
+          label: "Auto Scaling group",
+          layer: "compute",
+          description: "Maintains the desired EC2 capacity.",
+        },
+        {
+          id: "instances",
+          label: "EC2 instances",
+          layer: "compute",
+          description: "Application hosts managed by the group.",
+        },
+        {
+          id: "cloudwatch",
+          label: "CloudWatch",
+          layer: "monitoring",
+          description: "Health and resource monitoring.",
+        },
+        {
+          id: "lambda",
+          label: "Lambda + Python",
+          layer: "response",
+          description: "Serverless incident-response logic.",
+        },
+        {
+          id: "sns",
+          label: "SNS",
+          layer: "response",
+          description: "Notification and escalation channel.",
+        },
+      ],
+      edges: [
+        { from: "traffic", to: "asg" },
+        { from: "asg", to: "instances" },
+        { from: "instances", to: "cloudwatch", label: "signals" },
+        { from: "cloudwatch", to: "lambda", label: "trigger" },
+        { from: "lambda", to: "sns", label: "notify" },
+      ],
+    },
+    codeSamples: [],
+    ops: {
+      security:
+        "Lambda and SNS add an incident-response surface that needs least-privilege IAM.",
+      backups:
+        "The design is about availability; backup coverage is a separate control.",
+      releases:
+        "Auto Scaling group configuration is part of the deployable infrastructure.",
+      monitoring:
+        "CloudWatch provides the health and resource signals that trigger the response path.",
+      limitations:
+        "k6 validation is not a production SLA; no uptime percentage is claimed.",
+    },
+    takeaways: [
+      "High availability is a replacement strategy, not a bigger instance.",
+      "An alert without an owner is just noise.",
+      "Load testing turns a resilience claim into a documented experiment.",
+    ],
+    publishApproved: true,
+    verification: "pending",
+  },
+
 ];

@@ -11,17 +11,20 @@ The build intentionally leaves these as honest pending states rather than invent
 
 ## Documents
 
-- Current CV PDF, reviewed and redacted for public distribution.
+- **Supplied:** `public/downloads/eman-ryan-cv.pdf` (from the owner's CV).
 - General cover letter PDF, if it should be public.
 - Certificate PDFs and public verification URLs for each claimed credential.
 - A decision on whether certificates should be individually downloadable or verify-only.
 
 ## Contact
 
-- Public email address and preferred recipient.
-- Public phone number in E.164 format, if it should be displayed.
+- **Supplied:** email (`emanlaryan27@gmail.com`), phone (`+20 100 661 9439`), GitHub
+  (`github.com/emanryandev`), and LinkedIn (`linkedin.com/in/eman-alaa-685207398`).
 - WhatsApp number and whether a prefilled message is wanted.
-- Telegram, Facebook, LinkedIn, and GitHub public URLs.
+- Telegram and Facebook public URLs, if they should be shown.
+- Confirmation that the phone number may remain public on the site. It is currently published from
+  the CV; set `contact.phone` to `null` in `content/site.ts` to remove it from the site (the CV PDF
+  still contains it).
 - A decision on direct links only vs. an enabled contact form.
 - Privacy/consent wording if the form stores messages.
 
@@ -44,6 +47,9 @@ Specific items mentioned in the recordings that are not in the current seed:
 - The project referred to as **"مشروع عمك"** — exact public name, category, and link.
 - Any **Hostinger-hosted** projects that can be recovered, with URLs or backups.
 - The upcoming larger projects, only once they have a real status and evidence.
+
+The CV added Z-Chain, the secure container sandbox, and the high-availability AWS build; those are
+in the seed with verification still pending.
 
 ## Technical journey
 

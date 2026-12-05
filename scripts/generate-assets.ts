@@ -30,7 +30,7 @@ const ogSvg = `
     <text x="80" y="440" font-size="76" font-weight="700" letter-spacing="-3">engineered.</text>
   </g>
   <g fill="#59607A" font-family="DejaVu Sans, sans-serif">
-    <text x="80" y="510" font-size="24">Eman Ryan — Cloud &amp; DevOps Engineer</text>
+    <text x="80" y="510" font-size="24">Eman Ryan — Cloud &amp; DevSecOps Engineer</text>
   </g>
   <rect x="80" y="548" width="110" height="4" rx="2" fill="#4355BA"/>
   <circle cx="206" cy="550" r="6" fill="#ED795D"/>

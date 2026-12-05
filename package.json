@@ -2,7 +2,7 @@
   "name": "eman-ryan-portfolio",
   "version": "0.1.0",
   "private": true,
-  "description": "Eman Ryan — Cloud & DevOps engineering portfolio",
+  "description": "Eman Ryan — Cloud & DevSecOps engineering portfolio",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

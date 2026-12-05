@@ -179,8 +179,8 @@ export function ContactForm({
         <div className="mt-5 rounded-2xl border border-coral/25 bg-coral/10 px-4 py-3 text-sm leading-6 text-ink">
           <p className="font-semibold">The form is in preview mode.</p>
           <p className="mt-1 text-slate">
-            Submission will be enabled once the contact inbox is connected.
-            Direct channels will appear here after owner approval.
+            Submission will be enabled once the contact inbox is connected. The
+            direct channels are available in the meantime.
           </p>
         </div>
       ) : null}

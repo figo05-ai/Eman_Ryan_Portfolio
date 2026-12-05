@@ -1,11 +1,11 @@
 # Eman Ryan — Portfolio
 
-A portfolio for **Eman Ryan**, Cloud & DevOps Engineer. The visual direction follows the supplied
+A portfolio for **Eman Ryan**, Cloud & DevSecOps Engineer. The visual direction follows the supplied
 brand handoff in `Eman_Ryan_Portfolio_Developer_Brief.md` and the assets in `assets/`.
 
 > **Preview status:** the site currently ships with `NEXT_PUBLIC_SITE_STAGE=preview`. It is marked
 > as a preview in the footer and excluded from search engines. Do not set it to `production` until
-> the owner has approved the content, links, credentials, CV, and contact channels.
+> the owner has approved the remaining project claims, links, certificate proof, and final assets.
 
 ## Stack
 
@@ -229,14 +229,16 @@ Core Web Vitals LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 where field data exists
 
 The build is intentionally honest about missing owner inputs:
 
-- Contact channels are `null`; the contact page shows the pending state and a disabled form.
-- CV and cover letter URLs are `null`; `/resume` explains that approved PDFs are pending.
+- Email, phone, GitHub, and LinkedIn are supplied from the CV. WhatsApp, Telegram, and Facebook
+  remain `null` until approved links are supplied.
+- The CV is live at `public/downloads/eman-ryan-cv.pdf` and is wired to the header and `/resume`.
+  The general cover letter is still pending.
 - Credentials are candidate records with `publishApproved: false`; they show as verification
-  pending in preview mode.
+  pending in preview mode until certificate proof is supplied.
 - Client project links, screenshots, and sanitized code samples are omitted rather than invented.
 - The portrait is the ER monogram, not an AI-generated face.
 
-See `docs/ASSETS-TO-SUPPLY.md` for the exact list needed before launch.
+See `docs/ASSETS-TO-SUPPLY.md` for the exact list still needed before launch.
 
 ## Decisions and assumptions
 
@@ -244,6 +246,7 @@ See `docs/ASSETS-TO-SUPPLY.md` for the exact list needed before launch.
   Older "soft mint" references are superseded; tokens are easy to swap if the owner sends a final
   palette PDF.
 - The site follows the handoff's 70% editorial / 30% technical-interaction balance.
+- The public role is **Cloud & DevSecOps Engineer**, aligned with the supplied CV.
 - English is the default language. Arabic/RTL is a phase-2 option, not silently mixed in.
 - No admin panel is included yet. The data model and rules are ready for one; content is currently
   managed through the seed and Firebase console.

@@ -103,7 +103,10 @@ export default async function RootLayout({
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <SiteHeader socialLinks={socialLinks} />
+        <SiteHeader
+          socialLinks={socialLinks}
+          cvUrl={profile.downloads.cv}
+        />
         <main id="main" tabIndex={-1}>
           {children}
         </main>

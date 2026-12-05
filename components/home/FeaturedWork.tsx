@@ -19,7 +19,7 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
       <SectionHeading
         eyebrow="01 — Selected work"
         title="A few systems worth explaining."
-        intro="A migration, an edge delivery path, and a containerized API. Each card is labeled for what it is — no live uptime claims, no invented numbers."
+        intro="A migration, a production platform on AWS, and a containerized API. Each card is labeled for what it is — no live uptime claims, no invented numbers."
         action={
           <Link
             href="/work"

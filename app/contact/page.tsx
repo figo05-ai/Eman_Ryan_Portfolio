@@ -46,7 +46,7 @@ export default async function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Tell me what needs to be reliable."
-        intro="A clear problem, the constraints, and the outcome you need are enough to start. Direct channels appear only when the owner has approved the public links."
+        intro="A clear problem, the constraints, and the outcome you need are enough to start. Email, phone, GitHub, and LinkedIn are available below."
         aside={
           <div className="flex items-start gap-3 rounded-2xl border border-mist bg-white/70 p-4 text-sm leading-6 text-slate">
             <Clock className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
@@ -60,8 +60,8 @@ export default async function ContactPage() {
 
       <div className="container-page py-10 md:py-14">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5">
-            <div className="rounded-[28px] border border-mist bg-white/65 p-6">
+          <div className="min-w-0 lg:col-span-5">
+            <div className="min-w-0 rounded-[28px] border border-mist bg-white/65 p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate">
                 Direct channels
               </p>
@@ -80,12 +80,12 @@ export default async function ContactPage() {
                           ? "noreferrer noopener"
                           : undefined
                       }
-                      className="group flex min-h-14 items-center gap-3 rounded-2xl border border-mist bg-ivory/70 px-4 py-3 transition-colors hover:border-brand/30 hover:bg-white"
+                      className="group flex min-h-14 min-w-0 items-center gap-3 rounded-2xl border border-mist bg-ivory/70 px-4 py-3 transition-colors hover:border-brand/30 hover:bg-white"
                     >
                       <span className="flex size-9 items-center justify-center rounded-full bg-iris-soft text-brand">
                         <ContactIcon id={channel.id} className="size-4" />
                       </span>
-                      <span className="min-w-0">
+                      <span className="min-w-0 flex-1">
                         <span className="block text-sm font-semibold text-ink">
                           {channel.label}
                         </span>
@@ -148,7 +148,7 @@ export default async function ContactPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <ContactForm deliveryConfigured={deliveryConfigured} />
           </div>
         </div>

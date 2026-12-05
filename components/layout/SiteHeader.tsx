@@ -10,7 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
-import { ButtonLink } from "@/components/ui/Button";
+import { ButtonLink, buttonClasses } from "@/components/ui/Button";
 import { ContactIcon } from "@/components/ui/ContactIcon";
 import type { ContactChannel } from "@/lib/contact";
 import { navItems, workLinks } from "@/lib/site";
@@ -18,8 +18,10 @@ import { cn } from "@/lib/utils";
 
 export function SiteHeader({
   socialLinks,
+  cvUrl,
 }: {
   socialLinks: ContactChannel[];
+  cvUrl: string | null;
 }) {
   const pathname = usePathname();
   const [workOpen, setWorkOpen] = useState(false);
@@ -181,15 +183,30 @@ export function SiteHeader({
           </nav>
 
           <div className="flex items-center gap-2">
-            <ButtonLink
-              href="/resume"
-              size="sm"
-              className="px-3.5 sm:px-5"
-            >
-              <Download className="size-4" aria-hidden="true" />
-              <span className="hidden sm:inline">Download CV</span>
-              <span className="sm:hidden">CV</span>
-            </ButtonLink>
+            {cvUrl ? (
+              <a
+                href={cvUrl}
+                download
+                className={buttonClasses({
+                  size: "sm",
+                  className: "px-3.5 sm:px-5",
+                })}
+              >
+                <Download className="size-4" aria-hidden="true" />
+                <span className="hidden sm:inline">Download CV</span>
+                <span className="sm:hidden">CV</span>
+              </a>
+            ) : (
+              <ButtonLink
+                href="/resume"
+                size="sm"
+                className="px-3.5 sm:px-5"
+              >
+                <Download className="size-4" aria-hidden="true" />
+                <span className="hidden sm:inline">Download CV</span>
+                <span className="sm:hidden">CV</span>
+              </ButtonLink>
+            )}
             <button
               type="button"
               onClick={openMobileMenu}
@@ -250,14 +267,26 @@ export function SiteHeader({
           </nav>
 
           <div className="container-page space-y-5 border-t border-mist py-6">
-            <ButtonLink
-              href="/resume"
-              className="w-full"
-              onClick={closeMobileMenu}
-            >
-              <Download className="size-4" aria-hidden="true" />
-              Download CV
-            </ButtonLink>
+            {cvUrl ? (
+              <a
+                href={cvUrl}
+                download
+                onClick={closeMobileMenu}
+                className={buttonClasses({ className: "w-full" })}
+              >
+                <Download className="size-4" aria-hidden="true" />
+                Download CV
+              </a>
+            ) : (
+              <ButtonLink
+                href="/resume"
+                className="w-full"
+                onClick={closeMobileMenu}
+              >
+                <Download className="size-4" aria-hidden="true" />
+                Download CV
+              </ButtonLink>
+            )}
 
             {socialLinks.length ? (
               <div className="flex flex-wrap items-center gap-2">
