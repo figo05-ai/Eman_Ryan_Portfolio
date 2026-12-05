@@ -236,6 +236,7 @@ storage.rules            Public assets read; private storage denied
 | `npm run check` | Lint + typecheck + content validation + tests |
 | `npm run seed` | Upsert local seed content into Firestore |
 | `npm run grant:admin -- email@example.com` | Set the `admin: true` custom claim on a Firebase Auth user |
+| `npm run deploy:rules` | Deploy Firestore rules with the service account; Storage rules require Storage to be enabled |
 | `npm run seed:emulator` | Seed the Firestore emulator |
 | `npm run assets` | Regenerate OG image and square icons |
 | `npm run visual:check` | Screenshot sections at 1440 and 390 |

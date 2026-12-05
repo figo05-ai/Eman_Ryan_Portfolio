@@ -16,3 +16,8 @@ coverage/
 *.log
 npm-debug.log*
 pnpm-debug.log*
+
+# Firebase service account keys and local admin credentials
+*firebase-adminsdk*.json
+*service-account*.json
+.firebase-admin-login.txt

@@ -19,7 +19,8 @@
     "visual:check": "node scripts/visual-check.mjs",
     "check": "npm run lint && npm run typecheck && npm run validate:content && npm run test",
     "page:check": "node scripts/page-check.mjs",
-    "grant:admin": "tsx scripts/grant-admin.ts"
+    "grant:admin": "tsx scripts/grant-admin.ts",
+    "deploy:rules": "tsx scripts/deploy-rules.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -40,6 +41,7 @@
     "dotenv": "^17.2.1",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.0",
+    "google-auth-library": "^11.3.4",
     "playwright-core": "^1.65.2",
     "sharp": "^0.34.3",
     "tailwindcss": "^4.3.5",

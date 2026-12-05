@@ -34,6 +34,14 @@ The site profile is a singleton and cannot be deleted. All other collections sup
 npx firebase-tools deploy --only firestore:rules,firestore:indexes,storage
 ```
 
+Or, using the service account already configured in `.env.local`:
+
+```bash
+npm run deploy:rules
+```
+
+The script deploys Firestore rules. Storage rules need Storage to be enabled first; after that, either run the script again or paste `storage.rules` in the Storage Rules tab.
+
 7. Seed the content (optional but recommended):
 
 ```bash
