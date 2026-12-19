@@ -4,16 +4,17 @@ import { PageHero } from "@/components/content/PageHero";
 import { CredentialCard } from "@/components/content/CredentialCard";
 import { getCertifications } from "@/lib/content/repository";
 import type { CertificationCategory } from "@/lib/content/schema";
+import { pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Certifications",
+export const metadata: Metadata = pageMetadata({
+  title: "Certifications & Credentials",
   description:
     "Certifications and learning records for Eman Ryan. Credentials are published only after the issuer, date, and proof are approved.",
-  alternates: { canonical: "/certifications" },
-};
+  path: "/certifications",
+});
 
 const categories: { value: CertificationCategory | "all"; label: string }[] = [
   { value: "all", label: "All" },

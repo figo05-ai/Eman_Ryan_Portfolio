@@ -3,15 +3,16 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/content/PageHero";
 import { getProjects, getStories } from "@/lib/content/repository";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Engineer stories",
+export const metadata: Metadata = pageMetadata({
+  title: "Engineer Stories",
   description:
     "Sanitized engineering stories from production troubleshooting, API hardening, and static delivery work by Eman Ryan.",
-  alternates: { canonical: "/stories" },
-};
+  path: "/stories",
+});
 
 export default async function StoriesPage() {
   const [stories, projects] = await Promise.all([

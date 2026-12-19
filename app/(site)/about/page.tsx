@@ -12,15 +12,17 @@ import {
   getSiteProfile,
   getSkillGroups,
 } from "@/lib/content/repository";
+import { pageMetadata } from "@/lib/seo";
+import { arabicIdentity } from "@/lib/site";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMetadata({
+  title: "About & Expertise",
   description:
     "Eman Ryan is a Cloud & DevSecOps Engineer working across AWS, Linux, containers, CI/CD, runtime security, and observability.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const principles = [
   {
@@ -109,6 +111,46 @@ export default async function AboutPage() {
                 Contact
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="arabic-profile"
+        className="container-page pb-16 md:pb-20"
+      >
+        <div
+          lang="ar"
+          dir="rtl"
+          className="rounded-[30px] border border-mist bg-white/65 p-6 md:p-8"
+        >
+          <p className="text-xs font-semibold text-brand">الهوية بالعربية</p>
+          <div className="mt-4 grid gap-6 md:grid-cols-12 md:items-start">
+            <div className="md:col-span-4">
+              <h2
+                id="arabic-profile"
+                className="section-title text-2xl text-ink md:text-3xl"
+              >
+                {arabicIdentity.name}
+              </h2>
+              <p className="mt-2 text-sm leading-7 text-slate">
+                {arabicIdentity.role}
+              </p>
+            </div>
+            <div className="md:col-span-8">
+              <p className="text-base leading-8 text-ink">
+                إيمان ريان مهندسة <bdi lang="en">Cloud</bdi> و
+                <bdi lang="en">DevSecOps</bdi>، تعمل على البنية التحتية
+                السحابية على <bdi lang="en">AWS</bdi>، وأنظمة{" "}
+                <bdi lang="en">Linux</bdi>، والحاويات، وأتمتة النشر، والأمان
+                التشغيلي، والمراقبة.
+              </p>
+              <p className="mt-3 text-sm leading-7 text-slate">
+                الاسم الكامل بالعربية: {arabicIdentity.alternateName}، والاسم
+                المهني: {arabicIdentity.name} (<bdi lang="en">Eman Ryan</bdi>
+                ).
+              </p>
             </div>
           </div>
         </div>

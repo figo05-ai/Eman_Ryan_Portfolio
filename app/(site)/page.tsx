@@ -10,7 +10,9 @@ import { SkillsSnapshot } from "@/components/home/SkillsSnapshot";
 import { Specialties } from "@/components/home/Specialties";
 import { TechnicalStory } from "@/components/home/TechnicalStory";
 import { ButtonLink } from "@/components/ui/Button";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getContactChannels, getSocialLinks } from "@/lib/contact";
+import { profilePageJsonLd } from "@/lib/seo";
 import {
   getCertifications,
   getFeaturedProjects,
@@ -40,6 +42,8 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={profilePageJsonLd(profile)} />
+
       <section className="relative overflow-hidden">
         <div
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(237,233,255,0.9),transparent_42%),radial-gradient(circle_at_8%_78%,rgba(234,240,255,0.7),transparent_36%)]"

@@ -104,6 +104,25 @@ export function getSocialLinks(contact: ContactChannels) {
   );
 }
 
+const socialProfileIds: ReadonlySet<ContactChannelId> = new Set([
+  "github",
+  "linkedin",
+  "telegram",
+  "facebook",
+]);
+
+export function isSocialProfileChannel(id: ContactChannelId) {
+  return socialProfileIds.has(id);
+}
+
+// External profile links use rel="me" so identity signals are consistent
+// across visible links and the JSON-LD sameAs list.
+export function externalLinkRel(id: ContactChannelId) {
+  return isSocialProfileChannel(id)
+    ? "me noopener noreferrer"
+    : "noopener noreferrer";
+}
+
 export function hasAnyContactChannel(contact: ContactChannels) {
   return getContactChannels(contact).length > 0;
 }

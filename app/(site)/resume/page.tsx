@@ -11,15 +11,16 @@ import {
 import { PageHero } from "@/components/content/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getSiteProfile } from "@/lib/content/repository";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "CV & downloads",
+export const metadata: Metadata = pageMetadata({
+  title: "CV & Downloads",
   description:
     "Approved CV, cover letter, and certificate downloads for Eman Ryan. Documents are published only after owner approval.",
-  alternates: { canonical: "/resume" },
-};
+  path: "/resume",
+});
 
 const coverage = [
   "Cloud and DevOps engineering scope",

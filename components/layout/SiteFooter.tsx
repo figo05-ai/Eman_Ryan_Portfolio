@@ -2,9 +2,9 @@ import Link from "next/link";
 import { ArrowUp, ArrowUpRight, Download } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { ContactIcon } from "@/components/ui/ContactIcon";
-import type { ContactChannel } from "@/lib/contact";
+import { externalLinkRel, type ContactChannel } from "@/lib/contact";
 import type { SiteProfile } from "@/lib/content/schema";
-import { footerLinks, isPreviewBuild } from "@/lib/site";
+import { arabicIdentity, footerLinks, isPreviewBuild } from "@/lib/site";
 
 export function SiteFooter({
   profile,
@@ -23,6 +23,14 @@ export function SiteFooter({
             <Logo imageClassName="h-9" />
             <p className="mt-6 max-w-sm text-sm leading-6 text-slate">
               {profile.positioning}
+            </p>
+            <p
+              lang="ar"
+              dir="rtl"
+              className="mt-3 max-w-sm text-sm leading-7 text-slate"
+            >
+              {arabicIdentity.name} — مهندسة <bdi lang="en">Cloud</bdi> و
+              <bdi lang="en">DevSecOps</bdi>
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
@@ -79,7 +87,7 @@ export function SiteFooter({
                     target={channel.href.startsWith("http") ? "_blank" : undefined}
                     rel={
                       channel.href.startsWith("http")
-                        ? "noreferrer noopener"
+                        ? externalLinkRel(channel.id)
                         : undefined
                     }
                     className="inline-flex min-h-10 items-center gap-2 rounded-full border border-mist bg-white/60 px-3.5 text-sm text-slate transition-colors hover:border-brand/30 hover:text-ink"

@@ -4,7 +4,7 @@ import { ScrollReveal } from "@/components/layout/ScrollReveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getContactChannels, getSocialLinks } from "@/lib/contact";
 import { getSiteProfile } from "@/lib/content/repository";
-import { personJsonLd, websiteJsonLd } from "@/lib/seo";
+import { siteGraphJsonLd } from "@/lib/seo";
 
 export default async function SiteLayout({
   children,
@@ -17,6 +17,9 @@ export default async function SiteLayout({
 
   return (
     <>
+      {socialLinks.map((link) => (
+        <link key={link.id} rel="me" href={link.href} />
+      ))}
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -32,7 +35,7 @@ export default async function SiteLayout({
         contactChannels={contactChannels}
       />
       <ScrollReveal />
-      <JsonLd data={[websiteJsonLd(), personJsonLd(profile)]} />
+      <JsonLd data={siteGraphJsonLd(profile)} />
     </>
   );
 }

@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Noto_Sans_Arabic } from "next/font/google";
 import {
   isPreviewBuild,
+  siteAlternateNames,
   siteDescription,
   siteName,
   siteRole,
@@ -15,6 +16,13 @@ const inter = Inter({
   display: "swap",
 });
 
+const notoArabic = Noto_Sans_Arabic({
+  subsets: ["arabic"],
+  variable: "--font-noto-arabic",
+  display: "swap",
+  preload: false,
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -23,14 +31,15 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   applicationName: `${siteName} Portfolio`,
-  authors: [{ name: siteName }],
+  authors: [{ name: siteName, url: siteUrl }],
   creator: siteName,
   category: "technology",
   keywords: [
     "Eman Ryan",
+    ...siteAlternateNames,
     "Cloud Engineer",
     "DevOps Engineer",
-    "DevSecOps",
+    "DevSecOps Engineer",
     "Linux",
     "AWS",
     "Docker",
@@ -80,7 +89,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${notoArabic.variable}`}
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{

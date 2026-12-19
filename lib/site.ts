@@ -10,6 +10,20 @@ export const siteDescription =
 export const isPreviewBuild =
   process.env.NEXT_PUBLIC_SITE_STAGE !== "production";
 
+// Canonical bilingual identity for the site owner. Keep these names aligned
+// across visible copy, metadata, and the JSON-LD Person entity.
+export const arabicIdentity = {
+  name: "إيمان ريان",
+  alternateName: "إيمان علاء",
+  role: "مهندسة كلاود و DevSecOps",
+} as const;
+
+export const siteAlternateNames = [
+  "Eman Alaa",
+  arabicIdentity.name,
+  arabicIdentity.alternateName,
+] as const;
+
 export const navItems = [
   { href: "/work", label: "Work", match: ["/work", "/labs"] },
   { href: "/about#expertise", label: "Expertise", match: ["/about"] },

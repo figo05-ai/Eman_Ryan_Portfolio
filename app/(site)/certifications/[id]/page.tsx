@@ -15,6 +15,7 @@ import {
   getCertifications,
 } from "@/lib/content/repository";
 import type { Certification } from "@/lib/content/schema";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -49,19 +50,20 @@ export async function generateMetadata({
   const { id } = await params;
   const certification = await getCertificationById(id);
 
-  if (!certification) return { title: "Credential not found" };
+  if (!certification) {
+    return {
+      title: "Credential not found",
+      robots: { index: false, follow: false },
+    };
+  }
 
-  return {
+  return pageMetadata({
     title: certification.title,
     description: certification.learningOutcome,
-    alternates: { canonical: `/certifications/${certification.id}` },
-    openGraph: {
-      title: certification.title,
-      description: `${certification.issuer} — ${certification.title}`,
-      url: `/certifications/${certification.id}`,
-      images: [{ url: "/og.png", width: 1200, height: 630 }],
-    },
-  };
+    path: `/certifications/${certification.id}`,
+    type: "article",
+    imageAlt: `${certification.issuer} — ${certification.title}`,
+  });
 }
 
 export default async function CertificationPage({

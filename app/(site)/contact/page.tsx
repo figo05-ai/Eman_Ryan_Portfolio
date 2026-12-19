@@ -4,20 +4,22 @@ import { ContactForm } from "@/components/forms/ContactForm";
 import { PageHero } from "@/components/content/PageHero";
 import { ContactIcon } from "@/components/ui/ContactIcon";
 import {
+  externalLinkRel,
   getContactChannels,
   isContactFormConfigured,
 } from "@/lib/contact";
 import { getSiteProfile } from "@/lib/content/repository";
 import type { ContactChannelId } from "@/lib/contact";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
     "Contact Eman Ryan about cloud infrastructure, DevOps, release automation, and security work.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 const pendingChannels: { id: ContactChannelId; label: string }[] = [
   { id: "email", label: "Email" },
@@ -77,7 +79,7 @@ export default async function ContactPage() {
                       }
                       rel={
                         channel.href.startsWith("http")
-                          ? "noreferrer noopener"
+                          ? externalLinkRel(channel.id)
                           : undefined
                       }
                       className="group flex min-h-14 min-w-0 items-center gap-3 rounded-2xl border border-mist bg-ivory/70 px-4 py-3 transition-colors hover:border-brand/30 hover:bg-white"

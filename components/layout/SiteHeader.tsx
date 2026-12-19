@@ -12,7 +12,7 @@ import {
 import { Logo } from "@/components/brand/Logo";
 import { ButtonLink, buttonClasses } from "@/components/ui/Button";
 import { ContactIcon } from "@/components/ui/ContactIcon";
-import type { ContactChannel } from "@/lib/contact";
+import { externalLinkRel, type ContactChannel } from "@/lib/contact";
 import { navItems, workLinks } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -295,7 +295,7 @@ export function SiteHeader({
                     key={link.id}
                     href={link.href}
                     target="_blank"
-                    rel="noreferrer noopener"
+                    rel={externalLinkRel(link.id)}
                     className="inline-flex min-h-11 items-center gap-2 rounded-full border border-mist bg-white/70 px-4 text-sm font-medium text-slate transition-colors hover:border-brand/30 hover:text-ink"
                   >
                     <ContactIcon id={link.id} className="size-4" />

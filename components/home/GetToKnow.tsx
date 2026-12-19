@@ -7,7 +7,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { ContactIcon } from "@/components/ui/ContactIcon";
-import type { ContactChannel } from "@/lib/contact";
+import { externalLinkRel, type ContactChannel } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 
 const internalLinks = [
@@ -94,7 +94,7 @@ export function GetToKnow({ socialLinks }: { socialLinks: ContactChannel[] }) {
                 key={link.id}
                 href={link.href}
                 target="_blank"
-                rel="noreferrer noopener"
+                rel={externalLinkRel(link.id)}
                 className="group flex min-h-14 items-center gap-3 rounded-2xl border border-transparent bg-ivory/70 px-3.5 py-2.5 transition-colors hover:border-mist hover:bg-white"
               >
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-iris-soft text-brand">

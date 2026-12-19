@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/content/PageHero";
 import { WorkExplorer } from "@/components/work/WorkExplorer";
 import { getProjects } from "@/lib/content/repository";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Labs",
+export const metadata: Metadata = pageMetadata({
+  title: "Engineering Labs",
   description:
     "Engineering labs: smaller, timeboxed exercises in CI/CD, containers, Terraform, and Linux. No production claims.",
-  alternates: { canonical: "/labs" },
-};
+  path: "/labs",
+});
 
 export default async function LabsPage() {
   const projects = await getProjects();

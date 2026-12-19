@@ -26,11 +26,10 @@ import {
   getProjectBySlug,
   getProjectSlugs,
   getProjects,
-  getSiteProfile,
   getStories,
 } from "@/lib/content/repository";
 import { architectureNotes, architectureToMermaid } from "@/lib/mermaid";
-import { projectJsonLd } from "@/lib/seo";
+import { pageMetadata, projectJsonLd } from "@/lib/seo";
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -64,30 +63,22 @@ export async function generateMetadata({
   const project = await getProjectBySlug(slug);
 
   if (!project) {
-    return { title: "Project not found" };
+    return {
+      title: "Project not found",
+      robots: { index: false, follow: false },
+    };
   }
 
   const title = project.seo?.title ?? project.title;
   const description = project.seo?.description ?? project.shortSummary;
 
-  return {
+  return pageMetadata({
     title,
     description,
-    alternates: { canonical: `/work/${project.slug}` },
-    openGraph: {
-      type: "article",
-      title,
-      description,
-      url: `/work/${project.slug}`,
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: title }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: ["/og.png"],
-    },
-  };
+    path: `/work/${project.slug}`,
+    type: "article",
+    imageAlt: title,
+  });
 }
 
 export default async function ProjectPage({
@@ -96,9 +87,8 @@ export default async function ProjectPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [project, profile, allProjects, stories] = await Promise.all([
+  const [project, allProjects, stories] = await Promise.all([
     getProjectBySlug(slug),
-    getSiteProfile(),
     getProjects(),
     getStories(),
   ]);
@@ -164,7 +154,7 @@ export default async function ProjectPage({
 
   return (
     <>
-      <JsonLd data={projectJsonLd(project, profile)} />
+      <JsonLd data={projectJsonLd(project)} />
 
       <section className="relative overflow-hidden border-b border-mist">
         <div

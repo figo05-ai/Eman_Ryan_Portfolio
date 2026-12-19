@@ -4,15 +4,16 @@ import { WorkExplorer } from "@/components/work/WorkExplorer";
 import { countProjectsByCategory, isProjectCategory } from "@/lib/content/filters";
 import { getProjects } from "@/lib/content/repository";
 import type { ProjectCategory } from "@/lib/content/schema";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Work",
+export const metadata: Metadata = pageMetadata({
+  title: "Cloud & DevSecOps Projects",
   description:
     "Selected cloud, DevSecOps, and infrastructure case studies: production systems, live demos, and engineering labs.",
-  alternates: { canonical: "/work" },
-};
+  path: "/work",
+});
 
 function firstParam(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
