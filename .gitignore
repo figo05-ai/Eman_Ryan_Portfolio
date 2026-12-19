@@ -21,3 +21,4 @@ pnpm-debug.log*
 *firebase-adminsdk*.json
 *service-account*.json
 .firebase-admin-login.txt
+.env*
