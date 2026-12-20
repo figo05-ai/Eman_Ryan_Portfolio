@@ -1,5 +1,5 @@
 import sharp from "sharp";
-import { mkdir } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const root = process.cwd();
@@ -45,11 +45,22 @@ async function main() {
   await sharp(ogBase).png().toFile(path.join(publicDir, "og.png"));
 
   const iconSource = path.join(publicDir, "brand", "favicon-64.png");
+  // Trim the transparent padding before compositing so the monogram stays
+  // legible at favicon sizes (16-48 px) while keeping a warm ivory tile.
+  const iconMark = await sharp(iconSource).trim({ threshold: 10 }).png().toBuffer();
+  const builtIcons = new Map<number, Buffer>();
+
   for (const [name, size] of [
     ["icon-192.png", 192],
     ["icon-512.png", 512],
   ] as const) {
-    await sharp({
+    const markSize = Math.round(size * 0.78);
+    const mark = await sharp(iconMark)
+      .resize(markSize, markSize, { fit: "inside" })
+      .png()
+      .toBuffer();
+
+    const tile = await sharp({
       create: {
         width: size,
         height: size,
@@ -57,32 +68,67 @@ async function main() {
         background: "#FAF9F6",
       },
     })
-      .composite([
-        {
-          input: await sharp(iconSource)
-            .resize(Math.round(size * 0.68), Math.round(size * 0.68), {
-              fit: "inside",
-            })
-            .png()
-            .toBuffer(),
-          gravity: "center",
-        },
-      ])
+      .composite([{ input: mark, gravity: "center" }])
       .png()
-      .toFile(path.join(brandDir, name));
+      .toBuffer();
+
+    builtIcons.set(size, tile);
+    await writeFile(path.join(brandDir, name), tile);
   }
 
-  await sharp(path.join(brandDir, "icon-512.png"))
+  const icon512 = builtIcons.get(512);
+  if (!icon512) throw new Error("Missing 512px brand icon.");
+
+  await sharp(icon512)
     .resize(180, 180)
     .png()
     .toFile(path.join(appDir, "apple-icon.png"));
 
-  await sharp(path.join(brandDir, "icon-512.png"))
-    .resize(512, 512)
+  await sharp(icon512)
+    .resize(180, 180)
     .png()
-    .toFile(path.join(appDir, "icon.png"));
+    .toFile(path.join(publicDir, "apple-touch-icon.png"));
 
-  console.log("Generated public/og.png, brand icon sizes, app icon, and apple icon.");
+  await sharp(icon512).resize(512, 512).png().toFile(path.join(appDir, "icon.png"));
+
+  // Multi-size ICO (16/32/48) so crawlers and browsers find a real
+  // /favicon.ico at the site root.
+  const icoEntries = await Promise.all(
+    [16, 32, 48].map(async (size) => ({
+      size,
+      data: await sharp(icon512).resize(size, size).png().toBuffer(),
+    })),
+  );
+  const header = Buffer.alloc(6);
+  header.writeUInt16LE(0, 0);
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(icoEntries.length, 4);
+
+  let offset = 6 + icoEntries.length * 16;
+  const directories: Buffer[] = [];
+  const payloads: Buffer[] = [];
+  for (const entry of icoEntries) {
+    const directory = Buffer.alloc(16);
+    directory.writeUInt8(entry.size, 0);
+    directory.writeUInt8(entry.size, 1);
+    directory.writeUInt8(0, 2);
+    directory.writeUInt8(0, 3);
+    directory.writeUInt16LE(1, 4);
+    directory.writeUInt16LE(32, 6);
+    directory.writeUInt32LE(entry.data.length, 8);
+    directory.writeUInt32LE(offset, 12);
+    offset += entry.data.length;
+    directories.push(directory);
+    payloads.push(entry.data);
+  }
+  await writeFile(
+    path.join(publicDir, "favicon.ico"),
+    Buffer.concat([header, ...directories, ...payloads]),
+  );
+
+  console.log(
+    "Generated public/og.png, brand icons, favicon.ico, apple touch icon, and app icons.",
+  );
 }
 
 main().catch((error) => {
